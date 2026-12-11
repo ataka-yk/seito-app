@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>弱点確認 1212（20問）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* 弱点確認 1212（苦手問題DBから、社会4・算数2分野 各4問）。公開ページ版：画面はログイン不要の場所に置き、答えだけを表に送る。
+   VOICE: やさしく、でも先生の横で解いているような手順の声
+   IDEA: 方眼ノートの1ページ。問題→きっかけ→自分の手で書く→ヒントが1段ずつ
+   PICTURE: 問題ごとの図と、iPadで書ける方眼の書きこみ欄
+   COLOUR and TYPE: 白い方眼紙、紺のインク、ヒントは橙、正解は緑。Klee Oneで問題文
+   LAYOUT: iPad縦（768〜834px）に1列。押すところは大きく */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf7,#14181f);--card:light-dark(#fff,#1c222c);--ink:light-dark(#1b2a4a,#e6ebf3);--sub:light-dark(#5b6782,#9aa6bd);--line:light-dark(#dfe5ee,#2c3442);--ac:light-dark(#d9480f,#ff8a4c);--ok:light-dark(#2b8a3e,#69db7c);--hi:light-dark(#ffe8cc,#5c3b1a);--okbg:light-dark(#ebfbee,#16301d);--ng:light-dark(#fff4e6,#33250f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Klee One","Zen Kaku Gothic New",sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:820px;margin:0 auto;padding:20px 18px 80px}
+h1{font:700 34px/1.15 "Zen Kaku Gothic New",sans-serif;margin:8px 0 6px;text-wrap:balance}
+h2{font:700 22px/1.3 "Zen Kaku Gothic New",sans-serif;margin:0}
+.sub{color:var(--sub);font-size:15px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+button{font:700 17px "Zen Kaku Gothic New",sans-serif;min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button:disabled{opacity:.4}
+.secs{display:grid;gap:10px}
+.sec{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;font-weight:500;border-width:1.5px}
+.sec b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:20px}
+.sec .p{font-size:15px;color:var(--sub);white-space:nowrap}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.set{font-size:16px;background:var(--bg);border-left:4px solid var(--sub);padding:10px 14px;border-radius:6px;margin:10px 0}
+.qt{font-size:20px;margin:12px 0}
+.fig svg{width:100%;height:auto;max-height:300px;display:block;margin:8px auto;font:15px "Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
+.fig text.m{fill:var(--sub);font-size:13px}
+.kk{border:2px dashed var(--ac);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--ng)}
+.kk b,.hint b{color:var(--ac)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+input.ans{font:700 26px "Zen Kaku Gothic New",sans-serif;width:180px;min-height:56px;padding:6px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);text-align:right}
+.unit{font-size:20px}
+.ch{display:grid;gap:10px;margin:12px 0}.ch button{text-align:left;font-weight:500;border-width:1.5px}
+.ch button.no{text-decoration:line-through;opacity:.45}.ch button.yes{border-color:var(--ok);background:var(--okbg)}
+.hint{background:var(--ng);border-radius:12px;padding:12px 14px;margin:8px 0}
+.good{background:var(--okbg);border:2px solid var(--ok);border-radius:12px;padding:14px;margin:12px 0}
+.good h3,.miss h3{margin:0 0 6px;font:700 19px "Zen Kaku Gothic New",sans-serif}
+.good h3{color:var(--ok)}
+.miss{background:var(--ng);border:2px solid var(--ac);border-radius:12px;padding:14px;margin:12px 0}.miss h3{color:var(--ac)}
+.pad{position:relative;border:1.5px solid var(--line);border-radius:12px;background:var(--card);margin-top:8px;touch-action:none;height:360px;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:20px 20px}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.padbar{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.list li{margin:6px 0}
+textarea{width:100%;font:16px/1.6 "Zen Kaku Gothic New",sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.tt{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}.tt th,.tt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}.tt th{font:700 14px "Zen Kaku Gothic New",sans-serif;color:var(--sub)}
+.mail{display:inline-flex;align-items:center;min-height:52px;padding:10px 22px;border-radius:12px;background:var(--ink);color:var(--bg);font:700 18px "Zen Kaku Gothic New",sans-serif;text-decoration:none}
+.foot{color:var(--sub);font-size:13px;text-align:right;margin-top:30px}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease}@keyframes pop{from{transform:scale(.97);opacity:0}}}
+@media(max-width:600px){h1{font-size:28px}.qt{font-size:18px}}
+</style></head><body><div class="wrap" id="app"><h1>弱点確認 1212</h1><p>読みこみ中…</p></div>
+<script>
+const SECS=[{"k": "A", "t": "社会・歴史", "src": "弱点確認（苦手問題DBより）", "lead": "歴史は、出来事の順番と年号を、ひとつずつ確かめよう。"}, {"k": "B", "t": "社会・地理", "src": "弱点確認（苦手問題DBより）", "lead": "地理は、「どこで」「なぜ」を考えると答えが近づく。"}, {"k": "C", "t": "社会・公民", "src": "弱点確認（苦手問題DBより）", "lead": "公民は、「どの機関の仕事か」「何歳からか」を落ち着いて思い出そう。"}, {"k": "D", "t": "算数・文章題", "src": "弱点確認（苦手問題DBより）", "lead": "文章題は、「1あたり」の量にそろえて考えると楽になる。"}, {"k": "E", "t": "算数・平面図形", "src": "弱点確認（苦手問題DBより）", "lead": "図形は、等しい角・比・折ったあとの形に印をつけてから考えよう。"}];
+const SET={"A": "歴史の問題です。出来事の順番と、年号の大小を確かめます。", "B": "地理の問題です。気候・工業・地図の読み方を確かめます。", "C": "公民の問題です。国会・人権・選挙のきまりを確かめます。", "D": "文章題です。割合・仕事・速さの考え方を使います。", "E": "平面図形の問題です。角・相似・折り返しの考え方を使います。"};
+const Q=[
+{"s": "A", "q": "次の出来事を、古い順にならべたものはどれですか。<br>大化の改新／白村江の戦い／壬申の乱／平城京への都の移転", "t": "choice", "a": 0, "k": "一番古い出来事から、年を思い出してみよう。", "h": ["蘇我氏をほろぼして始まった改革が、一番古い出来事です。", "白村江の戦い（663年）は、壬申の乱（672年）より前です。", "645年・663年・672年・710年。年の順に並べましょう。"], "x": "大化の改新（645年）→ 白村江の戦い（663年）→ 壬申の乱（672年）→ 平城京への遷都（710年）。", "c": ["大化の改新 → 白村江の戦い → 壬申の乱 → 平城京遷都", "白村江の戦い → 大化の改新 → 壬申の乱 → 平城京遷都", "大化の改新 → 壬申の乱 → 白村江の戦い → 平城京遷都", "平城京遷都 → 大化の改新 → 壬申の乱 → 白村江の戦い"]},
+{"s": "A", "q": "奈良時代について、ア〜ウの正しい・誤りの組み合わせとして正しいものはどれですか。<br>ア 聖武天皇は、各地に国分寺を建てるよう命じた。<br>イ 墾田永年私財法によって、新しく開墾した土地の私有が認められた。<br>ウ 班田収授法は、室町時代に始まった制度である。", "t": "choice", "a": 0, "k": "3つの文を、ひとつずつ時代で確かめよう。", "h": ["ウの「室町時代」は、年代がちがいます。", "班田収授法は、大化の改新のころから始まった、もっと昔の制度です。", "アは聖武天皇、イは墾田永年私財法。どちらも奈良時代の政治です。"], "x": "ア（国分寺）は正しい。イ（墾田永年私財法）も正しい。ウは室町時代ではなく、大化の改新のころに始まった制度なので誤り。", "c": ["アとイが正しく、ウは誤り", "アとウが正しく、イは誤り", "イとウが正しく、アは誤り", "アとイとウが正しい"]},
+{"s": "A", "q": "1274年の元寇（文永の役）と、1281年の元寇（弘安の役）は、何年あいだがありますか。", "t": "num", "a": 7, "k": "2つの年の差を、計算してみよう。", "h": ["年の差は、後の年から前の年をひきます。", "1281 − 1274 を計算しましょう。", "1274に何年足すと1281になるか、数えてみましょう。"], "x": "1281 − 1274 ＝ 7。7年のあいだがあります。", "u": "年"},
+{"s": "A", "q": "日本国憲法が施行された（実際に使われ始めた）のは、いつですか。", "t": "choice", "a": 2, "k": "戦争のあとに、新しい憲法がつくられた時期を思い出そう。", "h": ["1946年11月に公布されました。施行は、その半年ほどあとです。", "施行の日（5月3日）は、今の「憲法記念日」です。", "戦争が終わった1945年の、次の次の年です。"], "x": "日本国憲法は1946年11月3日に公布され、1947年5月3日から施行されました。", "c": ["1945年", "1946年", "1947年", "1951年"]},
+{"s": "B", "q": "りんごの生産量が日本でいちばん多い県はどこですか。", "t": "choice", "a": 0, "k": "東北地方を、北から順に思い出してみよう。", "h": ["東北地方の、いちばん北にある県です。", "津軽地方のりんごは、全国に知られています。", "青森県がいちばん上の、日本一の産地です。"], "x": "青森県が、りんごの生産量で日本一です。", "c": ["青森県", "長野県", "岩手県", "山形県"]},
+{"s": "B", "q": "冬に雪がたくさん降る地域の気候は、どれですか。", "t": "choice", "a": 1, "k": "冬の風と、山の向こう側を考えてみよう。", "h": ["冬は、北西から吹く季節風が、日本海の湿った空気を運んできます。", "季節風が山にぶつかって、雪を降らせます。", "北陸地方や、東北の日本海側の県を思い出しましょう。"], "x": "日本海側の気候では、冬に北西の季節風が湿った空気を運び、山ぞいに大量の雪を降らせます。", "c": ["太平洋側の気候", "日本海側の気候", "瀬戸内の気候", "内陸の気候"]},
+{"s": "B", "q": "原料を船で輸入して、できた製品を船で輸出する工場を建てるのに、便利な場所はどこですか。", "t": "choice", "a": 2, "k": "原料も製品も船で運ぶなら、工場はどこにあると楽でしょう。", "h": ["船で原料を運び入れたり、製品を運び出したりしやすい場所です。", "港の近くに工場が並ぶ、工業地帯を思い出しましょう。", "海ぞいの、港に近いところです。"], "x": "臨海部（港の近く）は、船で原料を運び、製品を運び出すのに便利です。", "c": ["山の中（山地）", "内陸の高原", "海に面した臨海部（港の近く）", "盆地の奥"]},
+{"s": "B", "q": "縮尺25000分の1の地図で、地図の上の2cmの長さは、実際は何mですか。", "t": "num", "a": 500, "k": "地図の1cmは、実際の何cmにあたるでしょう。", "h": ["実際の長さ ＝ 地図の長さ × 25000 です。", "2 × 25000 ＝ 50000cm です。", "1mは100cmです。50000cmは、何mでしょう。"], "x": "2 × 25000 ＝ 50000cm ＝ 500m。", "u": "m"},
+{"s": "C", "q": "内閣が結んだ条約を、認めるかどうか決めるのは、どの機関ですか。", "t": "choice", "a": 1, "k": "条約を結ぶのは内閣の仕事です。では、認めるのは？", "h": ["条約を結ぶのは内閣の仕事です。認めるのは、それとは別の機関です。", "法律を決める機関が、条約も認めます。", "国民の代表が集まる機関です。"], "x": "条約の承認は国会の仕事です。内閣が条約を結び、国会が認めます。", "c": ["内閣", "国会", "裁判所", "天皇"]},
+{"s": "C", "q": "国会の常会（通常国会）の会期は、何日間ですか。", "t": "num", "a": 150, "k": "毎年1月に開かれる国会です。どのくらい長く続くでしょう。", "h": ["1月に召集される国会です。", "会期は、30日を5回ぶんくらいの長さです。", "30 × 5 を計算しましょう。"], "x": "常会の会期は150日です。", "u": "日"},
+{"s": "C", "q": "人権は、みんなの幸せのために、どんなとき制限されることがありますか。語句をえらびましょう。", "t": "choice", "a": 1, "k": "人権どうしがぶつかったときのことを考えよう。", "h": ["人権どうしがぶつかるとき、みんなの幸せを守るための考え方です。", "「みんなの幸せ」を表す言葉です。", "憲法の12条と13条に出てくる言葉です。"], "x": "人権は「公共の福祉」（みんなの幸せ）のために、制限されることがあります。", "c": ["法の下の平等", "公共の福祉", "国民主権", "平和主義"]},
+{"s": "C", "q": "衆議院議員に立候補できる年齢（被選挙権）は、満何歳以上ですか。", "t": "num", "a": 25, "k": "投票できる年齢（18歳）と比べて、立候補は上？下？", "h": ["投票できる年齢（選挙権）は18歳からです。立候補は、それより上です。", "参議院は30歳以上です。衆議院は、それより若い年齢です。", "衆議院は、参議院より5歳若い年齢です。"], "x": "衆議院議員の被選挙権は満25歳以上、参議院議員は満30歳以上です。", "u": "歳"},
+{"s": "D", "q": "12%の食塩水400gに、水を加えて8%の食塩水にします。加える水は何gですか。", "t": "num", "a": 200, "k": "水を入れても、食塩の重さは変わりません。", "h": ["食塩の重さは、水を入れても変わりません。400 × 0.12 は何gですか。", "8%の食塩水の全体の重さは、食塩の重さ ÷ 0.08 で求められます。", "48 ÷ 0.08 を計算して、もとの400gをひきましょう。"], "x": "400 × 0.12 ＝ 48g（食塩）。8%の食塩水は 48 ÷ 0.08 ＝ 600g。600 − 400 ＝ 200g の水を加えます。", "u": "g"},
+{"s": "D", "q": "Aさん1人だと10日、Bさん1人だと15日でおわる仕事があります。2人でいっしょにやると、何日でおわりますか。", "t": "num", "a": 6, "k": "仕事全体を「1」として考えてみよう。", "h": ["1日でAさんは、全体の何分の1をしますか。", "Aさんは1/10、Bさんは1/15 です。", "2人で1日にする量は、この2つの和です。"], "x": "1/10 ＋ 1/15 ＝ 1/6。1日に全体の1/6をするので、6日でおわります。", "u": "日"},
+{"s": "D", "q": "30km はなれた2地点から、AさんとBさんが向かい合って同時に出発します。Aさんは時速4km、Bさんは時速6kmで歩きます。出会うのは何分後ですか。", "t": "num", "a": 180, "k": "2人は、1時間に合わせて何km近づくでしょう。", "h": ["2人は1時間に、合わせて何km近づきますか。", "2人の速さの和は、時速10kmです。", "30 ÷ 10 で何時間かを出し、分にしましょう。"], "x": "4 ＋ 6 ＝ 時速10km。30 ÷ 10 ＝ 3時間 ＝ 180分。", "u": "分"},
+{"s": "D", "q": "定価を10%上げたあと、その値段を10%下げました。元の値段より何%安くなりましたか。", "t": "num", "a": 1, "k": "元の値段を100として考えてみよう。", "h": ["元の値段を100とします。上げると110です。", "その10%下げると、いくらになりますか。", "110 × 0.9 ＝ ？ を、元の100と比べましょう。"], "x": "100 → 110 → 110 × 0.9 ＝ 99。元の100より1%安くなります。", "u": "%"},
+{"s": "E", "q": "二等辺三角形の頂角（2つの等しい辺にはさまれた角）が40度のとき、底角は何度ですか。", "t": "num", "a": 70, "k": "底角は2つとも同じ大きさです。", "h": ["二等辺三角形の底角は、2つとも同じ大きさです。", "三角形の3つの角の和は180度です。", "180 − 40 を、2でわりましょう。"], "x": "(180 − 40) ÷ 2 ＝ 70度。", "u": "度"},
+{"s": "E", "q": "相似比が2：3の2つの三角形があります。面積の比はいくつですか。", "t": "choice", "a": 2, "k": "面積は、長さの比を2回かけて考えます。", "h": ["面積は、長さの比をそれぞれ2回かけて考えます。", "2を2回かけると？ 3を2回かけると？", "2×2 と 3×3 の組み合わせを、えらびましょう。"], "x": "相似比2：3の面積の比は、2×2：3×3 ＝ 4：9。", "c": ["2：3", "4：6", "4：9", "6：9"]},
+{"s": "E", "q": "正六角形を、中心から6つの同じ形の三角形に分けます。その三角形の中心の角（中心角）は何度ですか。", "t": "num", "a": 60, "k": "中心のまわりは、ぐるっと1周です。", "h": ["まわり全体の角は360度です。", "360度を6等分しましょう。", "360 ÷ 6 を計算しましょう。"], "x": "360 ÷ 6 ＝ 60度。", "u": "度"},
+{"s": "E", "q": "1辺12cmの正方形の紙を、向かい合う辺どうしが重なるように半分に折って、長方形を作ります。その長方形のまわりの長さは何cmですか。", "t": "num", "a": 36, "k": "折ったあとの長方形の、横と縦を考えよう。", "h": ["折ったあとの長方形の横は、もとの正方形と同じ12cmです。縦はいくつですか。", "縦は、もとの半分の6cmです。", "まわりは（縦 ＋ 横）× 2 で求めます。"], "x": "横12cm、縦6cmの長方形。まわりは (12 ＋ 6) × 2 ＝ 36cm。", "u": "cm"}
+];
+const FIG={};
+
+{
+const APPID='weak1212';
+const KEY='weak1212-v1';
+const TITLE='弱点確認 1212';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+Q.forEach((q,i)=>q.i=i);
+const S=i=>st[i]||(st[i]={tries:0,done:false,first:false,kk:false,gave:false});
+const app=document.getElementById('app');
+const M=()=>st.meta||(st.meta={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),start:Date.now()});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stumbled=()=>Q.filter(q=>st[q.i]&&(st[q.i].done&&!st[q.i].first||st[q.i].prev));
+const lab=q=>q.s+(Q.filter(x=>x.s===q.s).indexOf(q)+1);
+const rec=s=>({done:!!s.done,first:!!s.first,kk:!!s.kk,hint:Math.min(s.tries||0,3),miss:s.wrong||0,gave:!!s.gave,ng:s.ng||[]});
+let cur=-1,mode='all';
+const norm=v=>v.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[．。､，]/g,'.').replace(/[^0-9.\-\/]/g,'');
+const parse=v=>{v=norm(v);if(v.includes('/')){const[a,b]=v.split('/');return +a/+b}return v===''?NaN:+v};
+const secQ=k=>Q.filter(q=>q.s===k);
+const NK='weak1212-namae-v1';let namae='';try{namae=localStorage.getItem(NK)||''}catch(e){}
+const online=()=>!!(window.google&&google.script&&google.script.run);
+const STU=(()=>{try{return (new URLSearchParams(location.search).get('s')||'').replace(/[^0-9A-Za-z_\-]/g,'').slice(0,40)}catch(e){return ''}})();
+function askName(){
+  cur=-1;app.innerHTML=`<h1>${TITLE}</h1><div class="card pop"><h2>はじめに</h2><p>自分の名前を、ひらがなでフルネームで書いてね。<br><span class="sub">（れい：やまだはなこ　あきは入れない）先生だけが見ます。</span></p>
+  <form class="row" id="nf"><input class="ans" id="nm" style="width:100%;max-width:420px;text-align:left" autocomplete="off" aria-label="なまえ（ひらがな）" value="${esc(namae)}"><button class="pri">はじめる</button></form><p id="nmsg" class="sub" style="color:var(--ac)"></p></div>`;
+  app.querySelector('#nf').onsubmit=e=>{e.preventDefault();const v=app.querySelector('#nm').value;
+   if(!/^[ぁ-ゖ]{2,20}$/.test(v)){app.querySelector('#nmsg').textContent='ひらがなだけで書いてね。スペース（あき）も入れないでね。';return}
+   namae=v;try{localStorage.setItem(NK,namae)}catch(e){}home()};
+  app.querySelector('#nm').focus();scrollTo(0,0)}
+function home(){
+  if(!namae){askName();return}
+  cur=-1;const d=Q.filter(q=>S(q.i).done).length,f=Q.filter(q=>S(q.i).first).length;
+  app.innerHTML=`<h1>${TITLE}</h1><p class="sub">${esc(namae)} さん、こんにちは。<button id="chn" style="min-height:36px;padding:4px 10px;font-size:14px;margin-left:8px">名前をなおす</button></p><p class="sub">これまでに「まだ苦手」だったところから選んだ20問。きっかけ→ヒント1つずつ→答え、の順で進むよ。</p>
+  <div class="card"><div class="top"><h2>これまでの結果</h2><span>${d} / ${Q.length}問　（1回で正解 ${f}問）</span></div><div class="bar"><i style="width:${d/Q.length*100}%"></i></div>
+  <div class="row"><button class="pri" id="go">${d?'つづきから':'1問目から始める'}</button>${d?`<button id="rev">まちがえた問題だけ</button><button id="rs">最初からやり直す</button>`:''}${stumbled().length?'<button id="fr">ふりかえり</button>':''}</div>
+  </div>
+  <div class="card"><h2>もくじ</h2><div class="secs" style="margin-top:10px">${SECS.map(x=>{const qs=secQ(x.k),dn=qs.filter(q=>S(q.i).done).length;return `<button class="sec" data-k="${x.k}"><b>${x.k}</b><span>${x.t}<br><span class="sub">${x.src}</span></span><span class="p">${dn}/${qs.length}</span></button>`}).join('')}</div></div>
+  <p class="sendst sub"></p>`;upd();
+  app.querySelector('#go').onclick=()=>{mode='all';const n=Q.find(q=>!S(q.i).done);n?show(n.i):result()};
+  app.querySelector('#rev')?.addEventListener('click',()=>{const m=Q.filter(q=>S(q.i).done&&!S(q.i).first);if(!m.length){result();return}m.forEach(q=>{const o=rec(st[q.i]);st[q.i]={tries:0,done:false,first:false,kk:false,gave:false,re:true,prev:{hint:o.hint,miss:o.miss,gave:o.gave,ng:o.ng,kk:o.kk}}});save();mode='rev';show(m[0].i)});
+  app.querySelector('#rs')?.addEventListener('click',e=>{if(e.target.dataset.c){const m=st.meta;st={};if(m)st.meta={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),start:Date.now()};save();home()}else{e.target.dataset.c=1;e.target.textContent='もう一度おすと消えます'}});
+  app.querySelector('#fr')?.addEventListener('click',review);app.querySelector('#chn').onclick=askName;
+  app.querySelectorAll('.sec').forEach(b=>b.onclick=()=>{mode='all';show(secQ(b.dataset.k)[0].i)});
+  scrollTo(0,0);
+}
+function nextIdx(){
+  if(mode==='rev'){const n=Q.find(q=>st[q.i]?.re&&!st[q.i].done);return n?n.i:-1}
+  for(let j=cur+1;j<Q.length;j++)if(!S(j).done)return j;
+  const n=Q.find(q=>!S(q.i).done);return n?n.i:-1;
+}
+function show(i){
+  cur=i;const q=Q[i],s=S(i),sec=SECS.find(x=>x.k===q.s),qs=secQ(q.s),pos=qs.indexOf(q)+1,first=pos===1;
+  app.innerHTML=`<div class="top"><button id="home">もくじ</button><span class="sub">${q.i+1} / ${Q.length}</span></div>
+  <div class="card pop"><div class="sub">${sec.k}　${sec.t}（${sec.src}）　${pos}/${qs.length}</div>
+  ${first?`<p class="sub" style="margin:6px 0">${sec.lead}</p>`:''}
+  <details class="set" ${first?'open':''}><summary>問題の設定</summary>${SET[q.s]}</details>
+  <div class="qt">${q.q}</div>${q.fig?`<div class="fig">${FIG[q.fig]}</div>`:''}
+  <div id="kk">${s.kk?kkHTML(q):`<button id="kb">考え始めのきっかけを見る</button>`}</div>
+  ${q.t==='num'?`<form class="row" id="f"><input class="ans" id="in" inputmode="decimal" autocomplete="off" aria-label="答え" ${s.done?'disabled':''}><span class="unit">${q.u}</span><button class="pri" ${s.done?'disabled':''}>こたえる</button></form>`
+  :`<div class="ch">${q.c.map((c,j)=>`<button data-j="${j}" ${s.done?'disabled':''} class="${s.done&&j===q.a?'yes':''}">${c.length<=1?c:'アイウエ'[j]+'　'+c}</button>`).join('')}</div>`}
+  <div id="hs">${hintsHTML(q,s)}</div><div id="res">${s.done?resHTML(q,s):''}</div>
+  ${s.done?'':`<div class="row"><button id="hb">ヒントを1つ見る</button></div>`}
+  <div class="padbar"><strong>書きこみ欄（指やペンで書ける）</strong><button id="clr">消す</button></div>
+  <div class="pad"><canvas id="cv"></canvas></div></div><p class="sendst sub"></p>`;upd();
+  app.querySelector('#home').onclick=home;
+  const kb=app.querySelector('#kb');if(kb)kb.onclick=()=>{s.kk=true;save();app.querySelector('#kk').innerHTML=kkHTML(q)};
+  const f=app.querySelector('#f');if(f)f.onsubmit=e=>{e.preventDefault();const v=parse(app.querySelector('#in').value);if(isNaN(v))return;judge(q,Math.abs(v-q.a)<1e-6,app.querySelector('#in').value.trim())};
+  app.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===q.a;if(!ok){b.classList.add('no');b.disabled=true}else b.classList.add('yes');judge(q,ok,q.c[+b.dataset.j].length<=1?q.c[+b.dataset.j]:'アイウエ'[+b.dataset.j]+' '+q.c[+b.dataset.j])});
+  const hb=app.querySelector('#hb');if(hb){const lb=()=>{if(s.tries>=3)hb.textContent='答えと解き方を見る'};lb();hb.onclick=()=>{if(s.tries<3){s.tries++;s.hb=(s.hb||0)+1;save();refresh(q,s);lb()}else{s.done=true;s.gave=true;save();refresh(q,s);app.querySelector('#res').scrollIntoView({behavior:'smooth',block:'center'})}}}
+  bindNext();pad();scrollTo(0,0);
+}
+const kekka=s=>!s||!s.done?'まだ':s.first?'○（何も見ずに正解）':s.gave?'答えを見た':s.wrong?s.wrong+'回まちがえてから正解':s.tries>0?'ヒント'+Math.min(s.tries,3)+'つ見て正解':'きっかけを見て正解';
+const kkHTML=q=>`<div class="kk"><b>考え始めのきっかけ</b><br>${q.k}</div>`;
+const hintsHTML=(q,s)=>q.h.slice(0,s.done&&s.first?0:Math.min(s.tries,3)).map((h,j)=>`<div class="hint"><b>ヒント${j+1}</b>　${h}</div>`).join('');
+const resHTML=(q,s)=>(s.gave?`<div class="miss"><h3>答え ${ansText(q)}</h3>`:`<div class="good"><h3>正解！ ${ansText(q)}${s.first?'（1回で正解）':''}</h3>`)+`<b>解き方</b><br>${q.x}</div><div class="row"><button class="pri" id="nx">次へ</button></div>`;
+const ansText=q=>q.t==='num'?q.a+q.u:(q.c[q.a].length<=1?q.c[q.a]:'アイウエ'[q.a]+'　'+q.c[q.a]);
+/* 先生の表（Googleスプレッドシート）へ1問ずつ送る。つながらないときはiPadにためて、あとで送る */
+const QUE='weak1212-que-v1';let que=[];try{que=JSON.parse(localStorage.getItem(QUE))||[]}catch(e){}
+const saveQ=()=>{try{localStorage.setItem(QUE,JSON.stringify(que))}catch(e){}};
+let sending=false;
+const EXEC='PASTE_PRIVATE_ENDPOINT_HERE'; // 先生の表への送り先。公開リポジトリには書かない（別の場所で管理）
+/* 送り方：①ログインに関係しない直接の入口（doPost）へ送る ②だめなら google.script.run で送る。どちらも届いたら次へ */
+const done1=()=>{que.shift();saveQ();sending=false;lastErr='';sentN++;upd();flush()};
+const fail1=m=>{sending=false;lastErr=String(m||'').slice(0,80);upd();setTimeout(flush,5000)};
+function viaRun(r,why){if(!online()){fail1(why);return}
+ google.script.run.withSuccessHandler(done1).withFailureHandler(e=>fail1(why+' / '+((e&&e.message)||e))).saveRow(r)}
+function flush(){if(sending||!que.length)return;if(EXEC.indexOf('PASTE_')===0){lastErr='送り先が未設定です';upd();return}sending=true;const r=que[0];
+ let t;const ctl=window.AbortController?new AbortController():null;if(ctl)t=setTimeout(()=>ctl.abort(),20000);
+ fetch(EXEC,{method:'POST',body:JSON.stringify(r),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:ctl?.signal})
+  .then(x=>x.text()).then(tx=>{clearTimeout(t);if(tx.trim()==='ok')done1();else viaRun(r,'入口'+tx.replace(/<[^>]*>/g,'').trim().slice(0,30))})
+  .catch(e=>{clearTimeout(t);viaRun(r,'通信 '+((e&&e.message)||e))})}
+let lastErr='',sentN=0;
+function upd(){const t=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　送れない理由：${lastErr}`:''):'答えはすべて先生に届いています。';
+ document.querySelectorAll('#sendst,.sendst').forEach(e=>{e.textContent=t;e.style.color=que.length&&lastErr?'var(--ac)':''})}
+function enqueue(q,s){const tag=s.done+'-'+(s.re?1:0)+'-'+(s.wrong||0);if(s.sent===tag)return;s.sent=tag;
+ const sec=SECS.find(x=>x.k===q.s);
+ que.push({app:'kekka',student:window.STUDENT||STU,data:{'名前（ひらがな）':namae,'アプリ':TITLE,'解いた時刻':new Date().toLocaleString('ja-JP'),'受験の番号':M().id,'問題の番号':q.i+1,'記号':lab(q),'分野':sec.t,'もとの問題':sec.src,'問題':q.q.replace(/<[^>]+>/g,'').slice(0,60),'1回目／解き直し':s.re?'解き直し':'1回目','結果':kekka(s),'見たヒントの数':s.gave?3:Math.min(s.tries||0,3),'まちがえた回数':s.wrong||0,'きっかけ':s.kk?'見た':'見ていない','ヒントボタンを押した回数':s.hb||0,'本人のまちがえた答え':(s.ng||[]).join(' / '),'正しい答え':ansText(q)}});
+ saveQ();flush()}
+setInterval(flush,15000);
+function refresh(q,s){if(s.done)enqueue(q,s);save();app.querySelector('#hs').innerHTML=hintsHTML(q,s);if(s.done){app.querySelector('#res').innerHTML=resHTML(q,s);app.querySelector('#hb')?.remove();app.querySelectorAll('.ch button,#f input,#f button').forEach(b=>b.disabled=true);bindNext()}}
+function judge(q,ok,val){
+  const s=S(q.i);if(s.done)return;
+  if(ok){s.done=true;s.first=s.tries===0&&!s.kk;}
+  else{s.tries++;s.wrong=(s.wrong||0)+1;(s.ng=s.ng||[]).push(String(val).slice(0,20));if(s.tries>=4){s.done=true;s.gave=true}const inp=app.querySelector('#in');if(inp){inp.select()}}
+  save();refresh(q,s);
+  if(!ok&&!s.done){const h=app.querySelectorAll('.hint');h[h.length-1]?.scrollIntoView({behavior:'smooth',block:'center'})}
+  if(s.done)app.querySelector('#res').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function bindNext(){const nx=app.querySelector('#nx');if(nx)nx.onclick=()=>{if(mode==='one'){review();return}const n=nextIdx();n<0?result():show(n)}}
+function result(){
+  cur=-1;const f=Q.filter(q=>S(q.i).first).length,miss=Q.filter(q=>S(q.i).done&&!S(q.i).first);
+  app.innerHTML=`<h1>おつかれさま</h1><div class="card pop"><h2>1回で正解 ${f} / ${Q.length}問</h2><div class="bar"><i style="width:${f/Q.length*100}%"></i></div>
+  ${miss.length?`<p>きっかけ・ヒントを見た問題、まちがえた問題（${miss.length}問）</p><ul class="list">${miss.map(q=>`<li>${lab(q)}　${SECS.find(x=>x.k===q.s).t}：${q.q.replace(/<[^>]+>/g,'').slice(0,34)}…</li>`).join('')}</ul>`:'<p>全部1回で正解でした。</p>'}
+  <div class="row"><button class="pri" id="h">もくじへ</button>${miss.length?'<button id="fr">ふりかえりをする</button>':''}</div></div>
+  <div class="card"><h2>先生への結果</h2><p id="sendst" style="font-weight:700"></p><p class="sub" style="margin:0">答えは1問ごとに、先生の表に自動で届きます。このまま閉じてだいじょうぶです。</p></div>
+`;
+  app.querySelector('#h').onclick=home;app.querySelector('#fr')?.addEventListener('click',review);
+  upd();flush();
+  scrollTo(0,0);
+}
+let ro;
+function pad(){
+  const cv=app.querySelector('#cv'),box=cv.parentElement,cx=cv.getContext('2d');let dr=false,lx,ly;
+  const fit=()=>{const r=box.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);cx.lineCap=cx.lineJoin='round';cx.strokeStyle=getComputedStyle(document.body).color;cx.lineWidth=2.6};
+  ro?.disconnect();ro=new ResizeObserver(fit);ro.observe(box);
+  const p=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.onpointerdown=e=>{dr=true;[lx,ly]=p(e);cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!dr)return;const[x,y]=p(e);cx.lineWidth=e.pointerType==='pen'?1.5+e.pressure*2.5:2.6;cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(x,y);cx.stroke();lx=x;ly=y};
+  cv.onpointerup=cv.onpointercancel=()=>dr=false;
+  app.querySelector('#clr').onclick=()=>{const r=box.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height)};
+}
+function review(){
+ cur=-1;mode='all';const L=stumbled();
+ app.innerHTML=`<div class="top"><button id="home">もくじ</button><span class="sub">${L.length}問</span></div><h1>ふりかえり</h1>
+ <p class="sub">つまずいた問題を見直そう。自分が入れた答えと、正しい考え方をくらべてから「解き直す」をおしてね。</p>
+ ${L.length?L.map(q=>{const s=st[q.i],pv=s.prev,used=s.done?(s.gave?3:Math.min(s.tries,3)):0;
+ return `<div class="card"><div class="sub">${lab(q)}　${SECS.find(x=>x.k===q.s).t}</div><div class="qt">${q.q}</div>${q.fig?`<div class="fig">${FIG[q.fig]}</div>`:''}
+ <p style="margin:6px 0">${pv?`前回：${pv.gave?'答えを見た':'ヒント'+pv.hint+'つ'}${pv.ng?.length?'・入れた答え「'+pv.ng.map(esc).join('」「')+'」':''}<br>`:''}${s.done?`${pv?'今回':'あなた'}：${kekka(s)}${s.ng?.length?'・入れた答え「'+s.ng.map(esc).join('」「')+'」':''}`:'解き直しのとちゅう'}</p>
+ ${s.done?`<div class="kk"><b>考え始めのきっかけ</b><br>${q.k}</div>${q.h.slice(0,used).map((h,j)=>`<div class="hint"><b>ヒント${j+1}</b>　${h}</div>`).join('')}
+ <div class="good"><h3>正しい答え ${esc(ansText(q))}</h3><b>解き方</b><br>${q.x}</div>`:''}
+ <div class="row"><button class="pri" data-r="${q.i}">${s.done?'解き直す':'つづきを解く'}</button></div></div>`}).join(''):'<div class="card"><p>つまずいた問題はありません。</p></div>'}`;
+ app.querySelector('#home').onclick=home;
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const i=+b.dataset.r,o=st[i];
+  if(o.done){const r=rec(o);st[i]={tries:0,done:false,first:false,kk:false,gave:false,re:true,prev:{hint:r.gave?3:r.hint,miss:r.miss,gave:r.gave,ng:r.ng,kk:r.kk}};save()}
+  mode='one';show(i)});
+ scrollTo(0,0)}
+home();flush();
+}
+</script></body></html>
