@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>苦手確認10問1212</title>
+<meta name="claude:search" content="中学3年の英語・数学・社会・特色検査の確認アプリ10問。1問ずつ選ぶ・並べる・書く・図表を読む形で答え、○×と解説が出る。終わると結果をメール・ファイル保存・LINEで送り、まちがえた問題を解き直せる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* VOICE everyday study: calm, one question at a time, the teacher's orange pen as the only loud thing
+   IDEA a returned answer sheet: white paper, ruled lines, orange marks from the teacher
+   PICTURE the question card itself, large, under a 40-cell strip that fills with orange ○ and ×
+   COLOUR paper white, ink #1c1d22, teacher orange #e8590c, subject inks blue/teal/brick
+   TYPE Klee One (the font of the class prints) for titles and questions + BIZ UDPGothic for UI
+   LAYOUT one column up to 760px; strip on top, card below, sticky action bar at the bottom on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161a);--paper:light-dark(#fffdf8,#1d1f24);--ink:light-dark(#1c1d22,#ecebe6);--sub:light-dark(#5d5f66,#a9aab0);--line:light-dark(#e3ded3,#33363d);--or:light-dark(#e8590c,#ff8a3d);--orbg:light-dark(#fff1e6,#3a2416);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e8f6ee,#183326);--ng:light-dark(#c92a2a,#ff7b7b);--ngbg:light-dark(#fdeceb,#3a1c1c);--en:light-dark(#2457c5,#86a8ff);--ma:light-dark(#0b7a75,#5fd0c8);--so:light-dark(#a6422a,#f09a7f);--ri:light-dark(#6a3fb0,#bfa0ff);--btn:light-dark(#f4f1ea,#262930)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:20px max(16px,4vw) 120px}
+h1{font:600 clamp(26px,5vw,36px)/1.15 "Klee One",serif;letter-spacing:-.01em;margin:4px 0 6px}
+.lead{color:var(--sub);margin:0 0 16px;font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:0 0 18px}
+.cell{aspect-ratio:1;border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;font:600 13px/1 "Klee One",serif;color:var(--or);background:var(--paper);cursor:pointer;padding:0}
+.cell.now{outline:2px solid var(--ink);outline-offset:1px}
+.cell.ng{color:var(--ng)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,30px);background-image:repeating-linear-gradient(transparent 0 35px,color-mix(in srgb,var(--line) 55%,transparent) 35px 36px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--sub);margin-bottom:10px}
+.tag{font-weight:700;padding:2px 10px;border-radius:99px;border:1.5px solid currentColor;font-size:13px}
+.t-理{color:var(--ri)}.t-英{color:var(--en)}.t-数{color:var(--ma)}.t-社{color:var(--so)}
+.kind{font-weight:700;color:var(--ink)}
+.q{font:600 clamp(19px,3.6vw,23px)/1.6 "Klee One",serif;margin:6px 0 16px;white-space:pre-line}
+.src{font-size:13px;color:var(--sub);margin:-8px 0 14px}
+.opts{display:grid;gap:10px}
+.opt,.tok,.btn,.chip{font:inherit;color:var(--ink);background:var(--btn);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:10px 14px;text-align:start;cursor:pointer}
+.opt:focus-visible,.tok:focus-visible,.btn:focus-visible,.chip:focus-visible,.cell:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.opt.sel,.tok.sel,.chip.sel{border-color:var(--or);background:var(--orbg)}
+.right{border-color:var(--ok);background:var(--okbg)}
+.wrong{border-color:var(--ng);background:var(--ngbg)}
+.grp{margin:16px 0 6px;font-weight:700}
+.toks{display:flex;flex-wrap:wrap;gap:8px}
+.tok{min-height:44px;padding:8px 12px;font-family:"Klee One",serif;font-size:18px}
+.tok.used{opacity:.3}
+.built{min-height:56px;border:2px dashed var(--line);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font:600 18px "Klee One",serif}
+.built .ph{color:var(--sub);font:14px "BIZ UDPGothic",sans-serif}
+.built span.w{background:var(--orbg);border-radius:6px;padding:4px 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pair:last-child{border-bottom:0}
+.pair .l{font-family:"Klee One",serif;font-size:18px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{min-height:44px;padding:6px 12px;font-size:15px}
+select{font:16px "BIZ UDPGothic",sans-serif;color:var(--ink);background:var(--btn);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:6px 10px;max-width:100%}
+input[type=text]{font:20px "Klee One",serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:48px;padding:6px 12px;width:9em}
+.unit{font:600 18px "Klee One",serif}
+.fig{margin:4px 0 16px;text-align:center}
+.fig svg{width:100%;max-width:380px;height:auto}
+.fig svg text{font:15px "BIZ UDPGothic",sans-serif;fill:var(--ink)}
+table.d{border-collapse:collapse;margin:0 0 16px;font-size:15px}
+table.d th,table.d td{border:1px solid var(--line);padding:6px 10px;text-align:right;white-space:nowrap}
+table.d th{font-weight:700;text-align:center}
+.scroll{overflow-x:auto}
+.bar{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px max(16px,4vw);display:flex;gap:10px;justify-content:center;flex-wrap:wrap;z-index:5}
+.btn{font-weight:700;text-align:center;min-width:8em}
+.btn.main{background:var(--or);border-color:var(--or);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.res{margin-top:18px;border-radius:12px;padding:14px 16px;border:1.5px solid}
+.res.ok{border-color:var(--ok);background:var(--okbg)}
+.res.ng{border-color:var(--ng);background:var(--ngbg)}
+.res h3{margin:0 0 6px;font:600 20px "Klee One",serif}
+.res p{margin:6px 0}
+.deep{margin-top:10px;padding-top:10px;border-top:1px dashed currentColor;font-size:15px}
+.deep b{color:var(--or)}
+.list{display:grid;gap:8px}
+.li{display:grid;grid-template-columns:2.2em 2.4em minmax(0,1fr) 3em;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.li .no{font-weight:700;color:var(--sub);text-align:right}
+.li .mk{font:600 22px "Klee One",serif;color:var(--or);text-align:center}
+.li .mk.x{color:var(--ng)}
+.li .tx{font-size:15px;line-height:1.45}
+.star{font-size:26px;line-height:1;min-height:44px;min-width:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--btn);color:var(--sub);cursor:pointer}
+.star.on{color:#e0a100;border-color:#e0a100;background:light-dark(#fff8db,#3a3214)}
+.score{font:600 clamp(40px,9vw,64px)/1 "Klee One",serif;color:var(--or)}
+.sub3{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 14px;font-weight:700}
+textarea{width:100%;font:16px/1.6 "BIZ UDPGothic",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px;min-height:5em}
+pre.out{white-space:pre-wrap;font:13px/1.55 "BIZ UDPGothic",sans-serif;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:280px;overflow:auto}
+.note{font-size:14px;color:var(--sub)}
+.unsure{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:15px}
+.unsure button{font:inherit;min-height:44px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer}
+.unsure button.on{border-color:#b58100;background:light-dark(#fff8db,#3a3214);font-weight:700}
+.kata{font-size:14px;color:var(--sub);margin-top:8px}
+.addr{font:600 18px "BIZ UDPGothic",sans-serif;user-select:all;word-break:break-all}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.li{grid-template-columns:2.2em 2.4em minmax(0,1fr) 2.4em}
+@media(max-width:600px){.strip{grid-template-columns:repeat(10,minmax(0,1fr))}.li{grid-template-columns:1.8em 2em minmax(0,1fr) 2.9em}}
+@media(prefers-reduced-motion:no-preference){.res{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}}
+.t-特{color:#7a3fa0}
+.fig,.scroll{background:var(--paper);position:relative;padding:8px 0;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>苦手確認10問1212</h1>
+  <div class="strip" id="strip"></div>
+  <main id="main"></main>
+</div>
+<div class="bar" id="bar"></div>
+<script>
+{
+const Q=[
+{s:'英',id:'E02',k:'choice',q:'「わたしは去年から、このクラブに入っている。」\nI (　　) a member of this club since last year.',o:['have been','was','am','will be'],a:0,
+ why:'since 〜（〜から今まで）は、今につながる現在完了：have been。was（過去形）や am（今）は since と合わない。「since／for があったら have（has）＋過去分詞」と先に決める。in 2022 や last year だけなら過去形。'},
+{s:'社',id:'S02',k:'multi',q:'飛鳥〜奈良時代について、正しいものをすべて選ぼう。',o:['聖武天皇は、国ごとに国分寺を建てさせた。','万葉集には、防人や農民がよんだ歌ものっている。','遣唐使は、菅原道真の意見で、奈良時代に停止された。','奈良時代の都は、はじめから平安京に置かれていた。'],a:[0,1],
+ why:'1つ目は○（聖武天皇＝国分寺・東大寺の大仏）。2つ目は○（万葉集には天皇・貴族だけでなく、防人や農民の歌もある）。3つ目は×：遣唐使の停止は894年、平安時代。4つ目は×：奈良時代の都は平城京（710）。平安京は桓武天皇が794年に移した。'},
+{s:'数',id:'M06',k:'num',q:'平行四辺形 ABCD で、辺 AD 上に AE：ED＝2：1 となる点 E をとり、BE と AC の交点を F とする。\n① BF：FE は？\n② △AEF の面積が 8cm² のとき、△ABF の面積は？',fig:'para',f:[{l:'① BF：FE＝',u:''},{l:'：',u:''},{l:'② ',u:'cm²'}],a:['3','2','12'],
+ why:'AD∥BC なので、△AEF と △CBF はちょうちょの形（相似）。相似比は AE：CB＝2：3。だから EF：FB＝2：3、つまり BF：FE＝3：2。△ABF と △AEF は、頂点 A が同じで底辺が BF と FE。高さが同じなので面積比は底辺の比と同じ 3：2。△ABF＝8×3/2＝12cm²。'},
+{s:'特',id:'T01',k:'num',q:'Ms. Brown: For every 100 meters you go up, the temperature falls by 0.6℃. It is 20℃ at the foot of the mountain. The foot is 300 meters above sea level, and the top is 1,800 meters above sea level.\nHikari: Also, for every 1 m/s increase in wind speed, the temperature we feel falls by 1℃.\n（m/s＝秒速〜m）\n① 山頂の気温は何℃？\n② 山頂で、風速3m/s の風がふくと、体で感じる気温は何℃？',f:[{l:'① ',u:'℃'},{l:'② ',u:'℃'}],a:['11','8'],
+ why:'ふもと（300m）から山頂（1800m）までは 1500m 高い。100mごとに0.6℃下がるので 0.6×15＝9℃下がる。20－9＝11℃。風速1m/sごとに体感が1℃下がるので、3m/sなら3℃下がって 11－3＝8℃。高さは「標高の差」（1800－300）で計算する。'},
+{s:'英',id:'E27',k:'tiles',q:'「先生はわたしに、まどを開けるようにたのんだ。」\n語をタップして英文を作ろう（使わない語が2つある）。',t:['The','teacher','asked','me','to','open','the','window','said','opening'],a:['The teacher asked me to open the window'],
+ why:'「人に〜するようにたのむ」は ask＋人＋to＋動詞の原形。asked me to open。say は「人に」をすぐうしろに置けないので said me は×。to のあとは原形なので opening は×。tell＋人＋to（〜するように言う）も同じ形。'},
+{s:'社',id:'S16',k:'choice',q:'1925年に成立した普通選挙法で、選挙権があたえられた人は？',o:['25歳以上のすべての男子','20歳以上のすべての男女','直接国税15円以上を納める25歳以上の男子','18歳以上のすべての男子'],a:0,
+ why:'1925年（加藤高明内閣）の普通選挙法は、納税額の条件をなくし、25歳以上のすべての男子に選挙権をあたえた。女性にはまだなかった（1945年に20歳以上の男女、2016年に18歳以上）。同じ年に、社会運動をおさえる治安維持法も成立した。「直接国税15円」は1890年（第1回総選挙）のときの条件。'},
+{s:'特',id:'T05',k:'choice',q:'表のきまりで、元の記号を暗号にする。\n暗号の列「●●○○●○●●●」を、元の記号の列にもどすと？',tbl:[['元の記号','■','▲','◆','★'],['暗号','○','●○','●●○','●●●']],o:['◆■▲★','▲▲■★','◆■■★','■◆▲★'],a:0,
+ why:'左から区切る。●●○｜○｜●○｜●●● → ◆・■・▲・★。「○」が出たらそこで1つ終わり、「●」が3つ続いたら ★ で終わり、というきまりで区切り方は1通りに決まる。'},
+{s:'英',id:'E06',k:'choice',q:'「その歌手は、若い人たちに知られている。」\nThe singer is known (　　) young people.',o:['to','as','for','of'],a:0,
+ why:'be known to ＋人（〜に知られている）。be known as（〜として知られている）、be known for（〜で有名だ）とセットで区別する。「人に」知られているので to。受け身のあとは by だけではない。'},
+{s:'特',id:'T08',k:'num',q:'ある台風は、観測を始めて x 時間後に y km 移動した。x と y には y＝x²＋3x の関係がある。\n① 1時間後から4時間後までの、平均の速さは時速何km？\n② 移動した距離が40kmになるのは、何時間後？',f:[{l:'① 時速',u:'km'},{l:'② ',u:'時間後'}],a:['8','5'],
+ why:'① 1時間後は 1＋3＝4km、4時間後は 16＋12＝28km。進んだのは 28－4＝24km、かかったのは 4－1＝3時間。24÷3＝8（時速8km）。平均の速さ＝（y の増え方）÷（x の増え方）。② x²＋3x＝40 → x²＋3x－40＝0 → (x＋8)(x－5)＝0 → x＝5（x＞0）。'},
+{s:'英',id:'E22',k:'tiles',q:'「このかばんは、いくらですか。」\n語をタップして英文を作ろう（使わない語が2つある）。',t:['How','much','does','this','bag','cost','many','costs'],a:['How much does this bag cost'],
+ why:'値段をたずねるときは How much does 〜 cost? 。does があるので cost（原形）で、costs は×。How many は数をたずねるとき。疑問詞（How much）を文のはじめに置き、そのあとは疑問文の語順（does＋主語＋動詞）。'}
+];
+
+function figHTML(f){
+  const ax='stroke="currentColor"';
+  if(f==='fold'){return `<svg viewBox="0 0 360 330" role="img" aria-label="長方形ABCDを対角線BDで折りかえした図。CはC′に移り、BC′とADの交点がE">
+  <polyline points="330,160 330,300 30,300" fill="none" ${ax} stroke-width="1.2" stroke-dasharray="5 5"/>
+  <polygon points="30,160 30,300 330,160" fill="none" ${ax} stroke-width="2"/>
+  <polyline points="30,300 222.7,70.1 330,160" fill="none" ${ax} stroke-width="2"/>
+  <line x1="30" y1="160" x2="147.3" y2="160" ${ax} stroke-width="2"/>
+  <text x="18" y="156" text-anchor="middle">A</text><text x="344" y="156" text-anchor="middle">D</text><text x="18" y="318" text-anchor="middle">B</text><text x="344" y="318" text-anchor="middle">C</text>
+  <text x="226" y="60" text-anchor="middle">C′</text><text x="152" y="180" text-anchor="middle">E</text></svg><div class="note">点線は、折る前の長方形の線</div>`;}
+  if(f==='box31'){const x=v=>20+v*17;return `<svg viewBox="0 0 380 110" role="img" aria-label="箱ひげ図：最小値2、第1四分位数5、中央値8、第3四分位数12、最大値18">
+  <line x1="${x(2)}" y1="40" x2="${x(5)}" y2="40" ${ax} stroke-width="2"/><line x1="${x(12)}" y1="40" x2="${x(18)}" y2="40" ${ax} stroke-width="2"/>
+  <rect x="${x(5)}" y="20" width="${x(12)-x(5)}" height="40" fill="none" ${ax} stroke-width="2"/><line x1="${x(8)}" y1="20" x2="${x(8)}" y2="60" ${ax} stroke-width="2"/>
+  <line x1="${x(2)}" y1="30" x2="${x(2)}" y2="50" ${ax} stroke-width="2"/><line x1="${x(18)}" y1="30" x2="${x(18)}" y2="50" ${ax} stroke-width="2"/>
+  <line x1="${x(0)}" y1="80" x2="${x(20)}" y2="80" ${ax}/>${[0,2,4,6,8,10,12,14,16,18,20].map(v=>`<line x1="${x(v)}" y1="76" x2="${x(v)}" y2="84" ${ax}/><text x="${x(v)}" y="102" text-anchor="middle">${v}</text>`).join('')}</svg><div class="note">（点）　最小値2、第1四分位数5、中央値8、第3四分位数12、最大値18</div>`;}
+  if(f==='candle2'){const X=v=>50+v*22,Y=v=>200-v*7;return `<svg viewBox="0 0 390 240" role="img" aria-label="ろうそくAとBのグラフ。Aはx＝0でy＝24、x＝12でy＝0。Bはx＝0でy＝18、毎分1cm短くなる">
+  ${[0,2,4,6,8,10,12,14].map(v=>`<line x1="${X(v)}" y1="${Y(0)}" x2="${X(v)}" y2="${Y(26)}" ${ax} stroke-opacity=".15"/>`).join('')}
+  ${[2,4,6,8,10,12,14,16,18,20,22,24].map(v=>`<line x1="${X(0)}" y1="${Y(v)}" x2="${X(14)}" y2="${Y(v)}" ${ax} stroke-opacity="${v%4?'.07':'.15'}"/>`).join('')}
+  ${[4,8,12,16,20,24].map(v=>`<text x="${X(0)-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`).join('')}
+  <line x1="${X(0)}" y1="${Y(0)}" x2="${X(14.5)}" y2="${Y(0)}" ${ax}/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(27)}" ${ax}/>
+  ${[2,4,6,8,10,12,14].map(v=>`<text x="${X(v)}" y="${Y(0)+20}" text-anchor="middle">${v}</text>`).join('')}<text x="${X(0)-8}" y="${Y(0)+20}" text-anchor="end">O</text>
+  <text x="${X(14.5)}" y="${Y(0)-8}" text-anchor="end">x（分）</text><text x="${X(0)+6}" y="${Y(27)+4}">y（cm）</text>
+  <line x1="${X(0)}" y1="${Y(24)}" x2="${X(12)}" y2="${Y(0)}" ${ax} stroke-width="2.5"/><text x="${X(2)+8}" y="${Y(20)-4}">A</text>
+  <line x1="${X(0)}" y1="${Y(18)}" x2="${X(14)}" y2="${Y(4)}" ${ax} stroke-width="2.5" stroke-dasharray="7 4"/><text x="${X(12)+6}" y="${Y(6)-8}">B</text></svg><div class="note">実線が A、点線が B。横線は 2cm ごと</div>`;}
+  if(f==='parab2'){const X=v=>150+v*34,Y=v=>232-v*24;let d='';for(let v=-3.2;v<=4.6;v+=0.1)d+=(d?'L':'M')+X(v).toFixed(1)+','+Y(v*v/2).toFixed(1);
+  return `<svg viewBox="0 0 340 270" role="img" aria-label="放物線 y＝½x²。A(－2, 2)、B(4, 8)、原点O">
+  <line x1="10" y1="${Y(0)}" x2="330" y2="${Y(0)}" ${ax}/><line x1="${X(0)}" y1="258" x2="${X(0)}" y2="8" ${ax}/>
+  <text x="326" y="${Y(0)+18}" text-anchor="end">x</text><text x="${X(0)+8}" y="18">y</text>
+  <path d="${d}" fill="none" ${ax} stroke-width="2"/>
+  <polygon points="${X(-2)},${Y(2)} ${X(4)},${Y(8)} ${X(0)},${Y(0)}" fill="none" ${ax} stroke-width="1.5"/>
+  <circle cx="${X(-2)}" cy="${Y(2)}" r="3" fill="currentColor"/><circle cx="${X(4)}" cy="${Y(8)}" r="3" fill="currentColor"/>
+  <text x="${X(-2)-10}" y="${Y(2)-6}" text-anchor="end">A</text><text x="${X(4)-10}" y="${Y(8)+6}" text-anchor="end">B</text><text x="${X(0)-6}" y="${Y(0)+18}" text-anchor="end">O</text>
+  </svg>`;}
+  if(f==='chase'){const X=v=>50+v*15,Y=v=>210-v*0.12;return `<svg viewBox="0 0 390 250" role="img" aria-label="家からの道のりのグラフ。弟は0分から、兄は10分から出発。2本の線は x＝15、y＝900 で交わる">
+  <line x1="${X(0)}" y1="${Y(0)}" x2="${X(21)}" y2="${Y(0)}" ${ax}/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(1600)}" ${ax}/>
+  ${[5,10,15,20].map(v=>`<line x1="${X(v)}" y1="${Y(0)-4}" x2="${X(v)}" y2="${Y(0)+4}" ${ax}/><text x="${X(v)}" y="${Y(0)+22}" text-anchor="middle">${v}</text>`).join('')}<text x="${X(0)-6}" y="${Y(0)+22}" text-anchor="end">O</text>
+  ${[300,600,900,1200,1500].map(v=>`<line x1="${X(0)-4}" y1="${Y(v)}" x2="${X(0)+4}" y2="${Y(v)}" ${ax}/><text x="${X(0)-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`).join('')}
+  <text x="${X(21)}" y="${Y(0)-8}" text-anchor="end">x（分）</text><text x="${X(0)+8}" y="${Y(1600)+4}">y（m）</text>
+  <line x1="${X(0)}" y1="${Y(0)}" x2="${X(20)}" y2="${Y(1200)}" ${ax} stroke-width="2.5"/><text x="${X(20)+4}" y="${Y(1200)+4}">弟</text>
+  <line x1="${X(10)}" y1="${Y(0)}" x2="${X(18)}" y2="${Y(1440)}" ${ax} stroke-width="2.5" stroke-dasharray="8 5"/><text x="${X(18)+6}" y="${Y(1440)+4}">兄</text></svg><div class="note">x は弟が出発してからの時間、y は家からの道のり。実線が弟、点線が兄</div>`;}
+  if(f==='tri'){return `<svg viewBox="0 0 340 230" role="img" aria-label="三角形ABC。辺AB上に点D、辺AC上に点E。DEはBCに平行">
+  <polygon points="150,20 30,200 310,200" fill="none" ${ax} stroke-width="2"/>
+  <line x1="70" y1="140" x2="256.7" y2="140" ${ax} stroke-width="2"/>
+  <text x="150" y="14" text-anchor="middle">A</text><text x="20" y="218" text-anchor="middle">B</text><text x="320" y="218" text-anchor="middle">C</text>
+  <text x="58" y="140" text-anchor="middle">D</text><text x="270" y="140" text-anchor="middle">E</text>
+  <text x="96" y="86" text-anchor="middle">2</text><text x="38" y="178" text-anchor="middle">1</text></svg><div class="note">図の長さは正確ではない</div>`;}
+  if(f==='para'){return `<svg viewBox="0 0 360 230" role="img" aria-label="平行四辺形ABCD。辺AD上に点E、BEとACの交点がF">
+  <polygon points="80,40 340,40 280,200 20,200" fill="none" ${ax} stroke-width="2"/>
+  <line x1="80" y1="40" x2="280" y2="200" ${ax} stroke-width="2"/><line x1="20" y1="200" x2="253.3" y2="40" ${ax} stroke-width="2"/>
+  <text x="72" y="32" text-anchor="middle">A</text><text x="348" y="32" text-anchor="middle">D</text><text x="12" y="218" text-anchor="middle">B</text><text x="290" y="218" text-anchor="middle">C</text>
+  <text x="253" y="30" text-anchor="middle">E</text><text x="146" y="100" text-anchor="middle">F</text></svg><div class="note">AE：ED＝2：1</div>`;}
+  return '';
+}
+
+const TYPE={"E02": "since・in＋年（現在完了か過去か）", "E06": "受け身のあとの前置詞（with・in・of・to）", "E22": "疑問詞で始める疑問文（Who is／Where can I／How much does／What does 〜 mean／How long has）", "E27": "tell・ask＋人＋to 〜（say は使えない）", "M06": "ちょうちょ（平行四辺形の比）", "S02": "飛鳥〜奈良時代の出来事と政治（万葉集・大仏・中国との交流）", "S16": "明治〜戦前（鉄道・普通選挙法・労働者）", "T01": "英語の会話・資料から数を読み計算する（気温と高さ）", "T05": "暗号・記号の規則（復元・偶奇のしるし）", "T08": "関数の式を使う（平均の速さ・方程式で時間）"};
+const SUBJ={英:'英語',数:'数学',社:'社会',特:'特色検査'};
+const SUBS=['英','数','社','特'];
+const NAME='苦手確認10問1212';
+const MAILTO='infounityedu@gmail.com';
+const TEST=location.hash==='#test';const KEY=TEST?'da1212_test':'da1212',HKEY=TEST?'da1212_test_hist':'da1212_hist';
+const KIND={choice:'えらぶ',multi:'すべてえらぶ',two:'答え＋理由',order:'ならべかえ',tiles:'英文をつくる',spot:'まちがいさがし',sort:'なかま分け',match:'つなぐ',num:'数を書く'};
+const N=Q.length;
+let seed=12122026;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const shuf=a=>{const b=a.map((_,i)=>i);for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nz=s=>String(s).replace(/[０-９．－／＝]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/ー|−/g,'-').replace(/\s/g,'').replace(/^\+/,'');
+const perm=Q.map(q=>q.k==='order'||q.k==='tiles'?shuf(q.t):null);
+const blank=()=>({cur:0,view:'top',ans:Array(N).fill(null),ok:Array(N).fill(null),uns:Array(N).fill(false),memo:'',name:'',work:{},ok1:null,ans1:null,uns1:null,re:null,reok:{},started:'',done1:''});
+let st=blank();
+try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.ans&&sv.ans.length===N){st=Object.assign(blank(),sv);st.view='top';}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const hist=()=>{try{return JSON.parse(localStorage.getItem(HKEY)||'[]')}catch(e){return[]}};
+const $=id=>document.getElementById(id);
+const main=$('main'),bar=$('bar'),strip=$('strip');
+const pad=n=>String(n).padStart(2,'0');
+function stamp(){const d=new Date();return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${pad(d.getMinutes())}`;}
+
+function wk(i){return st.work[i]||(st.work[i]={});}
+function ready(i){const q=Q[i],w=wk(i);
+  switch(q.k){case'choice':case'spot':return w.c!=null;case'multi':return (w.m||[]).length>0;case'two':return w.c!=null&&w.r!=null;
+  case'order':case'tiles':return (w.seq||[]).length>=(q.k==='order'?q.t.length:1);case'sort':case'match':return (w.p||[]).filter(v=>v!=null).length===q.t.length;case'num':return (w.n||[]).length===q.f.length&&w.n.every(v=>v&&v.trim()!=='');}
+}
+function judge(i){const q=Q[i],w=wk(i);let ok=false,txt='';
+  switch(q.k){
+  case'choice':ok=w.c===q.a;txt=q.o[w.c];break;
+  case'spot':ok=w.c===q.a;txt='「'+q.t[w.c]+'」を選んだ';break;
+  case'multi':{const m=[...w.m].sort();ok=m.length===q.a.length&&m.every((v,j)=>v===q.a[j]);txt=m.map(v=>q.o[v]).join('／');break;}
+  case'two':ok=w.c===q.a&&w.r===q.ra;txt=q.o[w.c]+'｜理由：'+q.ro[w.r];break;
+  case'order':ok=w.seq.every((v,j)=>v===j);txt=w.seq.map(v=>q.t[v]).join(' → ');break;
+  case'tiles':{const s=w.seq.map(v=>q.t[v]).join(' ');ok=q.a.includes(s);txt=s;break;}
+  case'sort':ok=w.p.every((v,j)=>v===q.a[j]);txt=q.t.map((t,j)=>t+'＝'+q.b[w.p[j]]).join('、');break;
+  case'match':ok=w.p.every((v,j)=>v===q.a[j]);txt=q.t.map((t,j)=>t+'→'+q.o[w.p[j]]).join('／');break;
+  case'num':ok=w.n.every((v,j)=>nz(v)===q.a[j]);txt=w.n.map((v,j)=>(q.f[j].l||'')+v+(q.f[j].u||'')).join(' ');break;}
+  st.ok[i]=ok;st.ans[i]=txt;
+  if(st.re)st.reok[i]=ok;
+  save();enqueue(i,ok,txt);
+}
+
+/* ---------- 塾のGoogleの表（Apps Script）へ1問ごとに直接送る。送れなければ端末にためて、つながったら送り直す ---------- */
+const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
+const STU=(()=>{try{return (new URLSearchParams(location.search).get('s')||'').replace(/[^0-9A-Za-z_\-]/g,'').slice(0,40)}catch(e){return ''}})();
+const QK=KEY+'_que';let que=[];try{que=JSON.parse(localStorage.getItem(QK)||'[]')}catch(e){}
+let sending=false,lastErr='';
+const saveQ=()=>{try{localStorage.setItem(QK,JSON.stringify(que.slice(-300)))}catch(e){}};
+function sendNote(){const t=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　送れない理由：${lastErr}`:''):'答えはすべて先生に届いています。';document.querySelectorAll('.sendst').forEach(e=>{e.textContent=t});}
+function enqueue(i,ok,txt){const q=Q[i];
+  que.push({app:'kekka',student:STU,data:{'名前（ひらがな）':(st.name||'').trim(),'アプリ':NAME+(TEST?'（ためし）':''),'解いた時刻':new Date().toLocaleString('ja-JP'),'問題の番号':i+1,'教科':q.s,'型ID':q.id,'結果':ok?'○':'×','自信なし':st.uns[i]?'自信なし':'','1回目／解き直し':st.re?'解き直し':'1回目','本人の答え':String(txt||'').slice(0,200),'正しい答え':correctText(q).slice(0,200)}});
+  saveQ();flush();}
+function flush(){if(sending||!que.length)return;sending=true;const r=que[0];let t;const ctl=window.AbortController?new AbortController():null;if(ctl)t=setTimeout(()=>ctl.abort(),20000);
+  fetch(EXEC,{method:'POST',body:JSON.stringify(r),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:ctl?ctl.signal:undefined})
+   .then(x=>x.text()).then(tx=>{clearTimeout(t);sending=false;if(tx.trim()==='ok'){que.shift();saveQ();lastErr='';sendNote();flush()}else{lastErr='入口 '+tx.replace(/<[^>]*>/g,'').trim().slice(0,30);sendNote();setTimeout(flush,5000)}})
+   .catch(e=>{clearTimeout(t);sending=false;lastErr='通信 '+((e&&e.message)||e);sendNote();setTimeout(flush,5000)});}
+setInterval(flush,15000);
+function correctText(q){
+  switch(q.k){case'choice':return q.o[q.a];case'spot':return '「'+q.t[q.a]+'」';case'multi':return q.a.map(v=>q.o[v]).join('／');
+  case'two':return q.o[q.a]+'。理由：'+q.ro[q.ra];case'order':return q.t.join(' → ');case'tiles':return q.a[0]+(/^(Shall|What|How|Who|Where|When|Can|Do|Will)/.test(q.a[0])?'?':'.');
+  case'sort':return q.t.map((t,j)=>t+'＝'+q.b[q.a[j]]).join('、');case'match':return q.t.map((t,j)=>t+' → '+q.o[q.a[j]]).join('／');
+  case'num':return q.a.map((v,j)=>(q.f[j].l||'')+v+(q.f[j].u||'')).join(' ');}
+}
+const plain=q=>q.q.replace(/\n/g,' ');
+
+/* ---------- 画面 ---------- */
+function inPlay(){return st.re?st.re:Q.map((_,i)=>i);}
+function drawStrip(){
+  if(st.view==='top'){strip.innerHTML='';strip.hidden=true;return;}strip.hidden=false;
+  const R=st.re;
+  strip.innerHTML=Q.map((q,i)=>{const o=st.ok[i];const m=o===true?'○':o===false?'×':'';const off=R&&!R.includes(i);
+    return `<button class="cell ${o===false?'ng':''} ${st.view==='q'&&i===st.cur?'now':''}" data-go="${i}" ${off?'style="opacity:.35"':''} aria-label="${i+1}問目 ${m||'まだ'}">${m||`<span style="color:var(--sub);font:11px sans-serif">${i+1}</span>`}</button>`}).join('');
+}
+function body(i){const q=Q[i],w=wk(i),done=st.ok[i]!=null;let h='';
+  const dis=done?'disabled':'';
+  if(q.fig)h+=`<div class="fig">${figHTML(q.fig)}</div>`;
+  if(q.tbl)h+=`<div class="scroll"><table class="d">${q.tbl.map((r,j)=>'<tr>'+r.map(c=>j===0?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')+'</tr>').join('')}</table></div>`;
+  const cls=(j,sel,right)=>done?(right?'right':sel?'wrong':''):(sel?'sel':'');
+  if(q.k==='choice'||q.k==='two'){
+    h+=`<div class="opts">${q.o.map((o,j)=>`<button class="opt ${cls(j,w.c===j,j===q.a)}" data-c="${j}" ${dis}>${'アイウエ'[j]}　${esc(o)}</button>`).join('')}</div>`;
+    if(q.k==='two')h+=`<div class="grp">${esc(q.rq)}</div><div class="opts">${q.ro.map((o,j)=>`<button class="opt ${cls(j,w.r===j,j===q.ra)}" data-r="${j}" ${dis}>${'あいう'[j]}）${esc(o)}</button>`).join('')}</div>`;
+  }
+  if(q.k==='multi'){const m=w.m||[];h+=`<div class="opts">${q.o.map((o,j)=>`<button class="opt ${cls(j,m.includes(j),q.a.includes(j))}" data-m="${j}" ${dis} aria-pressed="${m.includes(j)}">${m.includes(j)?'☑':'☐'}　${'アイウエ'[j]}　${esc(o)}</button>`).join('')}</div>`;}
+  if(q.k==='spot'){h+=`<div class="toks">${q.t.map((t,j)=>`<button class="tok ${cls(j,w.c===j,j===q.a)}" data-c="${j}" ${dis}>${esc(t)}</button>`).join('')}</div>`;}
+  if(q.k==='order'||q.k==='tiles'){const seq=w.seq||[];
+    h+=`<div class="built">${seq.length?seq.map((v,j)=>`<span class="w">${q.k==='order'?(j+1)+'. ':''}${esc(q.t[v])}</span>`).join(q.k==='order'?'<span>→</span>':''):'<span class="ph">下の語をタップすると、ここに並びます</span>'}</div>`;
+    if(!done)h+=`<div class="toks">${perm[i].map(v=>`<button class="tok ${seq.includes(v)?'used':''}" data-t="${v}" ${seq.includes(v)?'disabled':''}>${esc(q.t[v])}</button>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn" data-undo>1つもどす</button><button class="btn" data-clear>やり直す</button></div>`;}
+  if(q.k==='sort'||q.k==='match'){const p=w.p||[];const lab=q.k==='sort'?q.b:q.o;
+    h+=`<div>${q.t.map((t,j)=>`<div class="pair"><div class="l">${esc(t)}${done&&p[j]!==q.a[j]?`<div class="note" style="color:var(--ng)">正しくは ${esc(lab[q.a[j]])}</div>`:''}</div>`+
+     (q.k==='sort'?`<div class="chips">${q.b.map((b,bj)=>`<button class="chip ${p[j]===bj?(done?(bj===q.a[j]?'right':'wrong'):'sel'):''}" data-p="${j}:${bj}" ${dis}>${esc(b)}</button>`).join('')}</div>`
+     :`<select id="m${i}_${j}" data-p="${j}" ${dis} aria-label="${esc(t)}"><option value="">えらぶ</option>${q.o.map((o,oj)=>`<option value="${oj}" ${p[j]===oj?'selected':''}>${esc(o)}</option>`).join('')}</select>`)+`</div>`).join('')}</div>`;}
+  if(q.k==='num'){const n=w.n||[];h+=`<div class="row" style="gap:16px">${q.f.map((f,j)=>`<label class="row" style="gap:6px"><span class="unit">${esc(f.l)}</span><input type="text" inputmode="text" id="n${i}_${j}" data-n="${j}" value="${esc(n[j]||'')}" ${dis} autocomplete="off"><span class="unit">${esc(f.u)}</span></label>`).join('')}</div>`;}
+  if(done){const ok=st.ok[i];h+=`<div class="res ${ok?'ok':'ng'}"><h3>${ok?'○ 正解':'× ざんねん'}</h3>${ok?'':`<p><b>正しい答え：</b>${esc(correctText(q))}</p>`}<p>${esc(q.why)}</p><div class="kata">たしかめた苦手：${esc(TYPE[q.id]||'')}</div></div>`;}
+  return h;
+}
+function nextOpen(i){const L=inPlay();let n=L.find(j=>j>i&&st.ok[j]==null);if(n==null)n=L.find(j=>st.ok[j]==null);return n;}
+function drawQ(){const i=st.cur,q=Q[i];
+  main.innerHTML=`<section class="card"><div class="meta"><span class="tag t-${q.s}">${SUBJ[q.s]}</span><span><b>${i+1}</b> / ${N}</span><span class="kind">${KIND[q.k]}</span>${st.re?'<span class="kind" style="color:var(--or)">解き直し</span>':''}</div>
+  <p class="q">${esc(q.q)}</p><div id="body">${body(i)}</div>${st.ok[i]==null?`<div class="unsure"><button data-uns class="${st.uns[i]?'on':''}" aria-pressed="${st.uns[i]}">${st.uns[i]?'☑':'☐'} 自信なし</button><span class="note">まよったときに押す</span></div>`:(st.uns[i]?'<p class="note">（自信なしで答えた）</p>':'')}</section>`;
+  const done=st.ok[i]!=null,left=nextOpen(i);
+  bar.innerHTML=`<button class="btn" data-prev ${i===0?'disabled':''}>まえへ</button>`+(done?(left==null?`<button class="btn main" data-toend>結果を見る</button>`:`<button class="btn main" data-next>つぎへ</button>`):`<button class="btn main" data-check ${ready(i)?'':'disabled'}>こたえる</button>`);
+}
+function refreshBody(){$('body').innerHTML=body(st.cur);const b=bar.querySelector('[data-check]');if(b)b.disabled=!ready(st.cur);save();}
+
+function xs(){return Q.map((_,i)=>i).filter(i=>st.ok[i]===false);}
+function drawTop(){
+  const H=hist(),x=xs(),begun=st.ok.some(v=>v!=null);
+  let h=`<section class="card"><div class="row" style="flex-direction:column;align-items:stretch;gap:12px">`;
+  if(!st.ok1)h+=`<label class="grp" for="nm">名前（ひらがな）</label><input type="text" id="nm" value="${esc(st.name||'')}" placeholder="なまえ（ひらがな）" autocomplete="off" style="font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)"><button class="btn main" data-start ${(st.name||'').trim()?'':'disabled'}>${begun?'つづきから':'はじめる'}</button>`;
+  else{h+=`<button class="btn main" data-toend>結果とふりかえり</button>`;
+    if(x.length)h+=`<button class="btn" data-retry>前回まちがえた問題を解き直す（${x.length}問）</button>`;}
+  h+=`</div>`;
+  if(H.length)h+=`<div class="grp">これまでの結果</div><div class="note">${H.map(r=>esc(r)).join('<br>')}</div>`;
+  h+=`</section>`;
+  main.innerHTML=h;bar.innerHTML='';
+}
+function score(arr){const c={};SUBS.forEach(s=>c[s]=[0,0]);Q.forEach((q,i)=>{c[q.s][1]++;if(arr[i])c[q.s][0]++});return c;}
+function finishFirst(){ // 10問を1回目で終えたとき
+  if(st.ok1)return;
+  st.ok1=[...st.ok];st.ans1=[...st.ans];st.uns1=[...st.uns];st.done1=stamp();
+  const t=st.ok1.filter(Boolean).length,H=hist();H.push(`${st.done1}　${t}/${N}`);try{localStorage.setItem(HKEY,JSON.stringify(H.slice(-10)))}catch(e){}
+  save();
+}
+function reLine(){const k=Object.keys(st.reok).map(Number).sort((a,b)=>a-b);if(!k.length)return '';
+  const o=k.filter(i=>st.reok[i]),x=k.filter(i=>!st.reok[i]);
+  return `解き直し：○ ${o.length?o.map(i=>i+1).join(','):'なし'}／× ${x.length?x.map(i=>i+1).join(','):'なし'}`;}
+function outText(){const O=st.ok1||st.ok,A=st.ans1||st.ans,U=st.uns1||st.uns,c=score(O),tot=O.filter(Boolean).length;
+  const L=[`【${NAME}】${st.done1||stamp()}`,`名前：${(st.name||'').trim()||'未入力'}`,`正解 ${tot}/${N}（`+SUBS.map(s=>`${SUBJ[s]} ${c[s][0]}/${c[s][1]}`).join('・')+'）'];
+  const x=Q.map((q,i)=>i).filter(i=>O[i]===false),u=Q.map((q,i)=>i).filter(i=>U[i]);
+  L.push(`×：${x.length?x.map(i=>i+1).join(','):'なし'}`,`自信なし：${u.length?u.map(i=>i+1).join(','):'なし'}`);
+  const r=reLine();if(r)L.push(r);
+  if(st.memo.trim())L.push(`ひとこと：${st.memo.trim()}`);
+  L.push('','番号 教科 型 ○× ?=自信なし｜回答');
+  Q.forEach((q,i)=>{const a=String(A[i]||'なし');L.push(`${i+1} ${q.s} ${q.id} ${O[i]?'○':O[i]===false?'×':'－'}${U[i]?'?':''}｜${a.length>48?a.slice(0,48)+'…':a}`)});
+  return L.join('\n');}
+function csv(){const O=st.ok1||st.ok,A=st.ans1||st.ans,U=st.uns1||st.uns;
+  const e=v=>{v=String(v??'');return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const rows=[['名前','解いた日時','番号','教科','型ID','型の名前','出し方','正誤','自信なし','問題','本人の答え','正解','解き直し']];
+  Q.forEach((q,i)=>rows.push([(st.name||'').trim(),st.done1||stamp(),i+1,q.s,q.id,TYPE[q.id]||'',KIND[q.k],O[i]?'○':O[i]===false?'×':'',U[i]?'自信なし':'',plain(q),A[i]||'',correctText(q),st.reok[i]==null?'':st.reok[i]?'○':'×']));
+  return rows.map(r=>r.map(e).join(',')).join('\r\n')+'\r\n';}
+function mailText(){ // メールは短く（長い mailto はメールアプリによって切れるため）。○の問題は回答を省き、×の回答は20字まで
+  const O=st.ok1||st.ok,A=st.ans1||st.ans,U=st.uns1||st.uns,L=outText().split('\n');const k=L.indexOf('番号 教科 型 ○× ?=自信なし｜回答');
+  const head=L.slice(0,k);head.push('番号 教科 型 ○× ?=自信なし｜×の回答');
+  Q.forEach((q,i)=>{const a=String(A[i]||'なし');head.push(`${i+1} ${q.s} ${q.id} ${O[i]?'○':O[i]===false?'×':'－'}${U[i]?'?':''}`+(O[i]?'':'｜'+(a.length>20?a.slice(0,20)+'…':a)))});
+  return head.join('\n');}
+function subj(){const c=(st.ok1||st.ok).filter(Boolean).length;return (TEST?'【ためし】':'')+NAME+'の結果（'+((st.name||'').trim()?(st.name||'').trim()+' ':'')+c+'/'+N+'）';}
+function mailHref(){return `mailto:${MAILTO}?subject=${encodeURIComponent(subj())}&body=${encodeURIComponent(mailText())}`;}
+function gmailHref(){return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(MAILTO)}&su=${encodeURIComponent(subj())}&body=${encodeURIComponent(mailText())}`;}
+function refreshOut(){const o=$('out');if(o)o.textContent=outText();const m=$('mail');if(m)m.href=gmailHref();const m2=$('mail2');if(m2)m2.href=mailHref();if(!DL&&$('line'))$('line').href='https://line.me/R/share?text='+encodeURIComponent(outText());}
+let DL=null,dlTried=false;
+function drawEnd(){finishFirst();const O=st.ok1,c=score(O),tot=O.filter(Boolean).length,x=xs(),r=reLine();
+  main.innerHTML=`<section class="card"><div class="score">${tot} / ${N}</div><div class="sub3">${SUBS.map(s=>`<span class="t-${s}">${SUBJ[s]} ${c[s][0]}/${c[s][1]}</span>`).join('')}</div>
+  ${r?`<p style="font-weight:700">${esc(r)}</p>`:''}
+  <p class="note sendst"></p><p class="note">ふりかえり：問題をタップすると、その問題と説明をもう一度見られます。</p>
+  ${x.length?`<button class="btn main" data-retry style="width:100%">まちがえた問題を解き直す（${x.length}問）</button>`:''}</section>
+  <div class="list" style="margin-top:14px">${Q.map((q,i)=>{const now=st.ok[i],first=O[i];return `<div class="li"><span class="no">${i+1}</span><span class="mk ${first?'':'x'}">${first?'○':'×'}</span><span class="tx"><span class="t-${q.s}" style="font-weight:700">${q.s}</span>　<a href="#" data-go="${i}" style="color:inherit">${esc(TYPE[q.id]||'')}</a>${!first&&now?'<br><span class="note" style="color:var(--ok)">解き直しで○</span>':''}</span><span class="note">${(st.uns1||st.uns)[i]?'自信なし':''}</span></div>`}).join('')}</div>
+  <section class="card" style="margin-top:14px"><p class="q" style="margin-top:0">先生に結果を送る</p>
+  <label class="note" for="memo">むずかしかったところがあれば、ひとこと（なくてもOK）。</label><textarea id="memo">${esc(st.memo)}</textarea>
+  <p style="font-weight:700;margin:16px 0 8px">①②③の順に、全部やってください。</p>
+  <div class="row" style="flex-direction:column;align-items:stretch;gap:6px">
+  <a class="btn main" id="mail" href="${esc(gmailHref())}" target="_blank" rel="noopener">① メールで送る（Gmail）</a>
+  <p class="note" style="margin:0 0 8px">Gmailが開いたら、そのまま「送信」を押す。宛先：<span class="addr" style="font-size:15px">${MAILTO}</span><br>Gmailを使っていないときは <a id="mail2" href="${esc(mailHref())}" target="_blank" rel="noopener">ほかのメールアプリで送る</a>。どちらも開かないときは「結果をコピー」を押して、この宛先にメールで送る。</p>
+  <button class="btn" id="dl" type="button">② 結果をファイルに保存する</button>
+  <p class="note" id="dlnote" style="margin:0 0 8px">保存の画面が出たら「保存」を押す。</p>
+  <a class="btn" id="line" href="https://line.me/R/" target="_blank" rel="noopener" style="background:#06c755;border-color:#06c755;color:#fff">③ LINEでファイルを送る</a>
+  <p class="note" id="linenote" style="margin:0 0 8px">LINEで先生とのトークを開き、「＋」→「ファイル」から、②で保存したファイルを選んで送信する。</p>
+  </div>
+  <pre class="out" id="out">${esc(outText())}</pre><p id="cmsg" class="note" role="status"></p></section>`;
+  bar.innerHTML=`<button class="btn" data-copy>結果をコピー</button><button class="btn" data-top>はじめの画面</button>`;
+  if(!DL)noDL();
+}
+function noDL(){const d=$('dl');if(!d)return;d.hidden=true;$('dlnote').hidden=true;$('line').textContent='② LINEで結果を送る';$('line').href='https://line.me/R/share?text='+encodeURIComponent(outText());$('linenote').textContent='LINEが開いたら、先生を選んで送信を押す。開かないときは「結果をコピー」を押して、先生とのトークにはりつける。';}
+function draw(){drawStrip();if(st.view==='top')drawTop();else if(st.view==='end')drawEnd();else drawQ();sendNote();}
+function startRetry(){const x=xs();if(!x.length)return;st.re=x;x.forEach(i=>{st.ok[i]=null;st.ans[i]=null;st.uns[i]=false;st.work[i]={};delete st.reok[i];});st.cur=x[0];st.view='q';save();draw();window.scrollTo(0,0);}
+
+try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{DL=d||null;if(st.view==='end'){if(DL){const b=$('dl');if(b){b.hidden=false;$('dlnote').hidden=false;$('line').textContent='③ LINEでファイルを送る';$('line').href='https://line.me/R/';$('linenote').textContent='LINEで先生とのトークを開き、「＋」→「ファイル」から、②で保存したファイルを選んで送信する。';}}else noDL();}}).catch(()=>{DL=null;});}catch(e){}
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset,i=st.cur,q=Q[i],w=wk(i);
+  if(d.go!=null){e.preventDefault();st.cur=+d.go;st.view='q';save();draw();window.scrollTo(0,0);return;}
+  if(d.start!=null){if(!st.started)st.started=stamp();st.view='q';if(st.ok[st.cur]!=null){const n=nextOpen(st.cur);if(n!=null)st.cur=n;}save();draw();window.scrollTo(0,0);return;}
+  if(d.top!=null){st.view='top';save();draw();window.scrollTo(0,0);return;}
+  if(d.retry!=null){startRetry();return;}
+  if(d.c!=null){w.c=+d.c;refreshBody();return;}
+  if(d.r!=null){w.r=+d.r;refreshBody();return;}
+  if(d.m!=null){const m=w.m||(w.m=[]);const v=+d.m;const k=m.indexOf(v);k<0?m.push(v):m.splice(k,1);refreshBody();return;}
+  if(d.t!=null){(w.seq||(w.seq=[])).push(+d.t);refreshBody();return;}
+  if(d.undo!=null){(w.seq||[]).pop();refreshBody();return;}
+  if(d.clear!=null){w.seq=[];refreshBody();return;}
+  if(d.p!=null&&q.k==='sort'){const [a,b]=d.p.split(':').map(Number);(w.p||(w.p=[]))[a]=b;refreshBody();return;}
+  if(d.check!=null){if(!ready(i))return;judge(i);draw();return;}
+  if(d.next!=null){const n=nextOpen(i);st.cur=n==null?i:n;save();draw();window.scrollTo(0,0);return;}
+  if(d.prev!=null){st.cur=Math.max(0,i-1);save();draw();window.scrollTo(0,0);return;}
+  if(d.toend!=null){if(st.re&&st.re.every(j=>st.ok[j]!=null))st.re=null;st.view='end';save();draw();window.scrollTo(0,0);return;}
+  if(d.uns!=null){if(st.ok[i]!=null)return;st.uns[i]=!st.uns[i];save();const y=window.scrollY;drawQ();window.scrollTo(0,y);return;}
+  if(t.id==='dl'){const note=$('dlnote');if(!DL){noDL();return;}
+    const dd=new Date(),fn=`${TEST?'ためし_':''}苦手確認10問1212結果_${dd.getMonth()+1}-${dd.getDate()}_${dd.getHours()}${pad(dd.getMinutes())}.csv`;
+    try{await DL.save({filename:fn,data:'﻿'+csv()});note.textContent=`保存しました（${fn}）。次は③。`;}
+    catch(err){const c=err&&err.code;
+      if(c==='declined')note.textContent='保存されませんでした。もう一度②を押して「保存」を選んでください。';
+      else if(c==='rate_limited')note.textContent='少し待ってから、もう一度②を押してください。';
+      else{note.textContent='この画面では保存できませんでした。';DL=null;noDL();}}
+    return;}
+  if(d.copy!=null){const txt=outText(),msg=$('cmsg');
+    const fb=()=>{const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);let okc=false;try{okc=document.execCommand('copy')}catch(x){}msg.textContent=okc?'コピーしました。先生とのトークにはりつけて送ってください。':'自動でコピーできませんでした。上の文字が選ばれているので、長押しして「コピー」を選んでください。';};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>{msg.textContent='コピーしました。先生とのトークにはりつけて送ってください。'},fb);}else fb();return;}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'&&t.dataset.p!=null){const w=wk(st.cur);(w.p||(w.p=[]))[+t.dataset.p]=t.value===''?null:+t.value;const b=bar.querySelector('[data-check]');if(b)b.disabled=!ready(st.cur);save();}});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset&&t.dataset.n!=null){const w=wk(st.cur);(w.n||(w.n=Q[st.cur].f.map(()=>'')))[+t.dataset.n]=t.value;const b=bar.querySelector('[data-check]');if(b)b.disabled=!ready(st.cur);save();}
+  if(t.id==='nm'){st.name=t.value;const b=document.querySelector('[data-start]');if(b)b.disabled=!t.value.trim();save();}
+  if(t.id==='memo'){st.memo=t.value;save();refreshOut();}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.n!=null){const b=bar.querySelector('[data-check]');if(b&&!b.disabled)b.click();}});
+if(TEST){ // 先生のためし用：#test で開くと、ためしの結果（9/10）で結果画面から始まる。生徒の記録とは別の場所に残す
+  st=blank();st.ok=Array(N).fill(true);st.ok[4]=false;st.uns[2]=true;st.ans=Q.map(q=>correctText(q));st.ans[4]='（ためし）The teacher asked me open the window';
+  st.ok1=[...st.ok];st.ans1=[...st.ans];st.uns1=[...st.uns];st.done1=stamp();st.memo='ためしの送信です';st.name=st.name||'ためし';st.view='end';}
+save();
+draw();
+
+}
+</script>
+</body>
+</html>
