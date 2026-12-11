@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>弱点確認 1212（20問）</title>
+<style>
+  :root { --ink:#222; --line:#888; --accent:#2b5d8a; --ok:#2e7d32; --warn:#b26a00; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Hiragino Sans","Yu Gothic",sans-serif; font-size:19px; color:var(--ink); background:#fff; line-height:1.6; }
+  main { max-width:720px; margin:0 auto; padding:16px; }
+  h1 { font-size:24px; margin:8px 0 4px; }
+  .sub { color:#555; font-size:16px; margin-bottom:12px; }
+  .box { border:2px solid var(--line); border-radius:10px; padding:14px 16px; margin:12px 0; }
+  .tag { display:inline-block; border:1.5px solid var(--accent); color:var(--accent); border-radius:6px; padding:0 8px; font-size:15px; margin-bottom:6px; }
+  .qtext { white-space:pre-wrap; font-size:20px; margin:8px 0 14px; }
+  .choices button { display:block; width:100%; text-align:left; font-size:19px; padding:12px 14px; margin:8px 0; min-height:56px; border:2px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
+  .choices button.picked { border-color:var(--bad); border-width:3px; }
+  .choices button.answer { border-color:var(--ok); border-width:3px; background:#eef7ee; }
+  .numrow { display:flex; gap:10px; align-items:center; margin:10px 0; }
+  .numrow input { flex:1; font-size:22px; padding:10px; border:2px solid var(--line); border-radius:8px; min-height:56px; }
+  .btn { font-size:19px; padding:12px 18px; min-height:52px; border-radius:10px; border:2px solid var(--accent); background:var(--accent); color:#fff; }
+  .btn.sub2 { background:#fff; color:var(--accent); }
+  .hint { border-left:6px solid var(--warn); padding:8px 12px; margin:10px 0; background:#fff8ec; }
+  .reveal { border-left:6px solid var(--bad); padding:8px 12px; margin:10px 0; background:#fdf0ee; }
+  .good { border-left:6px solid var(--ok); padding:8px 12px; margin:10px 0; background:#eef7ee; }
+  .msg { color:#555; font-size:17px; margin:8px 0; }
+  .nav { display:flex; justify-content:space-between; gap:10px; margin-top:16px; }
+  table { width:100%; border-collapse:collapse; margin:8px 0; font-size:17px; }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  .mark { font-size:20px; font-weight:bold; text-align:center; width:44px; }
+  .small { font-size:15px; color:#555; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <div id="start">
+    <h1>弱点確認 1212</h1>
+    <div class="box" id="nameBox">
+      <p>自分の名前を、ひらがなでフルネームで書いてね。（れい：やまだはなこ）先生だけが見ます。</p>
+      <input id="nameIn" type="text" placeholder="ひらがなで入れる" style="font-size:22px;padding:10px;width:100%;border:2px solid #888;border-radius:8px;min-height:56px">
+      <div class="msg" id="nameMsg"></div>
+    </div>
+    <p class="sub">全20問・約20分。社会（歴史・地理・公民）と算数（文章題・平面図形）から、4問ずつ。</p>
+    <div class="box">
+      <p>答え方は、えらぶ問題と、数を入れる問題があります。</p>
+      <p>まちがえたら、<b>ヒント1</b>、<b>ヒント2</b>が出ます。3回目にまちがえたら答えが出るので、<b>その答えを自分で入れて</b>次へ進みます。</p>
+      <p class="small">途中でとじても、次に開いたとき続きからできます。</p>
+    </div>
+    <div class="nav"><span></span><button class="btn" id="startBtn">はじめる</button>
+    <div class="msg" id="sendst"></div></div>
+  </div>
+
+  <div id="quiz" class="hidden">
+    <div class="small" id="progress"></div>
+    <div class="box">
+      <span class="tag" id="area"></span>
+      <div class="qtext" id="qtext"></div>
+      <div id="answerArea"></div>
+      <div id="feedback"></div>
+    </div>
+    <div class="nav"><span></span><button class="btn hidden" id="nextBtn">次へ</button></div>
+  </div>
+
+  <div id="result" class="hidden">
+    <h1>結果</h1>
+    <div id="summary"></div>
+    <div class="nav">
+      <button class="btn sub2" id="copyBtn">結果をコピー</button>
+      <button class="btn sub2" id="resetBtn">最初からやりなおす</button>
+    </div>
+    <p class="msg" id="copyMsg"></p>
+  </div>
+</main>
+
+<script>
+const AREAS = ["社会・歴史", "社会・地理", "社会・公民", "算数・文章題", "算数・平面図形"];
+
+// kind: "choice" = えらぶ（choices の中から1つ）、"num" = 数を入れる
+const QUESTIONS = [
+  // 社会・歴史
+  { area: "社会・歴史", kind: "choice",
+    text: "次の出来事を、古い順にならべたものはどれですか。\n・大化の改新\n・白村江の戦い\n・壬申の乱\n・平城京への都の移転",
+    choices: ["大化の改新 → 白村江の戦い → 壬申の乱 → 平城京遷都",
+              "白村江の戦い → 大化の改新 → 壬申の乱 → 平城京遷都",
+              "大化の改新 → 壬申の乱 → 白村江の戦い → 平城京遷都",
+              "平城京遷都 → 大化の改新 → 壬申の乱 → 白村江の戦い"],
+    answer: 0,
+    hints: ["一番古いのは、蘇我氏をほろぼして始まった改革です。",
+            "白村江の戦い（663年）は、壬申の乱（672年）より前です。"] },
+  { area: "社会・歴史", kind: "choice",
+    text: "奈良時代について、ア〜ウの正しい・誤りの組み合わせとして正しいものはどれですか。\nア 聖武天皇は、各地に国分寺を建てるよう命じた。\nイ 墾田永年私財法によって、新しく開墾した土地の私有が認められた。\nウ 班田収授法は、室町時代に始まった制度である。",
+    choices: ["アとイが正しく、ウは誤り",
+              "アとウが正しく、イは誤り",
+              "イとウが正しく、アは誤り",
+              "アとイとウが正しい"],
+    answer: 0,
+    hints: ["ウの「室町時代」は年代がちがいます。班田収授法は、もっと昔の制度です。",
+            "アは聖武天皇、イは墾田永年私財法。どちらも奈良時代の政治のことです。"] },
+  { area: "社会・歴史", kind: "num",
+    text: "1274年の元寇（文永の役）と、1281年の元寇（弘安の役）は、何年あいだがありますか。\n（数字だけ入れる）",
+    answer: "7", unit: "年",
+    hints: ["2つの年号の差を計算しましょう。",
+            "大きい年号から小さい年号をひきます（1281−1274）。"] },
+  { area: "社会・歴史", kind: "choice",
+    text: "日本国憲法が施行された（実際に使われ始めた）のは、いつですか。",
+    choices: ["1945年", "1946年", "1947年", "1951年"],
+    answer: 2,
+    hints: ["1946年11月に公布されました。施行は、その半年ほどあとです。",
+            "施行の日（5月3日）は、今の「憲法記念日」です。"] },
+
+  // 社会・地理
+  { area: "社会・地理", kind: "choice",
+    text: "りんごの生産量が日本でいちばん多い県はどこですか。",
+    choices: ["青森県", "長野県", "岩手県", "山形県"],
+    answer: 0,
+    hints: ["東北地方の、いちばん北にある県です。",
+            "津軽地方が有名です。"] },
+  { area: "社会・地理", kind: "choice",
+    text: "冬に雪がたくさん降る地域の気候は、どれですか。",
+    choices: ["太平洋側の気候", "日本海側の気候", "瀬戸内の気候", "内陸の気候"],
+    answer: 1,
+    hints: ["冬は、北西から吹く季節風が、日本海の湿った空気を運んできます。",
+            "北陸地方や、東北の日本海側の県を思い出しましょう。"] },
+  { area: "社会・地理", kind: "choice",
+    text: "原料を船で輸入して、できた製品を船で輸出する工場を建てるのに、便利な場所はどこですか。",
+    choices: ["山の中（山地）", "内陸の高原", "海に面した臨海部（港の近く）", "盆地の奥"],
+    answer: 2,
+    hints: ["船で原料を運び入れたり、製品を運び出したりしやすい場所です。",
+            "海ぞいに工場が並ぶ工業地帯を思い出しましょう。"] },
+  { area: "社会・地理", kind: "num",
+    text: "縮尺25000分の1の地図で、地図の上の2cmの長さは、実際は何mですか。\n（数字だけ入れる）",
+    answer: "500", unit: "m",
+    hints: ["実際の長さ ＝ 地図の長さ × 25000 です。",
+            "2 × 25000 ＝ 50000cm。1mは100cmです。"] },
+
+  // 社会・公民
+  { area: "社会・公民", kind: "choice",
+    text: "内閣が結んだ条約を、認めるかどうか決めるのは、どの機関ですか。",
+    choices: ["内閣", "国会", "裁判所", "天皇"],
+    answer: 1,
+    hints: ["条約を結ぶのは内閣の仕事です。認めるのは、それとは別の機関です。",
+            "法律を決める機関が、条約も認めます。"] },
+  { area: "社会・公民", kind: "num",
+    text: "国会の常会（通常国会）の会期は、何日間ですか。\n（数字だけ入れる）",
+    answer: "150", unit: "日",
+    hints: ["1月に召集される国会です。",
+            "会期は、30日を5回ぶんくらいの長さです。"] },
+  { area: "社会・公民", kind: "choice",
+    text: "人権は、みんなの幸せのために、どんなとき制限されることがありますか。語句をえらびましょう。",
+    choices: ["法の下の平等", "公共の福祉", "国民主権", "平和主義"],
+    answer: 1,
+    hints: ["人権どうしがぶつかるとき、みんなの幸せを守るための考え方です。",
+            "憲法の12条と13条に出てくる言葉です。"] },
+  { area: "社会・公民", kind: "num",
+    text: "衆議院議員に立候補できる年齢（被選挙権）は、満何歳以上ですか。\n（数字だけ入れる）",
+    answer: "25", unit: "歳",
+    hints: ["投票できる年齢（選挙権）は18歳からです。立候補は、それより上です。",
+            "参議院は30歳以上です。衆議院は、それより若い年齢です。"] },
+
+  // 算数・文章題
+  { area: "算数・文章題", kind: "num",
+    text: "12%の食塩水400gに、水を加えて8%の食塩水にします。加える水は何gですか。\n（数字だけ入れる）",
+    answer: "200", unit: "g",
+    hints: ["食塩の重さは、水を入れても変わりません。400 × 0.12 は何gですか。",
+            "8%の食塩水の全体の重さは、食塩の重さ ÷ 0.08 で求められます。"] },
+  { area: "算数・文章題", kind: "num",
+    text: "Aさん1人だと10日、Bさん1人だと15日でおわる仕事があります。2人でいっしょにやると、何日でおわりますか。\n（数字だけ入れる）",
+    answer: "6", unit: "日",
+    hints: ["仕事全体を1とします。1日でAさんは、全体の何分の1をしますか。",
+            "Aさんは1/10、Bさんは1/15。2人で1日にする量は、この2つの和です。"] },
+  { area: "算数・文章題", kind: "num",
+    text: "30km はなれた2地点から、AさんとBさんが向かい合って同時に出発します。Aさんは時速4km、Bさんは時速6kmで歩きます。出会うのは何分後ですか。\n（数字だけ入れる）",
+    answer: "180", unit: "分",
+    hints: ["2人は1時間に、合わせて何km近づきますか。",
+            "2人の速さの和は時速10kmです。30 ÷ 10 で何時間か出し、分にしましょう。"] },
+  { area: "算数・文章題", kind: "num",
+    text: "定価を10%上げたあと、その値段を10%下げました。元の値段より何%安くなりましたか。\n（数字だけ入れる）",
+    answer: "1", unit: "%",
+    hints: ["元の値段を100とします。上げると110です。その10%下げるとどうなりますか。",
+            "110 × 0.9 ＝ ？ を、元の100と比べましょう。"] },
+
+  // 算数・平面図形
+  { area: "算数・平面図形", kind: "num",
+    text: "二等辺三角形の頂角（2つの等しい辺にはさまれた角）が40度のとき、底角は何度ですか。\n（数字だけ入れる）",
+    answer: "70", unit: "度",
+    hints: ["二等辺三角形の底角は、2つとも同じ大きさです。",
+            "三角形の3つの角の和は180度です。180 − 40 を2でわりましょう。"] },
+  { area: "算数・平面図形", kind: "choice",
+    text: "相似比が2：3の2つの三角形があります。面積の比はいくつですか。",
+    choices: ["2：3", "4：6", "4：9", "6：9"],
+    answer: 2,
+    hints: ["面積は、長さの比をそれぞれ2回かけて考えます。",
+            "2を2回かけると？ 3を2回かけると？"] },
+  { area: "算数・平面図形", kind: "num",
+    text: "正六角形を、中心から6つの同じ形の三角形に分けます。その三角形の中心の角（中心角）は何度ですか。\n（数字だけ入れる）",
+    answer: "60", unit: "度",
+    hints: ["まわり全体の角は360度です。",
+            "360度を6等分しましょう。"] },
+  { area: "算数・平面図形", kind: "num",
+    text: "1辺12cmの正方形の紙を、向かい合う辺どうしが重なるように半分に折って、長方形を作ります。その長方形のまわりの長さは何cmですか。\n（数字だけ入れる）",
+    answer: "36", unit: "cm",
+    hints: ["折ったあとの長方形の横は、もとの正方形と同じ12cmです。縦は何cmですか。",
+            "縦は6cmです。まわりは（縦 ＋ 横）× 2 で求めます。"] },
+];
+
+
+const EXEC='PASTE_PRIVATE_ENDPOINT_HERE'; // 先生の表への送り先。公開リポジトリには書かない（別の場所で管理）
+const NK='weak1212-namae-v1', QUE='weak1212-que-v1';
+let namae=''; try{namae=localStorage.getItem(NK)||''}catch(e){}
+let que=[]; try{que=JSON.parse(localStorage.getItem(QUE))||[]}catch(e){}
+const saveQ=()=>{try{localStorage.setItem(QUE,JSON.stringify(que))}catch(e){}};
+const STU=(()=>{try{return (new URLSearchParams(location.search).get('s')||'').replace(/[^0-9A-Za-z_\-]/g,'').slice(0,40)}catch(e){return ''}})();
+let sending=false, lastErr='';
+function upd(){ const t=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　送れない理由：${lastErr}`:''):'答えはすべて先生に届いています。'; const e=$("sendst"); if(e) e.textContent=t; }
+function flush(){
+  if(sending||!que.length) return;
+  if(EXEC.indexOf('PASTE_')===0){ lastErr='送り先が未設定です'; upd(); return; } sending=true; const r=que[0];
+  let t; const ctl=window.AbortController?new AbortController():null; if(ctl) t=setTimeout(()=>ctl.abort(),20000);
+  fetch(EXEC,{method:'POST',body:JSON.stringify(r),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:ctl?.signal})
+   .then(x=>x.text()).then(tx=>{ clearTimeout(t); if(tx.trim()==='ok'){ que.shift(); saveQ(); sending=false; lastErr=''; upd(); flush(); } else { sending=false; lastErr=tx.replace(/<[^>]*>/g,'').trim().slice(0,30); upd(); setTimeout(flush,5000);} })
+   .catch(e=>{ clearTimeout(t); sending=false; lastErr=String((e&&e.message)||e).slice(0,60); upd(); setTimeout(flush,5000); });
+}
+function enqueue(i){
+  const Qd=QUESTIONS[i], qs=state.q[i];
+  const mark=scoreMark(qs);
+  que.push({app:'kekka', student:STU, data:{
+    '名前（ひらがな）':namae, 'アプリ':'弱点確認1212', '解いた時刻':new Date().toLocaleString('ja-JP'),
+    '問題の番号':i+1, '分野':Qd.area, '問題':Qd.text.replace(/\n/g,' ').slice(0,60),
+    '結果':mark, '見たヒントの数':qs.revealed?2:Math.min(qs.wrong,2), 'まちがえた回数':qs.wrong,
+    '本人のまちがえた答え':(qs.ng||[]).join(' / '), '正しい答え':answerText(Qd) }});
+  saveQ(); upd(); flush();
+}
+
+const KEY = "weak_check_1212_v1";
+let state = { idx: 0, q: QUESTIONS.map(() => ({ wrong: 0, lastWrong: null, revealed: false, done: false })), started: false, finished: false };
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (s && Array.isArray(s.q) && s.q.length === QUESTIONS.length) state = s;
+  } catch (e) {}
+}
+
+const $ = (id) => document.getElementById(id);
+function show(id) { ["start", "quiz", "result"].forEach(x => $(x).classList.toggle("hidden", x !== id)); }
+
+function normNum(s) {
+  return String(s).normalize("NFKC").replace(/,/g, "").replace(/[^0-9.\-]/g, "");
+}
+function numEq(a, b) { return a !== "" && Number(a) === Number(b); }
+
+function scoreMark(qs) {
+  if (!qs.done) return "－";
+  if (qs.revealed) return "△";
+  if (qs.wrong === 0) return "◎";
+  return "○";
+}
+
+function renderQuiz() {
+  const i = state.idx;
+  const Qd = QUESTIONS[i];
+  const qs = state.q[i];
+  $("progress").textContent = `問題 ${i + 1} / ${QUESTIONS.length}`;
+  $("area").textContent = Qd.area;
+  $("qtext").textContent = Qd.text;
+  const area = $("answerArea");
+  const fb = $("feedback");
+  area.innerHTML = "";
+  fb.innerHTML = "";
+
+  // ヒントと答えの表示（今までの分）
+  if (qs.wrong >= 1 && !qs.done) {
+    for (let h = 0; h < Math.min(qs.wrong, 2); h++) {
+      const d = document.createElement("div");
+      d.className = "hint";
+      d.textContent = `ヒント${h + 1}：${Qd.hints[h]}`;
+      fb.appendChild(d);
+    }
+  }
+  if (qs.revealed && !qs.done) {
+    const d = document.createElement("div");
+    d.className = "reveal";
+    d.textContent = `正しい答えは「${answerText(Qd)}」です。自分で入れてみましょう。`;
+    fb.appendChild(d);
+  }
+  if (qs.done) {
+    const d = document.createElement("div");
+    d.className = qs.revealed ? "reveal" : "good";
+    d.textContent = qs.revealed
+      ? `答えは「${answerText(Qd)}」でした。（この問題は△）`
+      : (qs.wrong === 0 ? "1回で正解です。（◎）" : "ヒントで正解しました。（○）");
+    fb.appendChild(d);
+    $("nextBtn").textContent = i === QUESTIONS.length - 1 ? "結果を見る" : "次へ";
+    $("nextBtn").classList.remove("hidden");
+    return;
+  }
+  $("nextBtn").classList.add("hidden");
+
+  if (Qd.kind === "choice") {
+    const box = document.createElement("div");
+    box.className = "choices";
+    Qd.choices.forEach((c, k) => {
+      const b = document.createElement("button");
+      b.textContent = c;
+      b.onclick = () => choose(k);
+      if (qs.revealed && k === Qd.answer) b.classList.add("answer");
+      box.appendChild(b);
+    });
+    area.appendChild(box);
+  } else {
+    const row = document.createElement("div");
+    row.className = "numrow";
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.inputMode = "decimal";
+    inp.placeholder = Qd.unit ? `数字（${Qd.unit}は書かなくてよい）` : "数字";
+    inp.id = "numIn";
+    const btn = document.createElement("button");
+    btn.className = "btn";
+    btn.textContent = "答える";
+    btn.onclick = () => submitNum();
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") submitNum(); });
+    row.appendChild(inp);
+    row.appendChild(btn);
+    area.appendChild(row);
+    setTimeout(() => inp.focus(), 0);
+  }
+}
+
+function answerText(Qd) {
+  return Qd.kind === "choice" ? Qd.choices[Qd.answer] : Qd.answer + (Qd.unit || "");
+}
+
+function choose(k) {
+  const i = state.idx, Qd = QUESTIONS[i], qs = state.q[i];
+  if (k === Qd.answer) { finish(); return; }
+  if (qs.revealed) { showNote("正しい答えの選択肢を選んでください。"); return; }
+  if (qs.lastWrong === "c" + k) { showNote("さっきと同じ答えです。ヒントを読んで、ちがう答えを選びましょう。"); return; }
+  miss("c" + k, QUESTIONS[state.idx].choices[k]);
+}
+
+function submitNum() {
+  const i = state.idx, Qd = QUESTIONS[i], qs = state.q[i];
+  const raw = $("numIn") ? $("numIn").value : "";
+  const v = normNum(raw);
+  if (v === "" || isNaN(Number(v))) { showNote("数字を入れてください。"); return; }
+  if (numEq(v, Qd.answer)) { finish(); return; }
+  if (qs.revealed) { showNote("正しい答えを入れてください。"); return; }
+  if (qs.lastWrong === "n" + v) { showNote("さっきと同じ答えです。ヒントを読んで、ちがう答えを入れましょう。"); return; }
+  miss("n" + v, v);
+}
+
+function miss(tag, text) {
+  const i = state.idx, qs = state.q[i];
+  qs.lastWrong = tag;
+  qs.ng = (qs.ng || []).concat([text]);
+  qs.wrong += 1;
+  if (qs.wrong >= 3) qs.revealed = true;
+  save();
+  renderQuiz();
+}
+
+function finish() {
+  const qs = state.q[state.idx];
+  qs.done = true;
+  enqueue(state.idx);
+  save();
+  renderQuiz();
+}
+
+function showNote(text) {
+  const fb = $("feedback");
+  const d = document.createElement("div");
+  d.className = "msg";
+  d.textContent = text;
+  fb.appendChild(d);
+}
+
+function renderResult() {
+  const rows = AREAS.map(a => {
+    const idxs = QUESTIONS.map((q, k) => k).filter(k => QUESTIONS[k].area === a);
+    const marks = idxs.map(k => scoreMark(state.q[k]));
+    const cells = idxs.map((k, j) => `<td class="mark">${marks[j]}</td>`).join("");
+    return `<tr><td>${a}</td>${cells}</tr>`;
+  });
+  const head = `<tr><th>分野</th><th colspan="4">問題ごとの結果（◎1回で正解・○ヒントで正解・△答えを見た）</th></tr>`;
+  const counts = { "◎": 0, "○": 0, "△": 0 };
+  state.q.forEach(qs => { const m = scoreMark(qs); if (counts[m] !== undefined) counts[m]++; });
+  $("summary").innerHTML =
+    `<div class="box">◎ ${counts["◎"]}問　○ ${counts["○"]}問　△ ${counts["△"]}問（全${QUESTIONS.length}問）</div>` +
+    `<table>${head}${rows.join("")}</table>` +
+    `<p class="small">△の問題は、答えを見たものです。次に開くまでに、もう一度自分で解いてみましょう。</p>`;
+}
+
+function resultText() {
+  const lines = ["弱点確認 1212 の結果"];
+  QUESTIONS.forEach((Qd, k) => lines.push(`${k + 1}. ${Qd.area}：${scoreMark(state.q[k])}`));
+  return lines.join("\n");
+}
+
+$("startBtn").onclick = () => {
+  const v = ($("nameIn").value || namae || "").trim();
+  if (!/^[ぁ-ゖー]+$/.test(v)) { $("nameMsg").textContent = "名前は、ひらがなだけで書いてね。"; return; }
+  namae = v; try { localStorage.setItem(NK, namae); } catch (e) {}
+  state.started = true; save(); goTo(); upd();
+};
+if (namae) $("nameIn").value = namae;
+upd(); flush();
+$("nextBtn").onclick = () => {
+  if (state.idx >= QUESTIONS.length - 1) { state.finished = true; save(); showResult(); return; }
+  state.idx += 1; save(); renderQuiz();
+};
+function goTo() {
+  if (state.finished) return showResult();
+  show("quiz"); renderQuiz();
+}
+function showResult() {
+  show("result"); renderResult();
+}
+$("copyBtn").onclick = async () => {
+  try { await navigator.clipboard.writeText(resultText()); $("copyMsg").textContent = "コピーしました。"; }
+  catch (e) { $("copyMsg").textContent = "コピーできませんでした。下の文を選んで、コピーしてください。"; }
+};
+$("resetBtn").onclick = () => {
+  if (!confirm("最初からやりなおしますか？")) return;
+  state = { idx: 0, q: QUESTIONS.map(() => ({ wrong: 0, lastWrong: null, revealed: false, done: false })), started: false, finished: false };
+  save(); show("start");
+};
+
+load();
+if (state.finished) show("result"), renderResult();
+else if (state.started) goTo();
+else show("start");
+</script>
+</body>
+</html>
