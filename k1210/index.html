@@ -257,8 +257,9 @@ const saveQ=()=>{try{localStorage.setItem(QUE,JSON.stringify(que))}catch(e){}};
 let sending=false;
 const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
 /* 送り方：①ログインに関係しない直接の入口（doPost）へ送る ②だめなら google.script.run で送る。どちらも届いたら次へ */
-const done1=()=>{que.shift();saveQ();sending=false;lastErr='';sentN++;upd();flush()};
-const fail1=m=>{sending=false;lastErr=String(m||'').slice(0,80);upd();setTimeout(flush,5000)};
+const done1=()=>{que.shift();saveQ();sending=false;lastErr='';lastRaw='';sentN++;upd();flush()};
+/* 生徒に見せる理由は日本語の短い文にする（もとの英語などの理由は、先生が調べるときのために文字の上に指をのせると出る） */
+const fail1=m=>{sending=false;lastRaw=String(m||'').slice(0,80);lastErr=(navigator.onLine===false||/^通信/.test(lastRaw)&&!/abort/i.test(lastRaw))?'インターネットにつながっていません。Wi-Fiを確かめてね。':'先生の表が、今は受け取れないようです。';upd();setTimeout(flush,5000)};
 function viaRun(r,why){if(!online()){fail1(why);return}
  google.script.run.withSuccessHandler(done1).withFailureHandler(e=>fail1(why+' / '+((e&&e.message)||e))).saveRow(r)}
 function flush(){if(sending||!que.length)return;sending=true;const r=que[0];
@@ -266,9 +267,10 @@ function flush(){if(sending||!que.length)return;sending=true;const r=que[0];
  fetch(EXEC,{method:'POST',body:JSON.stringify(r),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:ctl?.signal})
   .then(x=>x.text()).then(tx=>{clearTimeout(t);if(tx.trim()==='ok')done1();else viaRun(r,'入口'+tx.replace(/<[^>]*>/g,'').trim().slice(0,30))})
   .catch(e=>{clearTimeout(t);viaRun(r,'通信 '+((e&&e.message)||e))})}
-let lastErr='',sentN=0;
+let lastErr='',lastRaw='',sentN=0;
 function upd(){const t=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　送れない理由：${lastErr}`:''):'答えはすべて先生に届いています。';
- document.querySelectorAll('#sendst,.sendst').forEach(e=>{e.textContent=t;e.style.color=que.length&&lastErr?'var(--ac)':''})}
+ document.querySelectorAll('#sendst,.sendst').forEach(e=>{e.textContent=t;e.title=que.length?lastRaw:'';e.style.color=que.length&&lastErr?'var(--ac)':''});
+ const c=document.getElementById('closeok');if(c){c.textContent=que.length?'まだ先生に届いていない答えがあります。上に「答えはすべて先生に届いています。」と出るまで、この画面を開いたままにしてね。':'答えは1問ごとに、先生の表に自動で届きます。このまま閉じてだいじょうぶです。';c.style.color=que.length?'var(--ac)':''}}
 function enqueue(q,s){const tag=s.done+'-'+(s.re?1:0)+'-'+(s.wrong||0);if(s.sent===tag)return;s.sent=tag;
  const sec=SECS.find(x=>x.k===q.s);
  que.push({app:'kekka',student:window.STUDENT||STU,data:{'名前（ひらがな）':namae,'アプリ':TITLE,'解いた時刻':new Date().toLocaleString('ja-JP'),'受験の番号':M().id,'問題の番号':q.i+1,'記号':lab(q),'分野':sec.t,'もとの問題':sec.src,'問題':q.q.replace(/<[^>]+>/g,'').slice(0,60),'1回目／解き直し':s.re?'解き直し':'1回目','結果':kekka(s),'見たヒントの数':s.gave?3:Math.min(s.tries||0,3),'まちがえた回数':s.wrong||0,'きっかけ':s.kk?'見た':'見ていない','ヒントボタンを押した回数':s.hb||0,'本人のまちがえた答え':(s.ng||[]).join(' / '),'正しい答え':ansText(q)}});
@@ -289,7 +291,7 @@ function result(){
   app.innerHTML=`<h1>おつかれさま</h1><div class="card pop"><h2>1回で正解 ${f} / ${Q.length}問</h2><div class="bar"><i style="width:${f/Q.length*100}%"></i></div>
   ${miss.length?`<p>きっかけ・ヒントを見た問題、まちがえた問題（${miss.length}問）</p><ul class="list">${miss.map(q=>`<li>${lab(q)}　${SECS.find(x=>x.k===q.s).t}：${q.q.replace(/<[^>]+>/g,'').slice(0,34)}…</li>`).join('')}</ul>`:'<p>全部1回で正解でした。</p>'}
   <div class="row"><button class="pri" id="h">もくじへ</button>${miss.length?'<button id="fr">ふりかえりをする</button>':''}</div></div>
-  <div class="card"><h2>先生への結果</h2><p id="sendst" style="font-weight:700"></p><p class="sub" style="margin:0">答えは1問ごとに、先生の表に自動で届きます。このまま閉じてだいじょうぶです。</p></div>
+  <div class="card"><h2>先生への結果</h2><p id="sendst" style="font-weight:700"></p><p class="sub" id="closeok" style="margin:0"></p></div>
   <div class="card"><h2>手が動くきっかけ　まとめ</h2><ul class="list">
   <li>等角図の円：①ひし形 ②辺のまん中に印 ③なめらかにつなぐ。角にはふれない。</li>
   <li>正二十面体：1つの頂点に5枚。5枚のかさ2つ＋帯10枚。</li>
