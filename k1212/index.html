@@ -188,7 +188,7 @@ const TYPE={"E02": "since・in＋年（現在完了か過去か）", "E06": "受
 const SUBJ={英:'英語',数:'数学',社:'社会',特:'特色検査'};
 const SUBS=['英','数','社','特'];
 const NAME='苦手確認10問1212';
-const MAILTO='infounityedu@gmail.com';
+const MAILTO=''; // 宛先は公開ページに書かない（先生が教室で伝える）
 const TEST=location.hash==='#test';const KEY=TEST?'da1212_test':'da1212',HKEY=TEST?'da1212_test_hist':'da1212_hist';
 const KIND={choice:'えらぶ',multi:'すべてえらぶ',two:'答え＋理由',order:'ならべかえ',tiles:'英文をつくる',spot:'まちがいさがし',sort:'なかま分け',match:'つなぐ',num:'数を書く'};
 const N=Q.length;
@@ -349,7 +349,7 @@ function drawEnd(){finishFirst();const O=st.ok1,c=score(O),tot=O.filter(Boolean)
   <p style="font-weight:700;margin:16px 0 8px">①②③の順に、全部やってください。</p>
   <div class="row" style="flex-direction:column;align-items:stretch;gap:6px">
   <a class="btn main" id="mail" href="${esc(gmailHref())}" target="_blank" rel="noopener">① メールで送る（Gmail）</a>
-  <p class="note" style="margin:0 0 8px">Gmailが開いたら、そのまま「送信」を押す。宛先：<span class="addr" style="font-size:15px">${MAILTO}</span><br>Gmailを使っていないときは <a id="mail2" href="${esc(mailHref())}" target="_blank" rel="noopener">ほかのメールアプリで送る</a>。どちらも開かないときは「結果をコピー」を押して、この宛先にメールで送る。</p>
+  <p class="note" style="margin:0 0 8px">Gmailが開いたら、そのまま「送信」を押す。宛先：先生から教えてもらったメールアドレス<br>Gmailを使っていないときは <a id="mail2" href="${esc(mailHref())}" target="_blank" rel="noopener">ほかのメールアプリで送る</a>。どちらも開かないときは「結果をコピー」を押して、この宛先にメールで送る。</p>
   <button class="btn" id="dl" type="button">② 結果をファイルに保存する</button>
   <p class="note" id="dlnote" style="margin:0 0 8px">保存の画面が出たら「保存」を押す。</p>
   <a class="btn" id="line" href="https://line.me/R/" target="_blank" rel="noopener" style="background:#06c755;border-color:#06c755;color:#fff">③ LINEでファイルを送る</a>
