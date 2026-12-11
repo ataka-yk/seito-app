@@ -165,7 +165,7 @@ const ansText=q=>q.t==='num'?q.a+q.u:(q.c[q.a].length<=1?q.c[q.a]:'アイウエ'
 const QUE='weak1212-que-v1';let que=[];try{que=JSON.parse(localStorage.getItem(QUE))||[]}catch(e){}
 const saveQ=()=>{try{localStorage.setItem(QUE,JSON.stringify(que))}catch(e){}};
 let sending=false;
-const EXEC='PASTE_PRIVATE_ENDPOINT_HERE'; // 先生の表への送り先。公開リポジトリには書かない（別の場所で管理）
+const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
 /* 送り方：①ログインに関係しない直接の入口（doPost）へ送る ②だめなら google.script.run で送る。どちらも届いたら次へ */
 const done1=()=>{que.shift();saveQ();sending=false;lastErr='';sentN++;upd();flush()};
 const fail1=m=>{sending=false;lastErr=String(m||'').slice(0,80);upd();setTimeout(flush,5000)};
