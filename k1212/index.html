@@ -110,24 +110,34 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 {
 const Q=[
 {s:'英',id:'E02',k:'choice',q:'「わたしは去年から、このクラブに入っている。」\nI (　　) a member of this club since last year.',o:['have been','was','am','will be'],a:0,
+ kq:'「去年から」は、いつからいつまで？',h:['「去年から」は、去年から今まで続いているという意味。','ずっと続いているときは、have（has）＋過去分詞。','was や am ではなく、been を入れよう。'],
  why:'since 〜（〜から今まで）は、今につながる現在完了：have been。was（過去形）や am（今）は since と合わない。「since があったら現在完了」と先に決める。in 2022 や last year だけなら過去形。'},
 {s:'社',id:'S02',k:'multi',q:'飛鳥〜奈良時代について、正しいものをすべて選ぼう。',o:['聖武天皇は、国ごとに国分寺を建てさせた。','万葉集には、防人や農民がよんだ歌ものっている。','遣唐使は、菅原道真の意見で、奈良時代に停止された。','奈良時代の都は、はじめから平安京に置かれていた。'],a:[0,1],
+ kq:'防人・農民の歌は、どの時代の歌集？',h:['聖武天皇は、国分寺と大仏をどうしたかな？','防人や農民の歌は、どの歌集にのっているかな？','平安京は、どの天皇が移した？'],
  why:'1つ目は○（聖武天皇＝国分寺・東大寺の大仏）。2つ目は○（万葉集には天皇・貴族だけでなく、防人や農民の歌もある）。3つ目は×：遣唐使の停止は894年、平安時代。4つ目は×：奈良時代の都は平城京（710）。平安京は桓武天皇が794年に移した。'},
 {s:'数',id:'M06',k:'num',q:'平行四辺形 ABCD で、辺 AD 上に AE：ED＝2：1 となる点 E をとり、BE と AC の交点を F とする。\n① BF：FE は？\n② △AEF の面積が 8cm² のとき、△ABF の面積は？',fig:'para',f:[{l:'① BF：FE＝',u:''},{l:'：',u:''},{l:'② ',u:'cm²'}],a:['3','2','12'],
+ kq:'平行な2本の線を、まず見つけよう。',h:['AD と BC は平行。','平行な線の間の、AEF と CBF は似た三角形（ちょうちょ）。','AE と CB の比は 2：3。だから EF と FB も 2：3。'],
  why:'AD∥BC なので、△AEF と △CBF はちょうちょの形（相似）。相似比は AE：CB＝2：3。だから EF：FB＝2：3、つまり BF：FE＝3：2。△ABF と △AEF は、頂点 A が同じで底辺が BF と FE。高さが同じなので面積比は底辺の比と同じ 3：2。△ABF＝8×3/2＝12cm²。'},
 {s:'特',id:'T01',k:'num',q:'Ms. Brown: For every 100 meters you go up, the temperature falls by 0.6℃. It is 20℃ at the foot of the mountain. The foot is 300 meters above sea level, and the top is 1,800 meters above sea level.\nHikari: Also, for every 1 m/s increase in wind speed, the temperature we feel falls by 1℃.\n（m/s＝秒速〜m）\n① 山頂の気温は何℃？\n② 山頂で、風速3m/s の風がふくと、体で感じる気温は何℃？',f:[{l:'① ',u:'℃'},{l:'② ',u:'℃'}],a:['11','8'],
+ kq:'高さのちがいを先に求めよう。',h:['山頂の標高は、ふもとより何m高い？','100mごとに0.6℃下がる。何回分？','風の分は、風速の数だけ下がる。'],
  why:'ふもと（300m）から山頂（1800m）までは 1500m 高い。100mごとに0.6℃下がるので 0.6×15＝9℃下がる。20－9＝11℃。風速1m/sごとに体感が1℃下がるので、3m/sなら3℃下がって 11－3＝8℃。高さは「標高の差」（1800－300）で計算する。'},
 {s:'英',id:'E27',k:'tiles',q:'「先生はわたしに、まどを開けるようにたのんだ。」\n語をタップして英文を作ろう（使わない語が2つある）。',t:['The','teacher','asked','me','to','open','the','window','said','opening'],a:['The teacher asked me to open the window'],
+ kq:'「たのむ」の型を思い出そう。',h:['「たのむ」は ask＋人＋to の形。','to のあとは、原形（open）。','ing形は、to のあとには使えない。'],
  why:'「人に〜するようにたのむ」は ask＋人＋to＋動詞の原形。asked me to open。say は「人に」をすぐうしろに置けないので said me は×。to のあとは原形なので opening は×。tell＋人＋to（〜するように言う）も同じ形。'},
 {s:'社',id:'S16',k:'choice',q:'1925年に成立した普通選挙法で、選挙権があたえられた人は？',o:['25歳以上のすべての男子','20歳以上のすべての男女','直接国税15円以上を納める25歳以上の男子','18歳以上のすべての男子'],a:0,
+ kq:'年表の順番を、1つずつ思い出そう。',h:['1925年（大正）の出来事から、年表を思い出そう。','1929年は、アメリカから始まった大きな不景気。','満州事変（1931）→ 国際連盟脱退（1933）→ 日中戦争（1937）→ 太平洋戦争（1941）。'],
  why:'1925年（加藤高明内閣）の普通選挙法は、納税額の条件をなくし、25歳以上のすべての男子に選挙権をあたえた。女性にはまだなかった（1945年に20歳以上の男女、2015年に法律で18歳以上になり、実施は2016年）。同じ年に、社会運動をおさえる治安維持法も成立した。「直接国税15円」は1890年（第1回総選挙）のときの条件。'},
 {s:'特',id:'T05',k:'choice',q:'表のきまりで、元の記号を暗号にする。\n暗号の列「●●○○●○●●●」を、元の記号の列にもどすと？',tbl:[['元の記号','■','▲','◆','★'],['暗号','○','●○','●●○','●●●']],o:['◆■▲★','▲▲■★','◆■■★','■◆▲★'],a:0,
+ kq:'表の記号を、左から1つずつ見よう。',h:['○だけの暗号は、元の記号の1つ目。','● で始まるときは、●○か●●○か●●●のどれか。','左から、区切れるところで区切ろう。'],
  why:'左から区切る。●●○｜○｜●○｜●●● → ◆・■・▲・★。「○」が出たらそこで1つ終わり、「●」が3つ続いたら ★ で終わり、というきまりで区切り方は1通りに決まる。'},
 {s:'英',id:'E06',k:'choice',q:'「その歌手は、若い人たちに知られている。」\nThe singer is known (　　) young people.',o:['to','as','for','of'],a:0,
+ kq:'「知られている」の前置詞は何？',h:['「人に知られている」の「に」は、英語では to。','be known to ＋人。','be known as は「〜として」、be known for は「〜で」。'],
  why:'be known to ＋人（〜に知られている）。be known as（〜として知られている）、be known for（〜で有名だ）とセットで区別する。「人に」知られているので to。受け身のあとは by だけではない。'},
 {s:'特',id:'T08',k:'num',q:'ある台風は、観測を始めて x 時間後に y km 移動した。x と y には y＝x²＋3x の関係がある。\n① 1時間後から4時間後までの、平均の速さは時速何km？\n② 移動した距離が40kmになるのは、何時間後？',f:[{l:'① 時速',u:'km'},{l:'② ',u:'時間後'}],a:['8','5'],
+ kq:'平均の速さは、距離÷時間。',h:['1時間後と4時間後の、y の値を出そう。','x＝1 → y＝4、x＝4 → y＝28。','距離は 28－4、時間は 4－1。②は x²＋3x＝40 を因数分解しよう。'],
  why:'① 1時間後は 1＋3＝4km、4時間後は 16＋12＝28km。進んだのは 28－4＝24km、かかったのは 4－1＝3時間。24÷3＝8（時速8km）。平均の速さ＝（y の増え方）÷（x の増え方）。② x²＋3x＝40 → x²＋3x－40＝0 → (x＋8)(x－5)＝0 → x＝5（x＞0）。'},
 {s:'英',id:'E22',k:'tiles',q:'「このかばんは、いくらですか。」\n語をタップして英文を作ろう（使わない語が2つある）。',t:['How','much','does','this','bag','cost','many','costs'],a:['How much does this bag cost'],
+ kq:'「どのくらいの時間」「いくら」の型を思い出そう。',h:['「どのくらい」は How＋形容詞か副詞。料金をたずねるなら How much。','does のあとの動詞は原形。','cost（原形）が正しい。costs や many は使わない。'],
  why:'値段をたずねるときは How much does 〜 cost? 。does があるので cost（原形）で、costs は×。How many は数をたずねるとき。疑問詞（How much）を文のはじめに置き、そのあとは疑問文の語順（does＋主語＋動詞）。'}
 ];
 
@@ -188,7 +198,7 @@ const TYPE={"E02": "since・in＋年（現在完了か過去か）", "E06": "受
 const SUBJ={英:'英語',数:'数学',社:'社会',特:'特色検査'};
 const SUBS=['英','数','社','特'];
 const NAME='苦手確認10問1212';
-const MAILTO=''; // 宛先は公開ページに書かない（先生が教室で伝える）
+const MAILTO='infounityedu@gmail.com';
 const TEST=location.hash==='#test';const KEY=TEST?'da1212_test':'da1212',HKEY=TEST?'da1212_test_hist':'da1212_hist';
 const KIND={choice:'えらぶ',multi:'すべてえらぶ',two:'答え＋理由',order:'ならべかえ',tiles:'英文をつくる',spot:'まちがいさがし',sort:'なかま分け',match:'つなぐ',num:'数を書く'};
 const N=Q.length;
@@ -198,7 +208,7 @@ const shuf=a=>{const b=a.map((_,i)=>i);for(let i=b.length-1;i>0;i--){const j=Mat
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nz=s=>String(s).replace(/[０-９．－／＝]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/ー|−/g,'-').replace(/\s/g,'').replace(/^\+/,'');
 const perm=Q.map(q=>q.k==='order'||q.k==='tiles'?shuf(q.t):null);
-const blank=()=>({cur:0,view:'top',ans:Array(N).fill(null),ok:Array(N).fill(null),uns:Array(N).fill(false),memo:'',name:'',work:{},ok1:null,ans1:null,uns1:null,re:null,reok:{},started:'',done1:''});
+const blank=()=>({cur:0,view:'top',ans:Array(N).fill(null),ok:Array(N).fill(null),uns:Array(N).fill(false),memo:'',name:'',hn:Array(N).fill(0),kk:Array(N).fill(false),work:{},ok1:null,ans1:null,uns1:null,re:null,reok:{},started:'',done1:''});
 let st=blank();
 try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.ans&&sv.ans.length===N){st=Object.assign(blank(),sv);st.view='top';}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -237,7 +247,7 @@ let sending=false,lastErr='';
 const saveQ=()=>{try{localStorage.setItem(QK,JSON.stringify(que.slice(-300)))}catch(e){}};
 function sendNote(){const t=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　送れない理由：${lastErr}`:''):'答えはすべて先生に届いています。';document.querySelectorAll('.sendst').forEach(e=>{e.textContent=t});}
 function enqueue(i,ok,txt){const q=Q[i];
-  que.push({app:'kekka',student:STU,data:{'名前（ひらがな）':(st.name||'').trim(),'アプリ':NAME+(TEST?'（ためし）':''),'解いた時刻':new Date().toLocaleString('ja-JP'),'問題の番号':i+1,'教科':q.s,'型ID':q.id,'結果':ok?'○':'×','自信なし':st.uns[i]?'自信なし':'','1回目／解き直し':st.re?'解き直し':'1回目','本人の答え':String(txt||'').slice(0,200),'正しい答え':correctText(q).slice(0,200)}});
+  que.push({app:'kekka',student:STU,data:{'名前（ひらがな）':(st.name||'').trim(),'アプリ':NAME+(TEST?'（ためし）':''),'解いた時刻':new Date().toLocaleString('ja-JP'),'問題の番号':i+1,'教科':q.s,'型ID':q.id,'結果':ok?'○':'×','自信なし':st.uns[i]?'自信なし':'','1回目／解き直し':st.re?'解き直し':'1回目','見たヒント':(st.hn||[])[i]||0,'きっかけ':(st.kk||[])[i]?'見た':'見ていない','本人の答え':String(txt||'').slice(0,200),'正しい答え':correctText(q).slice(0,200)}});
   saveQ();flush();}
 function flush(){if(sending||!que.length)return;sending=true;const r=que[0];let t;const ctl=window.AbortController?new AbortController():null;if(ctl)t=setTimeout(()=>ctl.abort(),20000);
   fetch(EXEC,{method:'POST',body:JSON.stringify(r),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:ctl?ctl.signal:undefined})
@@ -284,9 +294,11 @@ function body(i){const q=Q[i],w=wk(i),done=st.ok[i]!=null;let h='';
   return h;
 }
 function nextOpen(i){const L=inPlay();let n=L.find(j=>j>i&&st.ok[j]==null);if(n==null)n=L.find(j=>st.ok[j]==null);return n;}
+function hintBlock(i){const q=Q[i],n=(st.hn||[])[i]||0,k=(st.kk||[])[i],open=st.ok[i]==null;
+  return `${k?`<div class="hint"><b>きっかけ</b>　${esc(q.kq)}</div>`:''}${q.h.slice(0,n).map((h,j)=>`<div class="hint"><b>ヒント${j+1}</b>　${esc(h)}</div>`).join('')}${open?`<div class="row" style="gap:8px;flex-wrap:wrap">${k?'':'<button class="btn" data-kk>考え始めのきっかけを見る</button>'}${n<3?`<button class="btn" data-hint>ヒントを${n?'つぎ':'1つ'}見る</button>`:''}</div>`:''}`;}
 function drawQ(){const i=st.cur,q=Q[i];
   main.innerHTML=`<section class="card"><div class="meta"><span class="tag t-${q.s}">${SUBJ[q.s]}</span><span><b>${i+1}</b> / ${N}</span><span class="kind">${KIND[q.k]}</span>${st.re?'<span class="kind" style="color:var(--or)">解き直し</span>':''}</div>
-  <p class="q">${esc(q.q)}</p><div id="body">${body(i)}</div>${st.ok[i]==null?`<div class="unsure"><button data-uns class="${st.uns[i]?'on':''}" aria-pressed="${st.uns[i]}">${st.uns[i]?'☑':'☐'} 自信なし</button><span class="note">まよったときに押す</span></div>`:(st.uns[i]?'<p class="note">（自信なしで答えた）</p>':'')}</section>`;
+  <p class="q">${esc(q.q)}</p><div id="body">${body(i)}</div>${hintBlock(i)}${st.ok[i]==null?`<div class="unsure"><button data-uns class="${st.uns[i]?'on':''}" aria-pressed="${st.uns[i]}">${st.uns[i]?'☑':'☐'} 自信なし</button><span class="note">まよったときに押す</span></div>`:(st.uns[i]?'<p class="note">（自信なしで答えた）</p>':'')}</section>`;
   const done=st.ok[i]!=null,left=nextOpen(i);
   bar.innerHTML=`<button class="btn" data-prev ${i===0?'disabled':''}>まえへ</button>`+(done?(left==null?`<button class="btn main" data-toend>結果を見る</button>`:`<button class="btn main" data-next>つぎへ</button>`):`<button class="btn main" data-check ${ready(i)?'':'disabled'}>こたえる</button>`);
 }
@@ -349,7 +361,7 @@ function drawEnd(){finishFirst();const O=st.ok1,c=score(O),tot=O.filter(Boolean)
   <p style="font-weight:700;margin:16px 0 8px">①②③の順に、全部やってください。</p>
   <div class="row" style="flex-direction:column;align-items:stretch;gap:6px">
   <a class="btn main" id="mail" href="${esc(gmailHref())}" target="_blank" rel="noopener">① メールで送る（Gmail）</a>
-  <p class="note" style="margin:0 0 8px">Gmailが開いたら、そのまま「送信」を押す。宛先：先生から教えてもらったメールアドレス<br>Gmailを使っていないときは <a id="mail2" href="${esc(mailHref())}" target="_blank" rel="noopener">ほかのメールアプリで送る</a>。どちらも開かないときは「結果をコピー」を押して、この宛先にメールで送る。</p>
+  <p class="note" style="margin:0 0 8px">Gmailが開いたら、そのまま「送信」を押す。宛先：<span class="addr" style="font-size:15px">${MAILTO}</span><br>Gmailを使っていないときは <a id="mail2" href="${esc(mailHref())}" target="_blank" rel="noopener">ほかのメールアプリで送る</a>。どちらも開かないときは「結果をコピー」を押して、この宛先にメールで送る。</p>
   <button class="btn" id="dl" type="button">② 結果をファイルに保存する</button>
   <p class="note" id="dlnote" style="margin:0 0 8px">保存の画面が出たら「保存」を押す。</p>
   <a class="btn" id="line" href="https://line.me/R/" target="_blank" rel="noopener" style="background:#06c755;border-color:#06c755;color:#fff">③ LINEでファイルを送る</a>
@@ -361,7 +373,7 @@ function drawEnd(){finishFirst();const O=st.ok1,c=score(O),tot=O.filter(Boolean)
 }
 function noDL(){const d=$('dl');if(!d)return;d.hidden=true;$('dlnote').hidden=true;$('line').textContent='② LINEで結果を送る';$('line').href='https://line.me/R/share?text='+encodeURIComponent(outText());$('linenote').textContent='LINEが開いたら、先生を選んで送信を押す。開かないときは「結果をコピー」を押して、先生とのトークにはりつける。';}
 function draw(){drawStrip();if(st.view==='top')drawTop();else if(st.view==='end')drawEnd();else drawQ();sendNote();}
-function startRetry(){const x=xs();if(!x.length)return;st.re=x;x.forEach(i=>{st.ok[i]=null;st.ans[i]=null;st.uns[i]=false;st.work[i]={};delete st.reok[i];});st.cur=x[0];st.view='q';save();draw();window.scrollTo(0,0);}
+function startRetry(){const x=xs();if(!x.length)return;st.re=x;x.forEach(i=>{st.ok[i]=null;st.ans[i]=null;st.uns[i]=false;st.work[i]={};delete st.reok[i];if(st.hn)st.hn[i]=0;if(st.kk)st.kk[i]=false;});st.cur=x[0];st.view='q';save();draw();window.scrollTo(0,0);}
 
 try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{DL=d||null;if(st.view==='end'){if(DL){const b=$('dl');if(b){b.hidden=false;$('dlnote').hidden=false;$('line').textContent='③ LINEでファイルを送る';$('line').href='https://line.me/R/';$('linenote').textContent='LINEで先生とのトークを開き、「＋」→「ファイル」から、②で保存したファイルを選んで送信する。';}}else noDL();}}).catch(()=>{DL=null;});}catch(e){}
 
@@ -381,6 +393,8 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a')
   if(d.next!=null){const n=nextOpen(i);st.cur=n==null?i:n;save();draw();window.scrollTo(0,0);return;}
   if(d.prev!=null){st.cur=Math.max(0,i-1);save();draw();window.scrollTo(0,0);return;}
   if(d.toend!=null){if(st.re&&st.re.every(j=>st.ok[j]!=null))st.re=null;st.view='end';save();draw();window.scrollTo(0,0);return;}
+  if(d.kk!=null){if(st.ok[i]!=null)return;st.kk=st.kk||Array(N).fill(false);st.kk[i]=true;save();drawQ();return;}
+  if(d.hint!=null){if(st.ok[i]!=null)return;st.hn=st.hn||Array(N).fill(0);st.hn[i]=Math.min(3,(st.hn[i]||0)+1);save();drawQ();return;}
   if(d.uns!=null){if(st.ok[i]!=null)return;st.uns[i]=!st.uns[i];save();const y=window.scrollY;drawQ();window.scrollTo(0,y);return;}
   if(t.id==='dl'){const note=$('dlnote');if(!DL){noDL();return;}
     const dd=new Date(),fn=`${TEST?'ためし_':''}苦手確認10問1212結果_${dd.getMonth()+1}-${dd.getDate()}_${dd.getHours()}${pad(dd.getMinutes())}.csv`;
