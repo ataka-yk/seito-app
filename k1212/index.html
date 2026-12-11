@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>苦手確認10問1212</title>
-<meta name="claude:search" content="中学3年の英語・数学・社会・特色検査の確認アプリ10問。1問ずつ選ぶ・並べる・書く・図表を読む形で答え、○×と解説が出る。終わると結果をメール・ファイル保存・LINEで送り、まちがえた問題を解き直せる。">
+<meta name="claude:search" content="中学3年の英語・数学・社会・特色検査の確認アプリ10問。1問ずつ選ぶ・並べる・書く・図表を読む形で答え、○×と解説が出る。終わると結果が先生の表に自動で届き、まちがえた問題を解き直せる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=BIZ+UDPGothic:wght@400;700&display=swap">
 <style>
@@ -198,7 +198,7 @@ const TYPE={"E02": "since・in＋年（現在完了か過去か）", "E06": "受
 const SUBJ={英:'英語',数:'数学',社:'社会',特:'特色検査'};
 const SUBS=['英','数','社','特'];
 const NAME='苦手確認10問1212';
-const MAILTO='infounityedu@gmail.com';
+const NMRE=/^[ぁ-ゖ]{2,20}$/;
 const TEST=location.hash==='#test';const KEY=TEST?'da1212_test':'da1212',HKEY=TEST?'da1212_test_hist':'da1212_hist';
 const KIND={choice:'えらぶ',multi:'すべてえらぶ',two:'答え＋理由',order:'ならべかえ',tiles:'英文をつくる',spot:'まちがいさがし',sort:'なかま分け',match:'つなぐ',num:'数を書く'};
 const N=Q.length;
@@ -243,17 +243,25 @@ function judge(i){const q=Q[i],w=wk(i);let ok=false,txt='';
 const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
 const STU=(()=>{try{return (new URLSearchParams(location.search).get('s')||'').replace(/[^0-9A-Za-z_\-]/g,'').slice(0,40)}catch(e){return ''}})();
 const QK=KEY+'_que';let que=[];try{que=JSON.parse(localStorage.getItem(QK)||'[]')}catch(e){}
-let sending=false,lastErr='';
+let sending=false,lastErr='',lastRaw='';
 const saveQ=()=>{try{localStorage.setItem(QK,JSON.stringify(que.slice(-300)))}catch(e){}};
-function sendNote(){const t=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　送れない理由：${lastErr}`:''):'答えはすべて先生に届いています。';document.querySelectorAll('.sendst').forEach(e=>{e.textContent=t});}
+const online=()=>!!(window.google&&google.script&&google.script.run);
+function sendNote(){const t=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　送れない理由：${lastErr}`:''):'答えはすべて先生に届いています。';
+  document.querySelectorAll('.sendst').forEach(e=>{e.textContent=t;e.title=que.length?lastRaw:'';e.style.color=que.length&&lastErr?'var(--or)':''});
+  const c=$('closeok');if(c){c.textContent=que.length?'まだ先生に届いていない答えがあります。上に「答えはすべて先生に届いています。」と出るまで、この画面を開いたままにしてね。':'答えは1問ごとに、先生の表に自動で届きます。このまま閉じてだいじょうぶです。';}}
 function enqueue(i,ok,txt){const q=Q[i];
   que.push({app:'kekka',student:STU,data:{'名前（ひらがな）':(st.name||'').trim(),'アプリ':NAME+(TEST?'（ためし）':''),'解いた時刻':new Date().toLocaleString('ja-JP'),'問題の番号':i+1,'教科':q.s,'型ID':q.id,'結果':ok?'○':'×','自信なし':st.uns[i]?'自信なし':'','1回目／解き直し':st.re?'解き直し':'1回目','見たヒント':(st.hn||[])[i]||0,'きっかけ':(st.kk||[])[i]?'見た':'見ていない','本人の答え':String(txt||'').slice(0,200),'正しい答え':correctText(q).slice(0,200)}});
   saveQ();flush();}
+const done1=()=>{que.shift();saveQ();sending=false;lastErr='';lastRaw='';sendNote();flush()};
+/* 生徒に見せる理由は日本語の短い文にする（もとの理由は、先生が調べるときのために文字の上に指をのせると出る） */
+const fail1=m=>{sending=false;lastRaw=String(m||'').slice(0,80);lastErr=(navigator.onLine===false||/^通信/.test(lastRaw)&&!/abort/i.test(lastRaw))?'インターネットにつながっていません。Wi-Fiを確かめてね。':'先生の表が、今は受け取れないようです。';sendNote();setTimeout(flush,5000)};
+function viaRun(r,why){if(!online()){fail1(why);return}
+  google.script.run.withSuccessHandler(done1).withFailureHandler(e=>fail1(why+' / '+((e&&e.message)||e))).saveRow(r)}
 function flush(){if(sending||!que.length)return;sending=true;const r=que[0];let t;const ctl=window.AbortController?new AbortController():null;if(ctl)t=setTimeout(()=>ctl.abort(),20000);
   fetch(EXEC,{method:'POST',body:JSON.stringify(r),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:ctl?ctl.signal:undefined})
-   .then(x=>x.text()).then(tx=>{clearTimeout(t);sending=false;if(tx.trim()==='ok'){que.shift();saveQ();lastErr='';sendNote();flush()}else{lastErr='入口 '+tx.replace(/<[^>]*>/g,'').trim().slice(0,30);sendNote();setTimeout(flush,5000)}})
-   .catch(e=>{clearTimeout(t);sending=false;lastErr='通信 '+((e&&e.message)||e);sendNote();setTimeout(flush,5000)});}
-setInterval(flush,15000);
+   .then(x=>x.text()).then(tx=>{clearTimeout(t);if(tx.trim()==='ok')done1();else viaRun(r,'入口'+tx.replace(/<[^>]*>/g,'').trim().slice(0,30))})
+   .catch(e=>{clearTimeout(t);viaRun(r,'通信 '+((e&&e.message)||e))});}
+setInterval(flush,15000);setTimeout(flush,800);
 function correctText(q){
   switch(q.k){case'choice':return q.o[q.a];case'spot':return '「'+q.t[q.a]+'」';case'multi':return q.a.map(v=>q.o[v]).join('／');
   case'two':return q.o[q.a]+'。理由：'+q.ro[q.ra];case'order':return q.t.join(' → ');case'tiles':return q.a[0]+(/^(Shall|What|How|Who|Where|When|Can|Do|Will)/.test(q.a[0])?'?':'.');
@@ -308,7 +316,7 @@ function xs(){return Q.map((_,i)=>i).filter(i=>st.ok[i]===false);}
 function drawTop(){
   const H=hist(),x=xs(),begun=st.ok.some(v=>v!=null);
   let h=`<section class="card"><div class="row" style="flex-direction:column;align-items:stretch;gap:12px">`;
-  if(!st.ok1)h+=`<label class="grp" for="nm">名前（ひらがな）</label><input type="text" id="nm" value="${esc(st.name||'')}" placeholder="なまえ（ひらがな）" autocomplete="off" style="font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)"><button class="btn main" data-start ${(st.name||'').trim()?'':'disabled'}>${begun?'つづきから':'はじめる'}</button>`;
+  if(!st.ok1)h+=`<label class="grp" for="nm">名前（ひらがな）</label><input type="text" id="nm" value="${esc(st.name||'')}" placeholder="なまえ（ひらがな）れい：やまだはなこ" autocomplete="off" style="font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)"><p class="note" id="nmsg" style="margin:0;color:var(--or)"></p><button class="btn main" data-start ${NMRE.test(st.name||'')?'':'disabled'}>${begun?'つづきから':'はじめる'}</button>`;
   else{h+=`<button class="btn main" data-toend>結果とふりかえり</button>`;
     if(x.length)h+=`<button class="btn" data-retry>前回まちがえた問題を解き直す（${x.length}問）</button>`;}
   h+=`</div>`;
@@ -340,15 +348,7 @@ function csv(){const O=st.ok1||st.ok,A=st.ans1||st.ans,U=st.uns1||st.uns;
   const rows=[['名前','解いた日時','番号','教科','型ID','型の名前','出し方','正誤','自信なし','問題','本人の答え','正解','解き直し']];
   Q.forEach((q,i)=>rows.push([(st.name||'').trim(),st.done1||stamp(),i+1,q.s,q.id,TYPE[q.id]||'',KIND[q.k],O[i]?'○':O[i]===false?'×':'',U[i]?'自信なし':'',plain(q),A[i]||'',correctText(q),st.reok[i]==null?'':st.reok[i]?'○':'×']));
   return rows.map(r=>r.map(e).join(',')).join('\r\n')+'\r\n';}
-function mailText(){ // メールは短く（長い mailto はメールアプリによって切れるため）。○の問題は回答を省き、×の回答は20字まで
-  const O=st.ok1||st.ok,A=st.ans1||st.ans,U=st.uns1||st.uns,L=outText().split('\n');const k=L.indexOf('番号 教科 型 ○× ?=自信なし｜回答');
-  const head=L.slice(0,k);head.push('番号 教科 型 ○× ?=自信なし｜×の回答');
-  Q.forEach((q,i)=>{const a=String(A[i]||'なし');head.push(`${i+1} ${q.s} ${q.id} ${O[i]?'○':O[i]===false?'×':'－'}${U[i]?'?':''}`+(O[i]?'':'｜'+(a.length>20?a.slice(0,20)+'…':a)))});
-  return head.join('\n');}
-function subj(){const c=(st.ok1||st.ok).filter(Boolean).length;return (TEST?'【ためし】':'')+NAME+'の結果（'+((st.name||'').trim()?(st.name||'').trim()+' ':'')+c+'/'+N+'）';}
-function mailHref(){return `mailto:${MAILTO}?subject=${encodeURIComponent(subj())}&body=${encodeURIComponent(mailText())}`;}
-function gmailHref(){return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(MAILTO)}&su=${encodeURIComponent(subj())}&body=${encodeURIComponent(mailText())}`;}
-function refreshOut(){const o=$('out');if(o)o.textContent=outText();const m=$('mail');if(m)m.href=gmailHref();const m2=$('mail2');if(m2)m2.href=mailHref();if(!DL&&$('line'))$('line').href='https://line.me/R/share?text='+encodeURIComponent(outText());}
+function refreshOut(){const o=$('out');if(o)o.textContent=outText();if(!DL&&$('line'))$('line').href='https://line.me/R/share?text='+encodeURIComponent(outText());}
 let DL=null,dlTried=false;
 function drawEnd(){finishFirst();const O=st.ok1,c=score(O),tot=O.filter(Boolean).length,x=xs(),r=reLine();
   main.innerHTML=`<section class="card"><div class="score">${tot} / ${N}</div><div class="sub3">${SUBS.map(s=>`<span class="t-${s}">${SUBJ[s]} ${c[s][0]}/${c[s][1]}</span>`).join('')}</div>
@@ -358,24 +358,23 @@ function drawEnd(){finishFirst();const O=st.ok1,c=score(O),tot=O.filter(Boolean)
   <div class="list" style="margin-top:14px">${Q.map((q,i)=>{const now=st.ok[i],first=O[i];return `<div class="li"><span class="no">${i+1}</span><span class="mk ${first?'':'x'}">${first?'○':'×'}</span><span class="tx"><span class="t-${q.s}" style="font-weight:700">${q.s}</span>　<a href="#" data-go="${i}" style="color:inherit">${esc(TYPE[q.id]||'')}</a>${!first&&now?'<br><span class="note" style="color:var(--ok)">解き直しで○</span>':''}</span><span class="note">${(st.uns1||st.uns)[i]?'自信なし':''}</span></div>`}).join('')}</div>
   <section class="card" style="margin-top:14px"><p class="q" style="margin-top:0">先生に結果を送る</p>
   <label class="note" for="memo">むずかしかったところがあれば、ひとこと（なくてもOK）。</label><textarea id="memo">${esc(st.memo)}</textarea>
-  <p style="font-weight:700;margin:16px 0 8px">①②③の順に、全部やってください。</p>
+  <p class="sendst" style="font-weight:700;margin:16px 0 4px"></p><p class="note" id="closeok" style="margin:0 0 12px"></p>
+  <p class="note" style="margin:0 0 8px">答えは1問ごとに先生の表へ自動で届いています。下のファイル保存とLINEは、念のための控えです（しなくてもだいじょうぶ）。</p>
   <div class="row" style="flex-direction:column;align-items:stretch;gap:6px">
-  <a class="btn main" id="mail" href="${esc(gmailHref())}" target="_blank" rel="noopener">① メールで送る（Gmail）</a>
-  <p class="note" style="margin:0 0 8px">Gmailが開いたら、そのまま「送信」を押す。宛先：<span class="addr" style="font-size:15px">${MAILTO}</span><br>Gmailを使っていないときは <a id="mail2" href="${esc(mailHref())}" target="_blank" rel="noopener">ほかのメールアプリで送る</a>。どちらも開かないときは「結果をコピー」を押して、この宛先にメールで送る。</p>
-  <button class="btn" id="dl" type="button">② 結果をファイルに保存する</button>
+  <button class="btn" id="dl" type="button">結果をファイルに保存する（控え）</button>
   <p class="note" id="dlnote" style="margin:0 0 8px">保存の画面が出たら「保存」を押す。</p>
-  <a class="btn" id="line" href="https://line.me/R/" target="_blank" rel="noopener" style="background:#06c755;border-color:#06c755;color:#fff">③ LINEでファイルを送る</a>
-  <p class="note" id="linenote" style="margin:0 0 8px">LINEで先生とのトークを開き、「＋」→「ファイル」から、②で保存したファイルを選んで送信する。</p>
+  <a class="btn" id="line" href="https://line.me/R/" target="_blank" rel="noopener" style="background:#06c755;border-color:#06c755;color:#fff">LINEでファイルを送る（控え）</a>
+  <p class="note" id="linenote" style="margin:0 0 8px">LINEで先生とのトークを開き、「＋」→「ファイル」から、保存したファイルを選んで送信する。</p>
   </div>
   <pre class="out" id="out">${esc(outText())}</pre><p id="cmsg" class="note" role="status"></p></section>`;
   bar.innerHTML=`<button class="btn" data-copy>結果をコピー</button><button class="btn" data-top>はじめの画面</button>`;
   if(!DL)noDL();
 }
-function noDL(){const d=$('dl');if(!d)return;d.hidden=true;$('dlnote').hidden=true;$('line').textContent='② LINEで結果を送る';$('line').href='https://line.me/R/share?text='+encodeURIComponent(outText());$('linenote').textContent='LINEが開いたら、先生を選んで送信を押す。開かないときは「結果をコピー」を押して、先生とのトークにはりつける。';}
+function noDL(){const d=$('dl');if(!d)return;d.hidden=true;$('dlnote').hidden=true;$('line').textContent='LINEで結果を送る（控え）';$('line').href='https://line.me/R/share?text='+encodeURIComponent(outText());$('linenote').textContent='LINEが開いたら、先生を選んで送信を押す。開かないときは「結果をコピー」を押して、先生とのトークにはりつける。';}
 function draw(){drawStrip();if(st.view==='top')drawTop();else if(st.view==='end')drawEnd();else drawQ();sendNote();}
 function startRetry(){const x=xs();if(!x.length)return;st.re=x;x.forEach(i=>{st.ok[i]=null;st.ans[i]=null;st.uns[i]=false;st.work[i]={};delete st.reok[i];if(st.hn)st.hn[i]=0;if(st.kk)st.kk[i]=false;});st.cur=x[0];st.view='q';save();draw();window.scrollTo(0,0);}
 
-try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{DL=d||null;if(st.view==='end'){if(DL){const b=$('dl');if(b){b.hidden=false;$('dlnote').hidden=false;$('line').textContent='③ LINEでファイルを送る';$('line').href='https://line.me/R/';$('linenote').textContent='LINEで先生とのトークを開き、「＋」→「ファイル」から、②で保存したファイルを選んで送信する。';}}else noDL();}}).catch(()=>{DL=null;});}catch(e){}
+try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{DL=d||null;if(st.view==='end'){if(DL){const b=$('dl');if(b){b.hidden=false;$('dlnote').hidden=false;$('line').textContent='LINEでファイルを送る（控え）';$('line').href='https://line.me/R/';$('linenote').textContent='LINEで先生とのトークを開き、「＋」→「ファイル」から、保存したファイルを選んで送信する。';}}else noDL();}}).catch(()=>{DL=null;});}catch(e){}
 
 document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset,i=st.cur,q=Q[i],w=wk(i);
   if(d.go!=null){e.preventDefault();st.cur=+d.go;st.view='q';save();draw();window.scrollTo(0,0);return;}
@@ -398,10 +397,10 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a')
   if(d.uns!=null){if(st.ok[i]!=null)return;st.uns[i]=!st.uns[i];save();const y=window.scrollY;drawQ();window.scrollTo(0,y);return;}
   if(t.id==='dl'){const note=$('dlnote');if(!DL){noDL();return;}
     const dd=new Date(),fn=`${TEST?'ためし_':''}苦手確認10問1212結果_${dd.getMonth()+1}-${dd.getDate()}_${dd.getHours()}${pad(dd.getMinutes())}.csv`;
-    try{await DL.save({filename:fn,data:'﻿'+csv()});note.textContent=`保存しました（${fn}）。次は③。`;}
+    try{await DL.save({filename:fn,data:'﻿'+csv()});note.textContent=`保存しました（${fn}）。`;}
     catch(err){const c=err&&err.code;
-      if(c==='declined')note.textContent='保存されませんでした。もう一度②を押して「保存」を選んでください。';
-      else if(c==='rate_limited')note.textContent='少し待ってから、もう一度②を押してください。';
+      if(c==='declined')note.textContent='保存されませんでした。もう一度このボタンを押して「保存」を選んでください。';
+      else if(c==='rate_limited')note.textContent='少し待ってから、もう一度このボタンを押してください。';
       else{note.textContent='この画面では保存できませんでした。';DL=null;noDL();}}
     return;}
   if(d.copy!=null){const txt=outText(),msg=$('cmsg');
@@ -411,7 +410,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a')
 document.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'&&t.dataset.p!=null){const w=wk(st.cur);(w.p||(w.p=[]))[+t.dataset.p]=t.value===''?null:+t.value;const b=bar.querySelector('[data-check]');if(b)b.disabled=!ready(st.cur);save();}});
 document.addEventListener('input',e=>{const t=e.target;
   if(t.dataset&&t.dataset.n!=null){const w=wk(st.cur);(w.n||(w.n=Q[st.cur].f.map(()=>'')))[+t.dataset.n]=t.value;const b=bar.querySelector('[data-check]');if(b)b.disabled=!ready(st.cur);save();}
-  if(t.id==='nm'){st.name=t.value;const b=document.querySelector('[data-start]');if(b)b.disabled=!t.value.trim();save();}
+  if(t.id==='nm'){st.name=t.value;const ok=NMRE.test(t.value),m=$('nmsg');const b=document.querySelector('[data-start]');if(b)b.disabled=!ok;if(m)m.textContent=t.value&&!ok?'ひらがなだけで書いてね。スペース（あき）も入れないでね。':'';save();}
   if(t.id==='memo'){st.memo=t.value;save();refreshOut();}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.n!=null){const b=bar.querySelector('[data-check]');if(b&&!b.disabled)b.click();}});
 if(TEST){ // 先生のためし用：#test で開くと、ためしの結果（9/10）で結果画面から始まる。生徒の記録とは別の場所に残す
