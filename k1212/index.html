@@ -310,9 +310,10 @@ function drawQ(){const i=st.cur,q=Q[i];
   if(st.ok[i]==null&&!(st.rg||[])[i]){
     const RF=['きまりを思い出せなかった','きまりは知っていたが、使い分けで迷った','うっかり・読みまちがい'];const pick=(st.rf||[])[i];
     main.innerHTML=`<section class="card"><div class="meta"><span class="tag t-${q.s}">${SUBJ[q.s]}</span><span><b>${i+1}</b> / ${N}</span></div>
-    <p class="grp">まえに、この問題でまちがえたところ</p><div class="hint">${esc(q.p)}</div>
-    <p class="q" style="font-size:18px">今日、どこでつまずきそう？（えらんでから「この問題をとく」）</p>
-    <div class="opts">${RF.map((r,j)=>`<button class="opt ${pick===j?'on':''}" data-rf="${j}" aria-pressed="${pick===j}">${'あいう'[j]}）${esc(r)}</button>`).join('')}</div></section>`;
+    <p class="q" style="font-size:18px">この型で、前にどうまちがえたか、思い出してみよう。近いものを1つえらんでね。</p>
+    <div class="opts">${RF.map((r,j)=>`<button class="opt ${pick===j?'on':''}" data-rf="${j}" aria-pressed="${pick===j}">${'あいう'[j]}）${esc(r)}</button>`).join('')}</div>
+    ${pick!=null?`<p class="grp">まえにまちがえたところ</p><div class="hint">${esc(q.p)}</div>`:''}
+    </section>`;
     bar.innerHTML=`<button class="btn" data-prev ${i===0?'disabled':''}>まえへ</button><button class="btn main" data-solve ${pick==null?'disabled':''}>この問題をとく</button>`;
     return;
   }
