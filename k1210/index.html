@@ -37,7 +37,8 @@ button:disabled{opacity:.4}
 .fig text.m{fill:var(--sub);font-size:13px}
 .kk{border:2px dashed var(--ac);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--ng)}
 .kk b,.hint b{color:var(--ac)}
-.past{border-left:5px solid var(--ac);background:var(--ng);border-radius:10px;padding:12px 14px;margin:10px 0}.past .pq{font-weight:700;margin:0 0 8px}.past .pprob{background:var(--card);border-radius:8px;padding:10px 12px;margin:6px 0}.past .pa{margin:10px 0 0}
+.past{border-left:5px solid var(--ac);background:var(--ng);border-radius:10px;padding:12px 14px;margin:10px 0}.past .pq{font-weight:700;margin:0 0 8px}.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15em;font-size:.9em}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}.fr>span:last-child{padding:0 .2em}
+.past .pprob{background:var(--card);border-radius:8px;padding:10px 12px;margin:6px 0}.past .pa{margin:10px 0 0}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
 input.ans{font:700 26px "Zen Kaku Gothic New",sans-serif;width:180px;min-height:56px;padding:6px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);text-align:right}
 .unit{font-size:20px}
@@ -189,6 +190,8 @@ const S=i=>st[i]||(st[i]={tries:0,done:false,first:false,kk:false,gave:false});
 const app=document.getElementById('app');
 const M=()=>st.meta||(st.meta={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),start:Date.now()});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 分数は、教科書と同じ「上に分子、下に分母」で出す（文字だけの 4/3 は画面に出さない。表に送る文字は今までどおり） */
+const F=t=>String(t).replace(/(^|[^\d\/])(\d{1,3})\/(\d{1,3})(?![\d\/])/g,(m,p,a,b)=>p+'<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>');
 const stumbled=()=>Q.filter(q=>st[q.i]&&(st[q.i].done&&!st[q.i].first||st[q.i].prev));
 const lab=q=>q.s+(Q.filter(x=>x.s===q.s).indexOf(q)+1);
 const rec=s=>({done:!!s.done,first:!!s.first,kk:!!s.kk,hint:Math.min(s.tries||0,3),miss:s.wrong||0,gave:!!s.gave,ng:s.ng||[]});
@@ -231,19 +234,19 @@ function show(i){
   cur=i;const q=Q[i],s=S(i),sec=SECS.find(x=>x.k===q.s),qs=secQ(q.s),pos=qs.indexOf(q)+1,first=pos===1;
   app.innerHTML=`<div class="top"><button id="home">もくじ</button><span class="sub">${q.i+1} / ${Q.length}</span></div>
   <div class="card pop"><div class="sub">${sec.k}　${sec.t}（${sec.src}）　${pos}/${qs.length}</div>
-  ${first&&sec.past?`<div class="past"><p class="pq">まず思い出そう　<span class="sub" style="font-weight:400">${sec.past.src}</span></p><div class="pprob">${sec.past.p}</div>${sec.past.fig?`<div class="fig">${FIG[sec.past.fig]}</div>`:''}<p style="margin:8px 0 0">このとき、自分はどう答えたかな。</p><div id="pbox"><button id="pbtn" style="margin-top:10px">思い出したら おす</button></div></div>`:''}
+  ${first&&sec.past?`<div class="past"><p class="pq">まず思い出そう　<span class="sub" style="font-weight:400">${sec.past.src}</span></p><div class="pprob">${F(sec.past.p)}</div>${sec.past.fig?`<div class="fig">${FIG[sec.past.fig]}</div>`:''}<p style="margin:8px 0 0">このとき、自分はどう答えたかな。</p><div id="pbox"><button id="pbtn" style="margin-top:10px">思い出したら おす</button></div></div>`:''}
   ${first?`<p class="sub" style="margin:6px 0">${sec.lead}</p>`:''}
   <details class="set" ${first?'open':''}><summary>問題の設定</summary>${SET[q.s]}</details>
-  <div class="qt">${q.q}</div>${q.fig?`<div class="fig">${FIG[q.fig]}</div>`:''}
+  <div class="qt">${F(q.q)}</div>${q.fig?`<div class="fig">${FIG[q.fig]}</div>`:''}
   <div id="kk">${s.kk?kkHTML(q):`<button id="kb">考え始めのきっかけを見る</button>`}</div>
   ${q.t==='num'?`<form class="row" id="f"><input class="ans" id="in" inputmode="decimal" autocomplete="off" aria-label="答え" ${s.done?'disabled':''}><span class="unit">${q.u}</span><button class="pri" ${s.done?'disabled':''}>こたえる</button></form>`
-  :`<div class="ch">${q.c.map((c,j)=>`<button data-j="${j}" ${s.done?'disabled':''} class="${s.done&&j===q.a?'yes':''}">${c.length<=1?c:'アイウエ'[j]+'　'+c}</button>`).join('')}</div>`}
+  :`<div class="ch">${q.c.map((c,j)=>`<button data-j="${j}" ${s.done?'disabled':''} class="${s.done&&j===q.a?'yes':''}">${F(c.length<=1?c:'アイウエ'[j]+'　'+c)}</button>`).join('')}</div>`}
   <div id="hs">${hintsHTML(q,s)}</div><div id="res">${s.done?resHTML(q,s):''}</div>
   ${s.done?'':`<div class="row"><button id="hb">ヒントを1つ見る</button></div>`}
   <div class="padbar"><strong>書きこみ欄（指やペンで書ける）</strong><button id="clr">消す</button></div>
   <div class="pad"><canvas id="cv"></canvas></div></div><p class="sendst sub"></p>`;upd();
   app.querySelector('#home').onclick=home;
-  const pb=app.querySelector('#pbtn');if(pb)pb.onclick=()=>{app.querySelector('#pbox').innerHTML=`<p class="pa"><b>そのときは</b>　${sec.past.a}<br><span class="sub">→ 今日の問題で、ここをたしかめよう。</span></p>`};
+  const pb=app.querySelector('#pbtn');if(pb)pb.onclick=()=>{app.querySelector('#pbox').innerHTML=`<p class="pa"><b>そのときは</b>　${F(sec.past.a)}<br><span class="sub">→ 今日の問題で、ここをたしかめよう。</span></p>`};
   const kb=app.querySelector('#kb');if(kb)kb.onclick=()=>{s.kk=true;save();app.querySelector('#kk').innerHTML=kkHTML(q)};
   const f=app.querySelector('#f');if(f)f.onsubmit=e=>{e.preventDefault();const v=parse(app.querySelector('#in').value);if(isNaN(v))return;judge(q,Math.abs(v-q.a)<1e-6,app.querySelector('#in').value.trim())};
   app.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===q.a;if(!ok){b.classList.add('no');b.disabled=true}else b.classList.add('yes');judge(q,ok,q.c[+b.dataset.j].length<=1?q.c[+b.dataset.j]:'アイウエ'[+b.dataset.j]+' '+q.c[+b.dataset.j])});
@@ -251,9 +254,9 @@ function show(i){
   bindNext();pad();scrollTo(0,0);
 }
 const kekka=s=>!s||!s.done?'まだ':s.first?'○（何も見ずに正解）':s.gave?'答えを見た':s.wrong?s.wrong+'回まちがえてから正解':s.tries>0?'ヒント'+Math.min(s.tries,3)+'つ見て正解':'きっかけを見て正解';
-const kkHTML=q=>`<div class="kk"><b>考え始めのきっかけ</b><br>${q.k}</div>`;
-const hintsHTML=(q,s)=>q.h.slice(0,s.done&&s.first?0:Math.min(s.tries,3)).map((h,j)=>`<div class="hint"><b>ヒント${j+1}</b>　${h}</div>`).join('');
-const resHTML=(q,s)=>(s.gave?`<div class="miss"><h3>答え ${ansText(q)}</h3>`:`<div class="good"><h3>正解！ ${ansText(q)}${s.first?'（1回で正解）':''}</h3>`)+`<b>解き方</b><br>${q.x}</div><div class="row"><button class="pri" id="nx">次へ</button></div>`;
+const kkHTML=q=>`<div class="kk"><b>考え始めのきっかけ</b><br>${F(q.k)}</div>`;
+const hintsHTML=(q,s)=>q.h.slice(0,s.done&&s.first?0:Math.min(s.tries,3)).map((h,j)=>`<div class="hint"><b>ヒント${j+1}</b>　${F(h)}</div>`).join('');
+const resHTML=(q,s)=>(s.gave?`<div class="miss"><h3>答え ${F(ansText(q))}</h3>`:`<div class="good"><h3>正解！ ${F(ansText(q))}${s.first?'（1回で正解）':''}</h3>`)+`<b>解き方</b><br>${F(q.x)}</div><div class="row"><button class="pri" id="nx">次へ</button></div>`;
 const ansText=q=>q.t==='num'?q.a+q.u:(q.c[q.a].length<=1?q.c[q.a]:'アイウエ'[q.a]+'　'+q.c[q.a]);
 /* 先生の表（Googleスプレッドシート）へ1問ずつ送る。つながらないときはiPadにためて、あとで送る */
 const QUE='k1210-que-v1';let que=[];try{que=JSON.parse(localStorage.getItem(QUE))||[]}catch(e){}
@@ -293,7 +296,7 @@ function bindNext(){const nx=app.querySelector('#nx');if(nx)nx.onclick=()=>{if(m
 function result(){
   cur=-1;const f=Q.filter(q=>S(q.i).first).length,miss=Q.filter(q=>S(q.i).done&&!S(q.i).first);
   app.innerHTML=`<h1>おつかれさま</h1><div class="card pop"><h2>1回で正解 ${f} / ${Q.length}問</h2><div class="bar"><i style="width:${f/Q.length*100}%"></i></div>
-  ${miss.length?`<p>きっかけ・ヒントを見た問題、まちがえた問題（${miss.length}問）</p><ul class="list">${miss.map(q=>`<li>${lab(q)}　${SECS.find(x=>x.k===q.s).t}：${q.q.replace(/<[^>]+>/g,'').slice(0,34)}…</li>`).join('')}</ul>`:'<p>全部1回で正解でした。</p>'}
+  ${miss.length?`<p>きっかけ・ヒントを見た問題、まちがえた問題（${miss.length}問）</p><ul class="list">${miss.map(q=>`<li>${lab(q)}　${SECS.find(x=>x.k===q.s).t}：${F(q.q.replace(/<[^>]+>/g,'').slice(0,34))}…</li>`).join('')}</ul>`:'<p>全部1回で正解でした。</p>'}
   <div class="row"><button class="pri" id="h">もくじへ</button>${miss.length?'<button id="fr">ふりかえりをする</button>':''}</div></div>
   <div class="card"><h2>先生への結果</h2><p id="sendst" style="font-weight:700"></p><p class="sub" id="closeok" style="margin:0"></p></div>
   <div class="card"><h2>手が動くきっかけ　まとめ</h2><ul class="list">
@@ -324,10 +327,10 @@ function review(){
  app.innerHTML=`<div class="top"><button id="home">もくじ</button><span class="sub">${L.length}問</span></div><h1>ふりかえり</h1>
  <p class="sub">つまずいた問題を見直そう。自分が入れた答えと、正しい考え方をくらべてから「解き直す」をおしてね。</p>
  ${L.length?L.map(q=>{const s=st[q.i],pv=s.prev,used=s.done?(s.gave?3:Math.min(s.tries,3)):0;
- return `<div class="card"><div class="sub">${lab(q)}　${SECS.find(x=>x.k===q.s).t}</div><div class="qt">${q.q}</div>${q.fig?`<div class="fig">${FIG[q.fig]}</div>`:''}
- <p style="margin:6px 0">${pv?`前回：${pv.gave?'答えを見た':'ヒント'+pv.hint+'つ'}${pv.ng?.length?'・入れた答え「'+pv.ng.map(esc).join('」「')+'」':''}<br>`:''}${s.done?`${pv?'今回':'あなた'}：${kekka(s)}${s.ng?.length?'・入れた答え「'+s.ng.map(esc).join('」「')+'」':''}`:'解き直しのとちゅう'}</p>
- ${s.done?`<div class="kk"><b>考え始めのきっかけ</b><br>${q.k}</div>${q.h.slice(0,used).map((h,j)=>`<div class="hint"><b>ヒント${j+1}</b>　${h}</div>`).join('')}
- <div class="good"><h3>正しい答え ${esc(ansText(q))}</h3><b>解き方</b><br>${q.x}</div>`:''}
+ return `<div class="card"><div class="sub">${lab(q)}　${SECS.find(x=>x.k===q.s).t}</div><div class="qt">${F(q.q)}</div>${q.fig?`<div class="fig">${FIG[q.fig]}</div>`:''}
+ <p style="margin:6px 0">${pv?`前回：${pv.gave?'答えを見た':'ヒント'+pv.hint+'つ'}${pv.ng?.length?'・入れた答え「'+pv.ng.map(x=>F(esc(x))).join('」「')+'」':''}<br>`:''}${s.done?`${pv?'今回':'あなた'}：${kekka(s)}${s.ng?.length?'・入れた答え「'+s.ng.map(x=>F(esc(x))).join('」「')+'」':''}`:'解き直しのとちゅう'}</p>
+ ${s.done?`<div class="kk"><b>考え始めのきっかけ</b><br>${F(q.k)}</div>${q.h.slice(0,used).map((h,j)=>`<div class="hint"><b>ヒント${j+1}</b>　${F(h)}</div>`).join('')}
+ <div class="good"><h3>正しい答え ${F(esc(ansText(q)))}</h3><b>解き方</b><br>${F(q.x)}</div>`:''}
  <div class="row"><button class="pri" data-r="${q.i}">${s.done?'解き直す':'つづきを解く'}</button></div></div>`}).join(''):'<div class="card"><p>つまずいた問題はありません。</p></div>'}`;
  app.querySelector('#home').onclick=home;
  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const i=+b.dataset.r,o=st[i];
