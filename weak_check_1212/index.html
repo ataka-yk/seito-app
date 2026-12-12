@@ -140,7 +140,6 @@ function show(i){
   app.innerHTML=`<div class="top"><button id="home">もくじ</button><span class="sub">${q.i+1} / ${Q.length}</span></div>
   <div class="card pop"><div class="sub">${sec.k}　${sec.t}（${sec.src}）　${pos}/${qs.length}</div>
   ${first?`<p class="sub" style="margin:6px 0">${sec.lead}</p>`:''}
-  <details class="set" ${first?'open':''}><summary>問題の設定</summary>${SET[q.s]}</details>
   <div class="qt">${q.q}</div>${q.fig?`<div class="fig">${FIG[q.fig]}</div>`:''}
   
   ${q.t==='num'?`<form class="row" id="f"><input class="ans" id="in" inputmode="decimal" autocomplete="off" aria-label="答え" ${s.done?'disabled':''}><span class="unit">${q.u}</span><button class="pri" ${s.done?'disabled':''}>こたえる</button></form>`
@@ -197,7 +196,7 @@ function bindNext(){const nx=app.querySelector('#nx');if(nx)nx.onclick=()=>{if(m
 function result(){
   cur=-1;const f=Q.filter(q=>S(q.i).first).length,miss=Q.filter(q=>S(q.i).done&&!S(q.i).first);
   app.innerHTML=`<h1>おつかれさま</h1><div class="card pop"><h2>1回で正解 ${f} / ${Q.length}問</h2><div class="bar"><i style="width:${f/Q.length*100}%"></i></div>
-  ${miss.length?`<p>ヒントを見た問題、まちがえた問題（${miss.length}問）</p><ul class="list">${miss.map(q=>`<li>${lab(q)}　${SECS.find(x=>x.k===q.s).t}：${q.q.replace(/<[^>]+>/g,'').slice(0,34)}…</li>`).join('')}</ul>`:'<p>全部1回で正解でした。</p>'}
+  ${miss.length?`<p>ヒントを見た問題、まちがえた問題（${miss.length}問）</p><ul class="list">${miss.map(q=>{const x=S(q.i);return `<li><div class="sub">${lab(q)}　${SECS.find(y=>y.k===q.s).t}</div><div class="qt" style="font-size:17px">${q.q}</div><div class="sub">あなた：${kekka(x)}${x.ng?.length?'・入れた答え「'+x.ng.map(esc).join('」「')+'」':''}</div></li>`}).join('')}</ul>`:'<p>全部1回で正解でした。</p>'}
   <div class="row"><button class="pri" id="h">もくじへ</button>${miss.length?'<button id="fr">ふりかえりをする</button>':''}</div></div>
   <div class="card"><h2>先生への結果</h2><p id="sendst" style="font-weight:700"></p><p class="sub" style="margin:0">答えは1問ごとに、先生の表に自動で届きます。このまま閉じてだいじょうぶです。</p></div>
 `;
