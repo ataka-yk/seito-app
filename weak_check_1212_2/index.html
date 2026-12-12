@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>弱点ふりかえり 1212②（10問）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbf7;--card:#fff;--ink:#1b2a4a;--sub:#5b6782;--line:#dfe5ee;--ac:#d9480f;--ok:#2b8a3e;--hi:#ffe8cc;--okbg:#ebfbee;--ng:#fff4e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Klee One","Zen Kaku Gothic New",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:20px 18px 80px}
+h1{font:700 30px/1.2 "Zen Kaku Gothic New",sans-serif;margin:8px 0}
+h2{font:700 21px/1.3 "Zen Kaku Gothic New",sans-serif;margin:0}
+.sub{color:var(--sub);font-size:15px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+button{font:700 17px "Zen Kaku Gothic New",sans-serif;min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.qt{font-size:20px;margin:12px 0}
+.old{border-left:5px solid var(--ac);background:var(--ng);border-radius:10px;padding:14px 16px;margin:10px 0}
+.wrong{background:#fff;border:1.5px dashed var(--ac);border-radius:10px;padding:10px 14px;margin:8px 0}
+.fig svg{width:100%;max-width:420px;height:auto;display:block;margin:8px auto;font:15px "Zen Kaku Gothic New",sans-serif}
+input.ans{font:700 26px "Zen Kaku Gothic New",sans-serif;width:180px;min-height:56px;padding:6px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);text-align:right}
+.unit{font-size:20px}
+.ch{display:grid;gap:10px;margin:12px 0}.ch button{text-align:left;font-weight:500;border-width:1.5px}
+.ch button.no{text-decoration:line-through;opacity:.45}.ch button.yes{border-color:var(--ok);background:var(--okbg)}
+.hint{background:var(--ng);border-radius:12px;padding:12px 14px;margin:8px 0}
+.hint b{color:var(--ac)}
+.good{background:var(--okbg);border:2px solid var(--ok);border-radius:12px;padding:14px;margin:12px 0}
+.good h3{margin:0 0 6px;font:700 19px "Zen Kaku Gothic New",sans-serif;color:var(--ok)}
+.miss{background:var(--ng);border:2px solid var(--ac);border-radius:12px;padding:14px;margin:12px 0}
+.miss h3{margin:0 0 6px;font:700 19px "Zen Kaku Gothic New",sans-serif;color:var(--ac)}
+.sendst{font-weight:700}
+</style></head><body><div class="wrap" id="app"><h1>弱点ふりかえり 1212②</h1><p>読みこみ中…</p></div>
+<script>
+/* 10問。各問は「まちがえた問題（ふりかえり）→ 出題」の順に出す。
+   ふりかえりには、元の問題の文と、本人がまちがえた答え（記録があるもの）を出す。 */
+const Q=[
+{s:"A",sec:"社会・歴史",
+ old:"平将門の乱・前九年合戦と同じころの出来事はどれか（7月サピオ 1-(5)1）",oldRate:"全体の正答率 45.6%",mine:null,
+ q:"平将門の乱（939年）と同じころに、瀬戸内海で起きた乱はどれですか。",t:"choice",a:0,
+ c:["藤原純友の乱","墾田永年私財法（743年）","大化の改新（645年）","応仁の乱（1467年）"],
+ h:["この乱は平安時代の前半、10世紀の前半に起きました。","同じころ、瀬戸内海では海賊が暴れて、朝廷が鎮圧に追われました。","2つの乱は、まとめて「承平・天慶の乱」と呼ばれます。"],
+ x:"平将門の乱と藤原純友の乱は、ともに939年ころに起きた乱（承平・天慶の乱）。墾田永年私財法は743年、大化の改新は645年、応仁の乱は1467年。"},
+{s:"A",sec:"社会・歴史",
+ old:"元寇（博多湾に元・高麗軍が来たとき）の執権と、御家人への恩賞（5月マンスリー 1-(7)）",oldRate:"全体の正答率 73.0%",mine:null,
+ q:"1274年と1281年の元寇のとき、幕府の執権はだれでしたか。",t:"choice",a:0,
+ c:["北条時宗","北条政子","北条泰時","足利尊氏"],
+ h:["元寇のとき、幕府の一番上で政治を動かしていたのは執権です。","執権は、北条氏が代々つとめました。","1268年に元の使者が来たとき、執権の位にあった人です。"],
+ x:"元寇のとき、執権は北条時宗でした。北条政子は鎌倉幕府の初期、北条泰時は3代目の執権、足利尊氏は室町幕府の初代将軍。"},
+{s:"A",sec:"社会・歴史",
+ old:"朱印状（漢字3字）（11月サピオ 1-(5)1）",oldRate:"全体の正答率 30.3%",mine:null,
+ q:"江戸時代、朱印船貿易で、海外へ渡る商船に幕府が与えた許可証は何ですか。",t:"choice",a:0,
+ c:["朱印状","関所手形","慶安の御触書","武家諸法度"],
+ h:["許可証の名前に、赤い色の印を表す字が入ります。","江戸時代、将軍が大名や商人に出した許可証です。","海外へ渡るための許可証で、「朱」の字をつかいます。"],
+ x:"朱印船貿易では、幕府が朱印状を出して海外渡航を許可した。関所手形は関所を通るための証明、慶安の御触書は農民へのきまり、武家諸法度は大名へのきまり。"},
+{s:"C",sec:"社会・公民",
+ old:"刑事裁判で訴える人・訴えられる人（6月マンスリー 1-(5)3ⅰ）",oldRate:"全体の正答率 64.2%",mine:null,
+ q:"刑事裁判で、罪をうたがわれた人（被告人）を訴えるのは、だれですか。",t:"choice",a:0,
+ c:["検察官","弁護人","原告","裁判官"],
+ h:["刑事裁判は、罪をおかしたかもしれない人を、国が裁判所で訴える裁判です。","訴える側は、国の立場で働く人です。","被告人を守るのは弁護人、判決を出すのは裁判官です。"],
+ x:"刑事裁判で被告人を訴えるのは検察官。弁護人は被告人を守る人、原告は民事裁判で訴える人、裁判官は判決を出す人。"},
+{s:"C",sec:"社会・公民",
+ old:"軽減税率8%が使われるもの（9月サピオ 3-(6)2）",oldRate:"全体の正答率 64.0%",mine:null,
+ q:"消費税の軽減税率（8%）が使われるものはどれですか。",t:"choice",a:1,
+ c:["店内で食べる食事","持ち帰りの弁当（食料品）","自動車の購入","服や家具の購入"],
+ h:["食料品でも、食べる場所によって税率がちがいます。","「店で食べる」か「持ち帰る」かを見ましょう。","軽減税率の対象は、食料品と週2回以上発行の新聞です。"],
+ x:"軽減税率8%は、酒・外食を除く食料品（持ち帰り）と、週2回以上発行される新聞に使われる。店内で食べる食事は10%。"},
+{s:"D",sec:"算数・規則性",
+ old:"6で割ったあまりが1、3、5、0とくり返す数の並びの55番目（11月学校別サピオ 5-(1)）",oldRate:"全体の正答率 67.7%",mine:null,
+ q:"1から順に整数を書き、6で割ったあまりが1、3、5、0になる数だけを小さい順に並べます。40番目の数はいくつですか。",t:"num",a:60,u:"",
+ h:["6つの数（1〜6、7〜12、…）ごとに、あまりが1、3、5、0の数は何個ありますか。","1つの区切りに4個ずつ出てきます。40 ÷ 4 は何ですか。","40÷4＝10 なので、10番目の区切りの一番最後の数です。"],
+ x:"あまりが1、3、5、0になる数は、6つの数ごとに4個（1,3,5,6 / 7,9,11,12 / …）。40÷4＝10より、10番目の区切り（55〜60）の一番最後の数で60。"},
+{s:"D",sec:"算数・文章題",
+ old:"池の周りを2人が回る速さ（7月サピオ 5-(2)）",oldRate:"全体の正答率 61.4%",mine:null,
+ q:"周りの長さ1400mの池のまわりを、同じ地点から、Aさんは分速80m、Bさんは分速60mで反対向きに同時に歩き出します。2人が出会うのは何分後ですか。",t:"num",a:10,u:"分",
+ h:["反対向きに歩くと、2人は1分間に合わせて何m近づきますか。","2人の速さを合わせると、分速何mですか。","1400 ÷（その速さ）で、何分かを求めましょう。"],
+ x:"80＋60＝分速140m。1400÷140＝10分。"},
+{s:"D",sec:"算数・文章題",
+ old:"A2体とB8体で倉庫を空にする時間（10月学校別サピオ 4-(2)・仕事算）",oldRate:"全体の正答率 70.7%",mine:null,
+ q:"ある仕事は、Aさん1人だと12時間、Bさん1人だと4時間でおわります。2人でいっしょにやると、何時間でおわりますか。",t:"num",a:3,u:"時間",
+ h:["仕事全体を1とします。Aさんは1時間に全体の何分の1をしますか。","Aさんは1/12、Bさんは1時間に1/4です。","2人の1時間分を合わせてから、そのぎゃくの数を求めましょう。"],
+ x:"1/12＋1/4＝1/3。1時間に全体の1/3をするので、3時間でおわる。"},
+{s:"E",sec:"算数・立体図形",
+ old:"直角をはさむ2辺が6cmの直角二等辺三角形を底面とし、高さ12cmの三角すいの体積（12月マンスリー）",oldRate:"（12/1 テストの記録）",mine:null,
+ q:"直角をはさむ2辺が4cmの直角二等辺三角形を底面とし、高さ9cmの三角すいの体積は何cm³ですか。",t:"num",a:24,u:"cm³",
+ h:["三角すいの体積は、底面積×高さ÷3 で求めます。","まず底面の直角三角形の面積を出しましょう。","底面積は 4×4÷2 です。"],
+ x:"底面積 4×4÷2＝8cm²。体積 8×9÷3＝24cm³。"},
+{s:"E",sec:"算数・平面図形",
+ old:"1辺12cmの正方形の紙を、向かい合う辺どうしが重なるように半分に折って長方形を作る。そのまわりの長さ（12/12 弱点確認1212）",oldRate:"（12/12 記録）",
+ mine:"本人の答え：「48」（まちがえた回数3回、ヒント3つを見て「答えを見た」）",
+ fig:'<svg viewBox="0 0 260 180"><rect x="30" y="20" width="160" height="160" fill="none" stroke="#1b2a4a" stroke-width="2"/><line x1="110" y1="20" x2="110" y2="180" stroke="#d9480f" stroke-dasharray="6 4" stroke-width="2"/><text x="112" y="14" font-size="13" fill="#5b6782">折り目</text><text x="60" y="100" font-size="15">12cm</text></svg>',
+ q:"1辺8cmの正方形の紙を、向かい合う辺どうしが重なるように半分に折って長方形を作ります。その長方形のまわりの長さは何cmですか。",t:"num",a:24,u:"cm",
+ h:["半分に折ると、長方形の縦と横のどちらが半分になりますか。","折り目と平行な辺は、もとの長さのままです。","まわりの長さは（縦＋横）×2 です。"],
+ x:"横8cm、縦4cm。まわりは (8＋4)×2＝24cm。"}
+
+];
+</script>
+<script>
+const APP=document.getElementById('app');
+const KEY='fr1212b-v1',NK='fr1212b-namae-v1',QUE='fr1212b-que-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let namae='';try{namae=localStorage.getItem(NK)||''}catch(e){}
+let que=[];try{que=JSON.parse(localStorage.getItem(QUE))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const saveQ=()=>{try{localStorage.setItem(QUE,JSON.stringify(que))}catch(e){}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=i=>st[i]||(st[i]={seen:false,tries:0,wrong:0,afterHint:0,done:false,first:false,gave:false,hb:0,ng:[]});
+const STU=(()=>{try{return (new URLSearchParams(location.search).get('s')||'').replace(/[^0-9A-Za-z_\-]/g,'').slice(0,40)}catch(e){return ''}})();
+const ansText=q=>q.t==='num'?q.a+(q.u||''):q.c[q.a];
+const kekka=s=>!s.done?'まだ':s.first?'○（1回で正解）':s.gave?'答えを見た':s.wrong?s.wrong+'回まちがえてから正解':'ヒント'+Math.min(s.tries,3)+'つ見て正解';
+const M=()=>st.meta||(st.meta={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)});
+
+/* 送り先：弱点確認1212と同じ送り方（1問ずつ表に届く）。つながらないときは端末にためて、あとで送りなおす */
+const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
+let sending=false,lastErr='',sentN=0;
+const online=()=>!!(window.google&&google.script&&google.script.run);
+const upd=()=>{const t=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　送れない理由：${lastErr}`:''):'答えはすべて先生に届いています。';
+ document.querySelectorAll('.sendst').forEach(e=>{e.textContent=t})};
+const done1=()=>{que.shift();saveQ();sending=false;lastErr='';sentN++;upd();flush()};
+const fail1=m=>{sending=false;lastErr=String(m||'').slice(0,80);upd();setTimeout(flush,5000)};
+function viaRun(r,why){if(!online()){fail1(why);return}google.script.run.withSuccessHandler(done1).withFailureHandler(e=>fail1(why+' / '+((e&&e.message)||e))).saveRow(r)}
+function flush(){if(sending||!que.length)return;if(EXEC.indexOf('PASTE_')===0){lastErr='送り先が未設定です';upd();return}
+ sending=true;const r=que[0];let t;const ctl=window.AbortController?new AbortController():null;if(ctl)t=setTimeout(()=>ctl.abort(),20000);
+ fetch(EXEC,{method:'POST',body:JSON.stringify(r),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:ctl?.signal})
+  .then(x=>x.text()).then(tx=>{clearTimeout(t);if(tx.trim()==='ok')done1();else viaRun(r,'入口'+tx.replace(/<[^>]*>/g,'').trim().slice(0,30))})
+  .catch(e=>{clearTimeout(t);viaRun(r,'通信 '+((e&&e.message)||e))})}
+setInterval(flush,15000);
+function enqueue(i,q,s){const tag=String(s.done)+'-'+s.wrong+'-'+s.hb;if(s.sent===tag)return;s.sent=tag;save();
+ que.push({app:'kekka',student:STU,data:{'名前（ひらがな）':namae,'アプリ':'弱点ふりかえり 1212②','解いた時刻':new Date().toLocaleString('ja-JP'),'受験の番号':M().id,'問題の番号':i+1,'記号':q.s+(i%10),'分野':q.sec,'もとの問題':q.old.slice(0,60),'問題':q.q.slice(0,60),'結果':kekka(s),'見たヒントの数':s.gave?3:Math.min(s.tries,3),'まちがえた回数':s.wrong,'ヒントボタンを押した回数':s.hb,'本人のまちがえた答え':s.ng.join(' / '),'正しい答え':ansText(q)}});
+ saveQ();flush()}
+function nameForm(){APP.innerHTML=`<h1>弱点ふりかえり 1212②</h1><div class="card"><h2>はじめに</h2><p>自分の名前を、ひらがなでフルネームで書いてね。<br><span class="sub">（れい：やまだはなこ　あきは入れない）先生だけが見ます。</span></p>
+ <form class="row" id="nf"><input class="ans" id="nm" style="width:100%;max-width:420px;text-align:left" autocomplete="off" aria-label="なまえ（ひらがな）" value="${esc(namae)}"><button class="pri">はじめる</button></form><p id="nmsg" class="sub" style="color:var(--ac)"></p></div>`;
+ document.getElementById('nf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('nm').value;
+  if(!/^[ぁ-ゖ]{2,20}$/.test(v)){document.getElementById('nmsg').textContent='ひらがなだけで書いてね。スペース（あき）も入れないでね。';return}
+  namae=v;try{localStorage.setItem(NK,namae)}catch(e){}home()}}
+function home(){
+ const d=Q.filter((q,i)=>S(i).done).length;
+ APP.innerHTML=`<h1>弱点ふりかえり 1212②</h1><p class="sub">${esc(namae)} さん。前にまちがえた問題を見てから、類題を出します。<button id="chn" style="min-height:36px;padding:4px 10px;font-size:14px;margin-left:8px">名前をなおす</button></p>
+ <div class="card"><div class="row"><span>${d} / ${Q.length}問 おわり</span></div><div class="bar"><i style="width:${d/Q.length*100}%"></i></div>
+ <div class="row"><button class="pri" id="go">${d?'つづきから':'1問目から始める'}</button></div></div>
+ <p class="sendst sub"></p>`;
+ document.getElementById('chn').onclick=nameForm;
+ document.getElementById('go').onclick=()=>{const n=Q.findIndex((q,i)=>!S(i).done);n<0?result():old(n)};
+ upd();scrollTo(0,0)}
+/* 1) まちがえた問題のふりかえり画面（図・問題文・本人の答え） */
+function old(i){
+ const q=Q[i],s=S(i);s.seen=true;save();
+ APP.innerHTML=`<div class="row"><button id="home">もくじ</button><span class="sub">${i+1} / ${Q.length}　ふりかえり</span></div>
+ <div class="card"><div class="sub">${q.sec}</div><h2 style="margin-top:6px">前にまちがえた問題</h2>
+ <div class="old"><div>${esc(q.old)}</div><div class="sub">${esc(q.oldRate||'')}</div>${q.fig?`<div class="fig">${q.fig}</div>`:''}
+ ${q.mine?`<div class="wrong"><b>まちがえ方</b><br>${esc(q.mine)}</div>`:'<div class="wrong sub">まちがえ方は、記録に残っていません。</div>'}</div>
+ <p>次の画面で、どこをまちがえたかを自分で書いてから、類題を出します。</p>
+ <div class="row"><button class="pri" id="nx">思い出した。次へ</button></div></div>`;
+ document.getElementById('home').onclick=home;
+ document.getElementById('nx').onclick=()=>reflect(i);scrollTo(0,0)}
+/* 3) 思い出して振り返る：何をどうまちがえたかを自分の言葉で書く（書くまで次へ進めない） */
+function reflect(i){
+ const q=Q[i];
+ APP.innerHTML=`<div class="row"><button id="home">もくじ</button><span class="sub">${i+1} / ${Q.length}　ふりかえり</span></div>
+ <div class="card"><div class="sub">${q.sec}</div><h2 style="margin-top:6px">どこを、どうまちがえたか</h2>
+ <div class="old"><div>${esc(q.old)}</div>${q.mine?`<div class="wrong"><b>まちがえ方</b><br>${esc(q.mine)}</div>`:''}</div>
+ <p>上の問題で、どこを、どうまちがえたかを一文で書いてみよう。</p>
+ <textarea id="rf" rows="3" style="width:100%;font:16px/1.6 'Zen Kaku Gothic New',sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:10px"></textarea>
+ <div class="row"><button class="pri" id="rn" disabled>書いた。類題へ</button></div></div>`;
+ document.getElementById('home').onclick=home;
+ const ta=document.getElementById('rf'),bn=document.getElementById('rn');
+ ta.oninput=()=>{bn.disabled=ta.value.trim().length<3};
+ bn.onclick=()=>show(i);scrollTo(0,0)}
+/* 2) 出題（ヒントは答えを言わない。3つ見たあと、1回まちがえただけでは答えは出ない） */
+function show(i){
+ const q=Q[i],s=S(i);
+ APP.innerHTML=`<div class="row"><button id="home">もくじ</button><span class="sub">${i+1} / ${Q.length}</span></div>
+ <div class="card"><div class="sub">${q.sec}</div><div class="qt">${q.q}</div>
+ ${q.t==='num'?`<form class="row" id="f"><input class="ans" id="in" inputmode="decimal" autocomplete="off" aria-label="答え" ${s.done?'disabled':''}><span class="unit">${q.u||''}</span><button class="pri" ${s.done?'disabled':''}>こたえる</button></form>`
+ :`<div class="ch">${q.c.map((c,j)=>`<button data-j="${j}" ${s.done?'disabled':''}>${'アイウエ'[j]}　${esc(c)}</button>`).join('')}</div>`}
+ <div id="hs">${hintsHTML(q,s)}</div><div id="res"></div>
+ <div class="row" id="ctl"></div></div><p class="sendst sub"></p>`;
+ document.getElementById('home').onclick=home;
+ if(q.t==='num'){document.getElementById('f').onsubmit=e=>{e.preventDefault();const raw=document.getElementById('in').value;const v=parse(raw);if(isNaN(v))return;judge(i,Math.abs(v-q.a)<1e-6,raw.trim())}}
+ else{document.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;judge(i,j===q.a,'アイウエ'[j]+' '+q.c[j])})}
+ refresh(i);upd();scrollTo(0,0)}
+const norm=v=>v.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[．。]/g,'.').replace(/[^0-9.\-]/g,'');
+const parse=v=>{const n=norm(v);return n===''?NaN:+n};
+const hintsHTML=(q,s)=>q.h.slice(0,Math.min(s.tries,3)).map((h,j)=>`<div class="hint"><b>ヒント${j+1}</b>　${esc(h)}</div>`).join('');
+/* 答えを出すのは：ヒント3つを見て、そのあと2回まちがえたとき（「答えを見る」ボタン）。ヒント3つの前は出ない */
+function refresh(i){
+ const q=Q[i],s=S(i);
+ document.getElementById('hs').innerHTML=hintsHTML(q,s);
+ const ctl=document.getElementById('ctl');
+ let html='';
+ if(!s.done){
+  if(s.tries<3)html+=`<button id="hb">ヒントを1つ見る（${s.tries}/3）</button>`;
+  else if(s.afterHint>=2)html+=`<button id="gv">答えを見る</button>`;
+  else html+=`<span class="sub">ヒントを見たあと、もう一度考えてみよう。</span>`;
+ }
+ ctl.innerHTML=html;
+ const hb=document.getElementById('hb');if(hb)hb.onclick=()=>{s.tries++;s.hb++;save();refresh(i)};
+ const gv=document.getElementById('gv');if(gv)gv.onclick=()=>{s.done=true;s.gave=true;save();enqueue(i,q,s);refresh(i)};
+ if(s.done){
+  document.getElementById('res').innerHTML=(s.gave?`<div class="miss"><h3>答え ${esc(ansText(q))}</h3>`:`<div class="good"><h3>正解！ ${esc(ansText(q))}</h3>`)+`<b>解き方</b><br>${esc(q.x)}</div><div class="row"><button class="pri" id="nx">次へ</button></div>`;
+  document.getElementById('nx').onclick=()=>{const n=Q.findIndex((x,k)=>!S(k).done);n<0?result():old(n)};
+  document.querySelectorAll('.ch button,#f input,#f button').forEach(b=>b.disabled=true);
+ }
+}
+function judge(i,ok,val){
+ const q=Q[i],s=S(i);if(s.done)return;
+ if(ok){s.done=true;s.first=s.tries===0&&s.wrong===0}
+ else{s.wrong++;if(s.tries>=3)s.afterHint++;s.ng.push(String(val).slice(0,20));
+  if(document.getElementById('in'))document.getElementById('in').select()}
+ save();
+ if(ok)enqueue(i,q,s);
+ refresh(i);
+ if(!ok&&!s.done){const el=document.querySelector('#f input, .ch');el&&el.scrollIntoView({behavior:'smooth',block:'center'})}
+ if(ok)document.getElementById('res').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function result(){
+ const f=Q.filter((q,i)=>S(i).first).length;
+ APP.innerHTML=`<h1>おつかれさま</h1><div class="card"><h2>1回で正解 ${f} / ${Q.length}問</h2><div class="bar"><i style="width:${f/Q.length*100}%"></i></div>
+ <p>答えは1問ごとに、先生の表に自動で届きます。このまま閉じてだいじょうぶです。</p>
+ <div class="row"><button class="pri" id="h">もくじへ</button></div></div><p class="sendst sub"></p>`;
+ document.getElementById('h').onclick=home;upd();flush();scrollTo(0,0)}
+if(!namae)nameForm();else home();
+</script></body></html>
