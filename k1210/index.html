@@ -37,6 +37,7 @@ button:disabled{opacity:.4}
 .fig text.m{fill:var(--sub);font-size:13px}
 .kk{border:2px dashed var(--ac);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--ng)}
 .kk b,.hint b{color:var(--ac)}
+.past{border-left:5px solid var(--ac);background:var(--ng);border-radius:10px;padding:12px 14px;margin:10px 0}.past .pq{font-weight:700;margin:0 0 8px}.past .pa{margin:10px 0 0}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
 input.ans{font:700 26px "Zen Kaku Gothic New",sans-serif;width:180px;min-height:56px;padding:6px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);text-align:right}
 .unit{font-size:20px}
@@ -61,13 +62,13 @@ textarea{width:100%;font:16px/1.6 "Zen Kaku Gothic New",sans-serif;border:1.5px 
 </style></head><body><div class="wrap" id="app"><h1>1210苦手ふりかえり</h1><p>読みこみ中…</p></div>
 <script>
 const SECS=[
-{k:'A',t:'等角図にだ円・半円をかく',src:'12/10 三角方眼の練習',lead:'今日いちばん苦労したところ。円は「ひし形の中に入るだ円」になる。①ひし形 ②辺のまん中に印 ③なめらかにつなぐ。'},
-{k:'B',t:'正二十面体を組み立てる',src:'12/10 マグフォーマー',lead:'決め手は「1つの頂点に正三角形が5枚」。3枚・4枚・5枚・6枚でくらべよう。'},
-{k:'C',t:'最後に□へもどす',src:'12/10 問題集 A-4(3)',lead:'式は正しく立てられている。最後に「求めたのは□？それとも□+2？」と自分に聞くだけ。'},
-{k:'D',t:'問題の主語で答える',src:'12/10 問題集 A-5(4)・A-3(1)',lead:'計算は合っている。「どちらの方が」「1つの円について」を問題文どおりに答える。'},
-{k:'E',t:'大きくしたときの決まり',src:'12/10 問題集 B-4(4)',lead:'表を1列ずつふやして、言葉の式にする。'},
-{k:'F',t:'三つ折りで短くなる長さ',src:'12/10 問題集 D-1(3)',lead:'紙テープを本当に折って、何cm短くなるかを数える。'},
-{k:'G',t:'同じ形をはぶいて数える',src:'12/09 第13回理系(2)',lead:'全部かき出して、回したり裏返したりして同じものに×をつける。'}
+{k:'A',t:'等角図にだ円・半円をかく',src:'12/10 三角方眼の練習',past:{q:'12/10、三角方眼で半円をかいたとき、どんな形になったかな。',a:'ふくらみが平たくなって、つなぎ目がとがってしまいました（先生が見ていて、いちばん苦労していたところ）。'},lead:'今日いちばん苦労したところ。円は「ひし形の中に入るだ円」になる。①ひし形 ②辺のまん中に印 ③なめらかにつなぐ。'},
+{k:'B',t:'正二十面体を組み立てる',src:'12/10 マグフォーマー',past:{q:'12/10、マグフォーマーで正二十面体を作ろうとしたとき、どうなったかな。',a:'正二十面体を、つくれませんでした。'},lead:'決め手は「1つの頂点に正三角形が5枚」。3枚・4枚・5枚・6枚でくらべよう。'},
+{k:'C',t:'最後に□へもどす',src:'12/10 問題集 A-4(3)',past:{q:'12/10の問題集 A-4(3)。円をならべる問題で、最後に書いた答えは何こだったかな。',a:'式は正しく立てて「□＋2＝30」まで出せたのに、答えを「30こ」と書きました。先生の赤字は「28こ」でした。'},lead:'式は正しく立てられている。最後に「求めたのは□？それとも□+2？」と自分に聞くだけ。'},
+{k:'D',t:'問題の主語で答える',src:'12/10 問題集 A-5(4)・A-3(1)',past:{q:'12/10の問題集 A-3(1)とA-5(4)。聞かれたことと、自分の答えは合っていたかな。',a:'A-3(1)は、聞かれたのは「1つの円」なのに、「合わせて4/3」と合計で答えました。A-5(4)は、「A-3の方が9.42cm短い」と書きました。ほんとうは、A-3の方が長い（A-5の方が短い）のです。'},lead:'計算は合っている。「どちらの方が」「1つの円について」を問題文どおりに答える。'},
+{k:'E',t:'大きくしたときの決まり',src:'12/10 問題集 B-4(4)',past:{q:'12/10の問題集 B-4(4)。まわりが192cmのとき、④の1辺は何cmと書いたかな。',a:'「8cm」と書きました。まわりは、④が1cmふえるごとに48cmふえるので、正しくは4cmでした。'},lead:'表を1列ずつふやして、言葉の式にする。'},
+{k:'F',t:'三つ折りで短くなる長さ',src:'12/10 問題集 D-1(3)',past:{q:'12/10の問題集 D-1(3)。30cmの布を三つ折りにしたら、何cmになると書いたかな。',a:'「22cm」と書きました。短くなるのはかたはし2cmずつなので、正しくは26cmでした。'},lead:'紙テープを本当に折って、何cm短くなるかを数える。'},
+{k:'G',t:'同じ形をはぶいて数える',src:'12/09 第13回理系(2)',past:{q:'12/09、第13回理系(2)。立方体や三角柱をはり合わせる問題で、どうやって数えたかな。',a:'数え上げがうまくいきませんでした。先生の赤字は「書いてみる」「規則性を探す」でした。'},lead:'全部かき出して、回したり裏返したりして同じものに×をつける。'}
 ];
 const SET={
 A:'三角の方眼（等角図）では、真上から見た正方形が「ひし形」に見えます。',
@@ -207,7 +208,7 @@ function askName(){
 function home(){
   if(!namae){askName();return}
   cur=-1;const d=Q.filter(q=>S(q.i).done).length,f=Q.filter(q=>S(q.i).first).length;
-  app.innerHTML=`<h1>${TITLE}</h1><p class="sub">${esc(namae)} さん、こんにちは。<button id="chn" style="min-height:36px;padding:4px 10px;font-size:14px;margin-left:8px">名前をなおす</button></p><p class="sub">これまでに「まだ苦手」だったところから選んだ20問。きっかけ→ヒント1つずつ→答え、の順で進むよ。</p>
+  app.innerHTML=`<h1>${TITLE}</h1><p class="sub">${esc(namae)} さん、こんにちは。<button id="chn" style="min-height:36px;padding:4px 10px;font-size:14px;margin-left:8px">名前をなおす</button></p><p class="sub">これまでに「まだ苦手」だったところから選んだ20問。きっかけ→ヒント1つずつ→答え、の順で進むよ。<br>テーマのはじめに「前のとき、どうなったか」を思い出してから始めるよ。</p>
   <div class="card"><div class="top"><h2>これまでの結果</h2><span>${d} / ${Q.length}問　（1回で正解 ${f}問）</span></div><div class="bar"><i style="width:${d/Q.length*100}%"></i></div>
   <div class="row"><button class="pri" id="go">${d?'つづきから':'1問目から始める'}</button>${d?`<button id="rev">まちがえた問題だけ</button><button id="rs">最初からやり直す</button>`:''}${stumbled().length?'<button id="fr">ふりかえり</button>':''}</div>
   </div>
@@ -229,6 +230,7 @@ function show(i){
   cur=i;const q=Q[i],s=S(i),sec=SECS.find(x=>x.k===q.s),qs=secQ(q.s),pos=qs.indexOf(q)+1,first=pos===1;
   app.innerHTML=`<div class="top"><button id="home">もくじ</button><span class="sub">${q.i+1} / ${Q.length}</span></div>
   <div class="card pop"><div class="sub">${sec.k}　${sec.t}（${sec.src}）　${pos}/${qs.length}</div>
+  ${first&&sec.past?`<div class="past"><p class="pq">まず思い出そう</p><p style="margin:0">${sec.past.q}</p><div id="pbox"><button id="pbtn" style="margin-top:10px">思い出したら おす</button></div></div>`:''}
   ${first?`<p class="sub" style="margin:6px 0">${sec.lead}</p>`:''}
   <details class="set" ${first?'open':''}><summary>問題の設定</summary>${SET[q.s]}</details>
   <div class="qt">${q.q}</div>${q.fig?`<div class="fig">${FIG[q.fig]}</div>`:''}
@@ -240,6 +242,7 @@ function show(i){
   <div class="padbar"><strong>書きこみ欄（指やペンで書ける）</strong><button id="clr">消す</button></div>
   <div class="pad"><canvas id="cv"></canvas></div></div><p class="sendst sub"></p>`;upd();
   app.querySelector('#home').onclick=home;
+  const pb=app.querySelector('#pbtn');if(pb)pb.onclick=()=>{app.querySelector('#pbox').innerHTML=`<p class="pa"><b>そのときは</b>　${sec.past.a}<br><span class="sub">→ 今日の問題で、ここをたしかめよう。</span></p>`};
   const kb=app.querySelector('#kb');if(kb)kb.onclick=()=>{s.kk=true;save();app.querySelector('#kk').innerHTML=kkHTML(q)};
   const f=app.querySelector('#f');if(f)f.onsubmit=e=>{e.preventDefault();const v=parse(app.querySelector('#in').value);if(isNaN(v))return;judge(q,Math.abs(v-q.a)<1e-6,app.querySelector('#in').value.trim())};
   app.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===q.a;if(!ok){b.classList.add('no');b.disabled=true}else b.classList.add('yes');judge(q,ok,q.c[+b.dataset.j].length<=1?q.c[+b.dataset.j]:'アイウエ'[+b.dataset.j]+' '+q.c[+b.dataset.j])});
