@@ -308,13 +308,14 @@ function hintBlock(i){const q=Q[i],n=(st.hn||[])[i]||0,k=(st.kk||[])[i],open=st.
   return `${k?`<div class="hint"><b>きっかけ</b>　${esc(q.kq)}</div>`:''}${q.h.slice(0,n).map((h,j)=>`<div class="hint"><b>ヒント${j+1}</b>　${esc(h)}</div>`).join('')}${open?`<div class="row" style="gap:8px;flex-wrap:wrap">${k?'':'<button class="btn" data-kk>考え始めのきっかけを見る</button>'}${n<3?`<button class="btn" data-hint>ヒントを${n?'つぎ':'1つ'}見る</button>`:''}</div>`:''}`;}
 function drawQ(){const i=st.cur,q=Q[i];
   if(st.ok[i]==null&&!(st.rg||[])[i]){
-    const RF=['きまりを思い出せなかった','きまりは知っていたが、使い分けで迷った','うっかり・読みまちがい'];const pick=(st.rf||[])[i];
+    const rv=(st.rv||[])[i],rt=(st.rt||[])[i]||'';
     main.innerHTML=`<section class="card"><div class="meta"><span class="tag t-${q.s}">${SUBJ[q.s]}</span><span><b>${i+1}</b> / ${N}</span></div>
-    <p class="q" style="font-size:18px">この型で、前にどうまちがえたか、思い出してみよう。近いものを1つえらんでね。</p>
-    <div class="opts">${RF.map((r,j)=>`<button class="opt ${pick===j?'on':''}" data-rf="${j}" aria-pressed="${pick===j}">${'あいう'[j]}）${esc(r)}</button>`).join('')}</div>
-    ${pick!=null?`<p class="grp">まえにまちがえたところ</p><div class="hint">${esc(q.p)}</div>`:''}
+    <p class="grp">この型：${esc(TYPE[q.id]||q.id)}</p>
+    <p class="q" style="font-size:18px">前にこの型でまちがえたとき、どう書いたか、思い出して書いてみよう。</p>
+    ${rv?`<div class="hint"><b>まえにまちがえたところ</b>　${esc(q.p)}</div>`:`<textarea id="rt" rows="3" style="width:100%;font:inherit;font-size:18px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)" placeholder="思い出したことを書いてみよう">${esc(rt)}</textarea>
+    <div class="row" style="gap:8px"><button class="btn" data-reveal>思い出せない・見る</button></div>`}
     </section>`;
-    bar.innerHTML=`<button class="btn" data-prev ${i===0?'disabled':''}>まえへ</button><button class="btn main" data-solve ${pick==null?'disabled':''}>この問題をとく</button>`;
+    bar.innerHTML=`<button class="btn" data-prev ${i===0?'disabled':''}>まえへ</button><button class="btn main" data-solve ${rv?'':'disabled'}>この問題をとく</button>`;
     return;
   }
   main.innerHTML=`<section class="card"><div class="meta"><span class="tag t-${q.s}">${SUBJ[q.s]}</span><span><b>${i+1}</b> / ${N}</span><span class="kind">${KIND[q.k]}</span>${st.re?'<span class="kind" style="color:var(--or)">解き直し</span>':''}</div>
@@ -393,7 +394,7 @@ function drawEnd(){finishFirst();const O=st.ok1,c=score(O),tot=O.filter(Boolean)
 }
 function noDL(){const d=$('dl');if(!d)return;d.hidden=true;$('dlnote').hidden=true;$('line').textContent='② LINEで結果を送る';$('line').href='https://line.me/R/share?text='+encodeURIComponent(outText());$('linenote').textContent='LINEが開いたら、先生を選んで送信を押す。開かないときは「結果をコピー」を押して、先生とのトークにはりつける。';}
 function draw(){drawStrip();if(st.view==='top')drawTop();else if(st.view==='end')drawEnd();else drawQ();sendNote();}
-function startRetry(){const x=xs();if(!x.length)return;st.re=x;x.forEach(i=>{st.ok[i]=null;st.ans[i]=null;st.uns[i]=false;st.work[i]={};delete st.reok[i];if(st.hn)st.hn[i]=0;if(st.rg)st.rg[i]=false;if(st.rf)st.rf[i]=null;if(st.kk)st.kk[i]=false;});st.cur=x[0];st.view='q';save();draw();window.scrollTo(0,0);}
+function startRetry(){const x=xs();if(!x.length)return;st.re=x;x.forEach(i=>{st.ok[i]=null;st.ans[i]=null;st.uns[i]=false;st.work[i]={};delete st.reok[i];if(st.hn)st.hn[i]=0;if(st.rg)st.rg[i]=false;if(st.rf)st.rf[i]=null;if(st.rv)st.rv[i]=false;if(st.kk)st.kk[i]=false;});st.cur=x[0];st.view='q';save();draw();window.scrollTo(0,0);}
 
 try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{DL=d||null;if(st.view==='end'){if(DL){const b=$('dl');if(b){b.hidden=false;$('dlnote').hidden=false;$('line').textContent='③ LINEでファイルを送る';$('line').href='https://line.me/R/';$('linenote').textContent='LINEで先生とのトークを開き、「＋」→「ファイル」から、②で保存したファイルを選んで送信する。';}}else noDL();}}).catch(()=>{DL=null;});}catch(e){}
 
@@ -413,8 +414,8 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a')
   if(d.next!=null){const n=nextOpen(i);st.cur=n==null?i:n;save();draw();window.scrollTo(0,0);return;}
   if(d.prev!=null){st.cur=Math.max(0,i-1);save();draw();window.scrollTo(0,0);return;}
   if(d.toend!=null){if(st.re&&st.re.every(j=>st.ok[j]!=null))st.re=null;st.view='end';save();draw();window.scrollTo(0,0);return;}
-  if(d.rf!=null){st.rf=st.rf||Array(N).fill(null);st.rf[i]=+d.rf;save();drawQ();return;}
-  if(d.solve!=null){if(st.rf==null||st.rf[i]==null)return;st.rg=st.rg||Array(N).fill(false);st.rg[i]=true;save();drawQ();return;}
+  if(d.reveal!=null){st.rv=st.rv||Array(N).fill(false);st.rv[i]=true;save();drawQ();return;}
+  if(d.solve!=null){if(!(st.rv||[])[i])return;st.rg=st.rg||Array(N).fill(false);st.rg[i]=true;save();drawQ();return;}
   if(d.kk!=null){if(st.ok[i]!=null)return;st.kk=st.kk||Array(N).fill(false);st.kk[i]=true;save();drawQ();return;}
   if(d.hint!=null){if(st.ok[i]!=null)return;st.hn=st.hn||Array(N).fill(0);st.hn[i]=Math.min(3,(st.hn[i]||0)+1);save();drawQ();return;}
   if(d.uns!=null){if(st.ok[i]!=null)return;st.uns[i]=!st.uns[i];save();const y=window.scrollY;drawQ();window.scrollTo(0,y);return;}
@@ -433,6 +434,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a')
 document.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'&&t.dataset.p!=null){const w=wk(st.cur);(w.p||(w.p=[]))[+t.dataset.p]=t.value===''?null:+t.value;const b=bar.querySelector('[data-check]');if(b)b.disabled=!ready(st.cur);save();}});
 document.addEventListener('input',e=>{const t=e.target;
   if(t.dataset&&t.dataset.n!=null){const w=wk(st.cur);(w.n||(w.n=Q[st.cur].f.map(()=>'')))[+t.dataset.n]=t.value;const b=bar.querySelector('[data-check]');if(b)b.disabled=!ready(st.cur);save();}
+  if(t.id==='rt'){st.rt=st.rt||Array(N).fill('');st.rt[st.cur]=t.value;save();}
   if(t.id==='nm'){st.name=t.value;const b=document.querySelector('[data-start]');if(b)b.disabled=!t.value.trim();save();}
   if(t.id==='memo'){st.memo=t.value;save();refreshOut();}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.n!=null){const b=bar.querySelector('[data-check]');if(b&&!b.disabled)b.click();}});
