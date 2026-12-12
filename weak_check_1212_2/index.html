@@ -154,27 +154,15 @@ function home(){
 /* 1) まちがえた問題のふりかえり画面（図・問題文・本人の答え） */
 function old(i){
  const q=Q[i],s=S(i);s.seen=true;save();
+ const facts=q.mine?`<div class="wrong"><b>まちがえ方（記録）</b><br>${esc(q.mine)}</div>`:`<div class="wrong"><b>まちがえ方</b><br>${esc(q.fact||'本人の答えは記録に残っていません。')}</div>`;
  APP.innerHTML=`<div class="row"><button id="home">もくじ</button><span class="sub">${i+1} / ${Q.length}　ふりかえり</span></div>
  <div class="card"><div class="sub">${q.sec}</div><h2 style="margin-top:6px">前にまちがえた問題</h2>
  <div class="old"><div>${esc(q.old)}</div><div class="sub">${esc(q.oldRate||'')}</div>${q.fig?`<div class="fig">${q.fig}</div>`:''}
- ${q.mine?`<div class="wrong"><b>まちがえ方</b><br>${esc(q.mine)}</div>`:'<div class="wrong sub">まちがえ方は、記録に残っていません。</div>'}</div>
- <p>次の画面で、どこをまちがえたかを自分で書いてから、類題を出します。</p>
- <div class="row"><button class="pri" id="nx">思い出した。次へ</button></div></div>`;
+ ${facts}
+ <div class="wrong"><b>正しい答え</b>　${esc(ansText(q))}<br><b>解き方</b>　${esc(q.x)}</div></div>
+ <div class="row"><button class="pri" id="nx">類題を解く</button></div></div>`;
  document.getElementById('home').onclick=home;
- document.getElementById('nx').onclick=()=>reflect(i);scrollTo(0,0)}
-/* 3) 思い出して振り返る：何をどうまちがえたかを自分の言葉で書く（書くまで次へ進めない） */
-function reflect(i){
- const q=Q[i];
- APP.innerHTML=`<div class="row"><button id="home">もくじ</button><span class="sub">${i+1} / ${Q.length}　ふりかえり</span></div>
- <div class="card"><div class="sub">${q.sec}</div><h2 style="margin-top:6px">どこを、どうまちがえたか</h2>
- <div class="old"><div>${esc(q.old)}</div>${q.mine?`<div class="wrong"><b>まちがえ方</b><br>${esc(q.mine)}</div>`:''}</div>
- <p>上の問題で、どこを、どうまちがえたかを一文で書いてみよう。</p>
- <textarea id="rf" rows="3" style="width:100%;font:16px/1.6 'Zen Kaku Gothic New',sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:10px"></textarea>
- <div class="row"><button class="pri" id="rn" disabled>書いた。類題へ</button></div></div>`;
- document.getElementById('home').onclick=home;
- const ta=document.getElementById('rf'),bn=document.getElementById('rn');
- ta.oninput=()=>{bn.disabled=ta.value.trim().length<3};
- bn.onclick=()=>show(i);scrollTo(0,0)}
+ document.getElementById('nx').onclick=()=>show(i);scrollTo(0,0)}
 /* 2) 出題（ヒントは答えを言わない。3つ見たあと、1回まちがえただけでは答えは出ない） */
 function show(i){
  const q=Q[i],s=S(i);
