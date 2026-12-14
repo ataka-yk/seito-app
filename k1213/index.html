@@ -265,7 +265,7 @@ let sending=false,lastErr='';
 const saveQ=()=>{try{localStorage.setItem(QK,JSON.stringify(que.slice(-300)))}catch(e){}};
 function sendNote(){if(!SEND)return;const t=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　送れない理由：${lastErr}`:''):'答えはすべて先生に届いています。';document.querySelectorAll('.sendst').forEach(e=>{e.textContent=t});}
 function enqueue(i){if(!SEND)return;const q=Q[i];
-  que.push({app:'genin1213',student:STU,data:{'名前（ひらがな）':(st.name||'').trim(),'アプリ':NAME+(TEST?'（ためし）':''),'解いた時刻':new Date().toLocaleString('ja-JP'),'番号':i+1,'教科':SUBJ[q.s],'型ID':q.id,'タイトル':q.ti,'問':q.no,'原因の区分':catOf(i),'選んだ理由':st.pick[i]===OTHER?'':q.o[st.pick[i]][0],'その他の自由記述':st.pick[i]===OTHER?st.other[i]:'','もう一度やる':st.star[i]?'★':'','本人の答え':q.mine,'正解':q.right}});
+  que.push({app:'kekka',student:STU,data:{'名前（ひらがな）':(st.name||'').trim(),'アプリ':NAME+(TEST?'（ためし）':''),'解いた時刻':new Date().toLocaleString('ja-JP'),'問題の番号':i+1,'教科':q.s,'型ID':q.id,'タイトル':q.ti,'問':q.no,'原因の区分':catOf(i),'選んだ理由':st.pick[i]===OTHER?'':q.o[st.pick[i]][0],'その他の自由記述':st.pick[i]===OTHER?st.other[i]:'','自信なし':st.star[i]?'★もう一度やる':'','本人の答え':q.mine,'正しい答え':q.right}});
   saveQ();flush();}
 function flush(){if(!SEND||sending||!que.length)return;sending=true;const r=que[0];let t;const ctl=window.AbortController?new AbortController():null;if(ctl)t=setTimeout(()=>ctl.abort(),20000);
   fetch(EXEC,{method:'POST',body:JSON.stringify(r),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:ctl?ctl.signal:undefined})
