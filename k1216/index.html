@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>算数のまちがい振り返り サンプル2問</title>
+<meta name="claude:search" content="算数でまちがえた本番の問題について、次の3つの中で正しい考え方はどれですかを選ぶ振り返りのサンプル。1問1画面で3択。じゃんけんの場合の数と、小数のくり返しの2問。iPad向け。">
+<style>
+  body{font-family:"Hiragino Sans","Yu Gothic",sans-serif;margin:0;background:#fbfaf6;color:#222;font-size:18px;line-height:1.6}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  h1{font-size:22px;margin:4px 0 12px}
+  .card{background:#fff;border:2px solid #ddd;border-radius:14px;padding:16px;margin-bottom:14px}
+  .prob{font-size:19px;margin:6px 0 10px}
+  .step{font-size:14px;color:#666}
+  .q{font-weight:bold;margin:12px 0 6px}
+  .opts{display:grid;gap:10px}
+  button{font-size:18px;padding:14px 12px;border-radius:12px;border:2px solid #888;background:#fff;cursor:pointer;min-height:56px;font-family:inherit;text-align:left}
+  button.wrong{border-color:#d33;background:#ffeaea;color:#a00}
+  button.right{border-color:#2a9d4a;background:#e6f7ea;color:#17602c;font-weight:bold}
+  button:disabled{opacity:.95}
+  input.name{font-size:20px;padding:8px 10px;border:2px solid #888;border-radius:10px;width:100%;max-width:420px}
+  .fb{background:#f4f4f4;border-left:6px solid #2a6fd6;padding:10px 12px;border-radius:8px;margin-top:12px;font-size:16px;display:none}
+  .fb.on{display:block}
+  .next{width:100%;margin-top:12px;background:#2a6fd6;color:#fff;border-color:#2a6fd6;display:none;text-align:center}
+  .next.on{display:block}
+  .summary{font-size:16px;text-align:left}
+  .sendst{font-weight:bold;font-size:15px}
+  .done{text-align:center}
+  .start{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>まちがえた問題の振り返り　サンプル2問</h1>
+
+  <div id="start" class="card start">
+    <p>このアプリは <b>iPad専用</b> です。問題を読んで、正しい考え方を1つえらびます。</p>
+    <p class="step">はじめに、自分の名前をひらがなで入れてください（先生だけが見ます）。</p>
+    <form id="nf">
+      <input class="name" id="nm" autocomplete="off" aria-label="なまえ（ひらがな）">
+      <p id="nmsg" class="step" style="color:#d33"></p>
+      <button id="ipad" type="submit" style="width:100%;text-align:center;margin-top:8px">iPadで始める</button>
+    </form>
+  </div>
+
+  <div id="main" style="display:none">
+    <div class="card" id="qcard">
+      <div class="step" id="pstep"></div>
+      <p class="prob" id="prob"></p>
+      <p class="q">次の3つの中で、正しい考え方はどれですか。</p>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <button class="next" id="next">次へ</button>
+    </div>
+
+    <div id="finish" class="card done" style="display:none">
+      <p><b>2問おわりました</b></p>
+      <ul class="summary" id="summary"></ul>
+      <p class="sendst" id="sendst"></p>
+      <p class="step" style="margin:0">答えは1問ごとに先生の表へ自動で届きます。このまま閉じてだいじょうぶです。</p>
+    </div>
+    <p class="sendst" id="sendst2"></p>
+  </div>
+</div>
+
+<script>
+/* 送り先：弱点確認1212と同じ方法（Apps Scriptの入口へ1問ずつ送る）。つながらないときは端末にためて、あとで送りなおす */
+const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
+const TITLE='算数のまちがい振り返り';
+const KEY='kisu-furikaeri-v1', QUE='kisu-furikaeri-que-v1', NK='kisu-furikaeri-namae-v1';
+const STU=(()=>{try{return (new URLSearchParams(location.search).get('s')||'').replace(/[^0-9A-Za-z_\-]/g,'').slice(0,40)}catch(e){return ''}})();
+
+const problems = [
+  {
+    name: "S29A(7)", bunya: "場合の数（じゃんけん）", moto: "土特S29A（7）・12/12テスト",
+    prob: "A・B・C・Dの4人がじゃんけんを1回します。あいこになる手の出し方は何通りですか。",
+    opts: [
+      { t: "3種類すべて出る場合の36通りだけを数える。答えは36通り。", ok: false },
+      { t: "全員が同じ手を出す3通りと、3種類すべて出る36通りを足す。答えは39通り。", ok: true },
+      { t: "4人の並べ方を4×3×2×1＝24通りと数えて、3×24＝72通り。", ok: false }
+    ],
+    ans: "39通り",
+    why: "あいこは「全員が同じ手」（3通り）と「3種類すべて出る」（36通り）の2つだけです。合わせて39通り。36だけでは、全員が同じ手の3通りが抜けます。"
+  },
+  {
+    name: "S29A(8)", bunya: "小数のくり返し（規則性）", moto: "土特S29A（8）・12/12テスト",
+    prob: "22÷7を計算したとき、小数点から右に数えて10回目に「4」が出てくるのは、小数第何位ですか。（22÷7＝3.142857142857…）",
+    opts: [
+      { t: "「4」は6つごとに出るので、6×10＝60。小数第60位。", ok: false },
+      { t: "「4」は1周（6つ）ごとに1回。1周目の2番目から数えて、9周進んだ2番目。6×9＋2＝56。小数第56位。", ok: true },
+      { t: "9周ぶんではなく、8周ぶんだけ進んだと考えて、6×8＋2＝50。小数第50位。", ok: false }
+    ],
+    ans: "小数第56位",
+    why: "「142857」の6つがくり返します。「4」は1周目の2番目（第2位）、2周目の2番目（第8位）と6ずつ進みます。10回目は9周進んだあとの2番目なので、6×9＋2＝56位です。"
+  }
+];
+
+let p = 0;
+let S = {};        // 本人の記録（この端末に保存）
+let que = [];      // 先生に届いていない記録
+try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+try { que = JSON.parse(localStorage.getItem(QUE)) || []; } catch (e) {}
+let namae = ''; try { namae = localStorage.getItem(NK) || ''; } catch (e) {}
+const saveS = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const saveQ = () => { try { localStorage.setItem(QUE, JSON.stringify(que)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 送信：1問ずつ送る。届いたものだけ端末から消す */
+let sending = false, lastErr = '', sentN = 0;
+const online = () => !!(window.google && google.script && google.script.run);
+function upd() {
+  const t = que.length ? `先生にまだ届いていない記録：${que.length}件（自動で送りなおします）` + (lastErr ? `　送れない理由：${lastErr}` : '') : '答えはすべて先生に届いています。';
+  document.querySelectorAll('.sendst').forEach(e => { e.textContent = t; });
+}
+const done1 = () => { que.shift(); saveQ(); sending = false; lastErr = ''; sentN++; upd(); flush(); };
+const fail1 = m => { sending = false; lastErr = String(m || '').slice(0, 80); upd(); setTimeout(flush, 5000); };
+function viaRun(r, why) {
+  if (!online()) { fail1(why); return; }
+  google.script.run.withSuccessHandler(done1).withFailureHandler(e => fail1(why + ' / ' + ((e && e.message) || e))).saveRow(r);
+}
+function flush() {
+  if (sending || !que.length) return;
+  if (EXEC.indexOf('PASTE_') === 0) { lastErr = '送り先が未設定です'; upd(); return; }
+  sending = true;
+  const r = que[0];
+  let t;
+  const ctl = window.AbortController ? new AbortController() : null;
+  if (ctl) t = setTimeout(() => ctl.abort(), 20000);
+  fetch(EXEC, { method: 'POST', body: JSON.stringify(r), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+    .then(x => x.text()).then(tx => { clearTimeout(t); if (tx.trim() === 'ok') done1(); else viaRun(r, '入口' + tx.replace(/<[^>]*>/g, '').trim().slice(0, 30)); })
+    .catch(e => { clearTimeout(t); viaRun(r, '通信 ' + ((e && e.message) || e)); });
+}
+setInterval(flush, 15000);
+
+/* 1問ごとの記録。表の列名は弱点確認1212と同じ */
+function enqueue(i, picked, wrong) {
+  const q = problems[i];
+  const now = new Date().toLocaleString('ja-JP');
+  que.push({
+    app: 'kekka', student: STU,
+    data: {
+      '名前（ひらがな）': namae,
+      'アプリ': TITLE,
+      '解いた時刻': now,
+      '受験の番号': S.meta.id,
+      '問題の番号': i + 1,
+      '記号': q.name,
+      '分野': q.bunya,
+      'もとの問題': q.moto,
+      '問題': q.prob.slice(0, 60),
+      '1回目／解き直し': '1回目',
+      '結果': wrong ? '×（本人の考え方がずれていた）' : '○（正しい考え方をえらべた）',
+      '見たヒントの数': 0,
+      'まちがえた回数': wrong ? 1 : 0,
+      'ヒントボタンを押した回数': 0,
+      '本人のまちがえた答え': picked,
+      '正しい答え': q.ans
+    }
+  });
+  saveQ(); flush();
+}
+
+/* 画面 */
+function start() {
+  if (!S.meta) { S.meta = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) }; saveS(); }
+  $('start').style.display = 'none';
+  $('main').style.display = 'block';
+  render(); upd();
+}
+function render() {
+  const pr = problems[p];
+  $('pstep').textContent = `問 ${p + 1} / ${problems.length}`;
+  $('prob').textContent = pr.prob;
+  $('fb').className = 'fb';
+  $('next').className = 'next';
+  $('next').textContent = p < problems.length - 1 ? '次の問題へ' : '結果を見る';
+  const box = $('opts');
+  box.innerHTML = '';
+  pr.opts.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.textContent = (k + 1) + '．' + o.t;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+}
+function choose(k) {
+  const pr = problems[p];
+  const done = S[p] && S[p].done;
+  if (done) return;
+  [...$('opts').children].forEach((b, j) => {
+    b.disabled = true;
+    if (pr.opts[j].ok) b.classList.add('right');
+    else if (j === k) b.classList.add('wrong');
+  });
+  S[p] = { done: true, chose: k + 1 };
+  saveS();
+  enqueue(p, pr.opts[k].t, !pr.opts[k].ok);
+  $('fb').innerHTML = '<b>正しい考え方：</b>' + pr.why;
+  $('fb').className = 'fb on';
+  $('next').className = 'next on';
+}
+$('next').onclick = () => {
+  if (p < problems.length - 1) { p++; render(); }
+  else finish();
+};
+function finish() {
+  $('qcard').style.display = 'none';
+  $('finish').style.display = 'block';
+  const lines = problems.map((q, i) => {
+    const s = S[i];
+    return `${q.name}（${q.bunya}）：${s ? s.chose + '番をえらんだ（正しいのは' + (q.opts.findIndex(o => o.ok) + 1) + '番）' : '未回答'}`;
+  });
+  $('summary').innerHTML = lines.map(l => `<li>${esc(l)}</li>`).join('');
+  upd();
+}
+
+/* 入口：名前 → 開始 */
+$('nf').onsubmit = e => {
+  e.preventDefault();
+  const v = $('nm').value.trim();
+  if (!/^[ぁ-ゖ]{2,20}$/.test(v)) { $('nmsg').textContent = 'ひらがなだけで書いてください。スペース（あき）も入れないでください。'; return; }
+  namae = v; try { localStorage.setItem(NK, namae); } catch (err) {}
+  start();
+};
+if (namae) $('nm').value = namae;
+</script>
+</body>
+</html>
