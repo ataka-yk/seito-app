@@ -91,12 +91,16 @@ const QK='rekishi15_1217_que',NK='rekishi15_1217_name';let que=[],pname='';try{q
 let sending=false,lastErr='';
 const saveQ=()=>{try{localStorage.setItem(QK,JSON.stringify(que.slice(-300)))}catch(e){}};
 function sendNote(){if(!SEND)return;const t=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　送れない理由：${lastErr}`:''):'答えはすべて先生に届いています。';document.querySelectorAll('.sendst').forEach(e=>{e.textContent=t})}
-function enqueue(k){if(!SEND)return;const q=Q[k];que.push({app:'kekka',student:STU,data:{'名前（ひらがな）':pname,'アプリ':NAME,'解いた時刻':new Date().toLocaleString('ja-JP'),'問題の番号':k+1,'教科':'社','型ID':q.t,'タイトル':q.st.replace(/^.*?｜/,''),'結果':score[k]?'○':'×','自信なし':unsure[k]?'?':'','生徒の答え':ansText(k,60),'正しい答え':plain(q.o[q.a]).slice(0,80)}});saveQ();flush()}
+function enqueue(k){if(!SEND)return;const q=Q[k];que.push({app:'kekka',student:STU,data:{'名前（ひらがな）':pname,'アプリ':NAME,'解いた時刻':new Date().toLocaleString('ja-JP'),'問題の番号':k+1,'教科':'社','型ID':q.t,'タイトル':q.st.replace(/^.*?｜/,''),'結果':score[k]?'○':'×','自信なし':unsure[k]?'自信なし':'','本人の答え':ansText(k,60),'正しい答え':plain(q.o[q.a]).slice(0,80)}});saveQ();flush()}
 function flush(){if(!SEND||sending||!que.length)return;sending=true;const r=que[0];let t;const ctl=window.AbortController?new AbortController():null;if(ctl)t=setTimeout(()=>ctl.abort(),20000);
  fetch(EXEC,{method:'POST',body:JSON.stringify(r),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:ctl?ctl.signal:undefined})
  .then(x=>x.text()).then(tx=>{clearTimeout(t);sending=false;if(tx.trim()==='ok'){que.shift();saveQ();lastErr='';sendNote();flush()}else{lastErr='入口 '+tx.replace(/<[^>]*>/g,'').trim().slice(0,30);sendNote();setTimeout(flush,5000)}})
  .catch(e=>{clearTimeout(t);sending=false;lastErr='通信 '+((e&&e.message)||e);sendNote();setTimeout(flush,5000)})}
-setInterval(flush,15000);
+setInterval(flush,15000);setTimeout(flush,1500);
+const PK='rekishi15_1217_prog';
+function saveP(fin){try{localStorage.setItem(PK,JSON.stringify({i,score,unsure,ans,perm,fin:!!fin}))}catch(e){}}
+function loadP(){try{const p=JSON.parse(localStorage.getItem(PK)||'null');if(p&&Array.isArray(p.score)&&Array.isArray(p.perm)&&p.i>=0&&p.i<=Q.length){i=p.i;score=p.score;unsure=p.unsure||[];ans=p.ans||[];perm=p.perm;return p}}catch(e){}return null}
+function clearP(){try{localStorage.removeItem(PK)}catch(e){}}
 function startScreen(msg){graph(null);bar();app.innerHTML=`<div class="card"><label class="grp" for="nm" style="display:block;font-weight:700">名前（ひらがな）</label><input type="text" id="nm" value="${pname.replace(/"/g,'')}" placeholder="なまえ（ひらがな）" autocomplete="off" style="width:100%;font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;margin:8px 0"><div id="nmsg" class="small" style="color:var(--ng)">${msg||''}</div><button class="go" onclick="goStart()">はじめる</button></div>`}
 function goStart(){const v=document.getElementById('nm').value.trim();if(!/^[ぁ-ゖー]+$/.test(v)){document.getElementById('nmsg').textContent='ひらがなだけで書いてね（スペースやカタカナは入れられません）';return}pname=v;try{localStorage.setItem(NK,v)}catch(e){}render()}
 let perm=[],i=0,score=[],unsure=[],ans=[],app=document.getElementById('app'),steps=document.getElementById('steps');
@@ -106,8 +110,8 @@ function show(ok,q){return `<div class="exp"><div class="verdict">${ok?'○ そ�
 function shuf(n){const p=[...Array(n).keys()];for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[p[k],p[j]]=[p[j],p[k]]}return p}
 function render(){bar();const q=Q[i];if(!perm[i])perm[i]=shuf(q.o.length);graph(q);app.innerHTML=`<div class="card"><span class="stage">${(i+1)}/${Q.length}　${q.st}</span><div class="q">${q.q}</div><div class="opts">`+perm[i].map((oi,k)=>`<button onclick="pick(${k})">${'アイウエ'[k]}）${q.o[oi]}</button>`).join('')+'</div><button class="uns" id="uns" onclick="togU()">自信なし</button><div id="fb"></div></div>';window.scrollTo(0,0)}
 function togU(){unsure[i]=!unsure[i];const b=document.getElementById('uns');b.classList.toggle('sel',!!unsure[i]);b.textContent=unsure[i]?'自信なし ✓':'自信なし'}
-function pick(k){const q=Q[i];const P=perm[i];ans[i]={L:k,o:P[k]};const ub=document.getElementById('uns');if(ub)ub.disabled=true;document.querySelectorAll('.opts button').forEach((b,j)=>{b.disabled=true;if(P[j]==q.a)b.classList.add('right');else if(j==k)b.classList.add('wrong')});score.push(P[k]==q.a);enqueue(i);document.getElementById('fb').innerHTML=show(P[k]==q.a,q)}
-function next(){i++;if(i<Q.length)render();else end()}
+function pick(k){if(score.length>i)return;const q=Q[i];const P=perm[i];ans[i]={L:k,o:P[k]};const ub=document.getElementById('uns');if(ub)ub.disabled=true;document.querySelectorAll('.opts button').forEach((b,j)=>{b.disabled=true;if(P[j]==q.a)b.classList.add('right');else if(j==k)b.classList.add('wrong')});score.push(P[k]==q.a);enqueue(i);saveP();document.getElementById('fb').innerHTML=show(P[k]==q.a,q)}
+function next(){i++;if(i<Q.length){saveP();render()}else{saveP(true);end()}}
 const TO='infounityedu@gmail.com';
 function plain(h){return h.replace(/<[^>]*>/g,'')}
 function stamp(){const d=new Date(),p=x=>String(x).padStart(2,'0');return {md:(d.getMonth()+1)+'/'+d.getDate(),hm:p(d.getHours())+':'+p(d.getMinutes()),full:d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 '+p(d.getHours())+':'+p(d.getMinutes()),file:d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())}}
@@ -135,7 +139,7 @@ function end(){bar();graph(null);const r=build(true),full=build(false),n=r.n,st=
  <button class="go2" onclick="doCopy()">結果をコピー（LINEに貼る）</button>
  <button class="go2" id="csvb" onclick="doCsv()" hidden>結果をCSVに保存</button>
  <div id="cp"></div><p class="small sendst"></p>
- <button class="go2" onclick="i=0;score=[];unsure=[];ans=[];perm=[];render()">もう一度</button></div>`;
+ <button class="go2" onclick="i=0;score=[];unsure=[];ans=[];perm=[];clearP();render()">もう一度</button></div>`;
  sendNote();if(window.claude&&claude.use)claude.use('downloads').then(d=>{if(d)document.getElementById('csvb').hidden=false}).catch(()=>{})}
-if(pname)render();else startScreen();
+if(!pname)startScreen();else{const p=loadP();if(p&&(p.fin||i>=Q.length))end();else render()}
 </script></body></html>
