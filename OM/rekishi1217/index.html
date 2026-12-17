@@ -86,7 +86,7 @@ function graph(q){const g=document.getElementById('graph');if(!q){g.innerHTML=''
 const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
 const NAME='歴史の流れ練習15問1217';
 const SEND=/github\.io$/.test(location.hostname)||/[?&]send=1/.test(location.search);
-const STU=(()=>{try{return (new URLSearchParams(location.search).get('s')||'').replace(/[^0-9A-Za-z_\-]/g,'').slice(0,40)}catch(e){return ''}})();
+const STU=(()=>{try{return (new URLSearchParams(location.search).get('s')||'OM').replace(/[^0-9A-Za-z_\-]/g,'').slice(0,40)}catch(e){return ''}})();
 const QK='rekishi15_1217_que',NK='rekishi15_1217_name';let que=[],pname='';try{que=JSON.parse(localStorage.getItem(QK)||'[]');pname=localStorage.getItem(NK)||''}catch(e){}
 let sending=false,lastErr='';
 const saveQ=()=>{try{localStorage.setItem(QK,JSON.stringify(que.slice(-300)))}catch(e){}};
