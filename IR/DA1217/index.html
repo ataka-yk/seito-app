@@ -161,6 +161,9 @@ let lastErr='',lastRaw='',sentN=0;
 function upd(){const t=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　送れない理由：${lastErr}`:''):'答えはすべて先生に届いています。';
  document.querySelectorAll('#sendst,.sendst').forEach(e=>{e.textContent=t;e.title=que.length?lastRaw:'';e.style.color=que.length&&lastErr?'var(--ac)':''});
  const c=document.getElementById('closeok');if(c){c.textContent=que.length?'まだ先生に届いていない答えがあります。上に「答えはすべて先生に届いています。」と出るまで、この画面を開いたままにしてね。':'答えは1問ごとに、先生の表に自動で届きます。このまま閉じてだいじょうぶです。';c.style.color=que.length?'var(--ac)':''}}
+function enqW(q,s,val){const sec=SECS.find(x=>x.k===q.s);
+ que.push({app:'kekka',student:window.STUDENT||STU,data:{'名前（ひらがな）':namae,'アプリ':TITLE,'解いた時刻':new Date().toLocaleString('ja-JP'),'受験の番号':M().id,'問題の番号':q.i+1,'記号':lab(q),'分野':sec.t,'もとの問題':sec.src,'問題':q.q.replace(/<[^>]+>/g,'').slice(0,60),'1回目／解き直し':s.re?'解き直し':'1回目','結果':'途中：まちがえた','見たヒントの数':Math.min(s.tries||0,3),'まちがえた回数':s.wrong||0,'きっかけ':s.kk?'見た':'見ていない','ヒントボタンを押した回数':s.hb||0,'本人のまちがえた答え':String(val).slice(0,20),'正しい答え':ansText(q)}});
+ saveQ();flush()}
 function enqueue(q,s){const tag=s.done+'-'+(s.re?1:0)+'-'+(s.wrong||0);if(s.sent===tag)return;s.sent=tag;
  const sec=SECS.find(x=>x.k===q.s);
  que.push({app:'kekka',student:window.STUDENT||STU,data:{'名前（ひらがな）':namae,'アプリ':TITLE,'解いた時刻':new Date().toLocaleString('ja-JP'),'受験の番号':M().id,'問題の番号':q.i+1,'記号':lab(q),'分野':sec.t,'もとの問題':sec.src,'問題':q.q.replace(/<[^>]+>/g,'').slice(0,60),'1回目／解き直し':s.re?'解き直し':'1回目','結果':kekka(s),'見たヒントの数':s.gave?3:Math.min(s.tries||0,3),'まちがえた回数':s.wrong||0,'きっかけ':s.kk?'見た':'見ていない','ヒントボタンを押した回数':s.hb||0,'本人のまちがえた答え':(s.ng||[]).join(' / '),'正しい答え':ansText(q)}});
@@ -170,7 +173,7 @@ function refresh(q,s){if(s.done)enqueue(q,s);save();app.querySelector('#hs').inn
 function judge(q,ok,val){
   const s=S(q.i);if(s.done)return;
   if(ok){s.done=true;s.first=s.tries===0&&!s.kk;}
-  else{s.tries++;s.wrong=(s.wrong||0)+1;(s.ng=s.ng||[]).push(String(val).slice(0,20));s.wmsg=(q.w||{})[String(norm(String(val)))]||s.cwm||'';if(s.tries>=4){s.done=true;s.gave=true}const inp=app.querySelector('#in');if(inp){inp.select()}}
+  else{s.tries++;s.wrong=(s.wrong||0)+1;(s.ng=s.ng||[]).push(String(val).slice(0,20));enqW(q,s,val);s.wmsg=(q.w||{})[String(norm(String(val)))]||s.cwm||'';if(s.tries>=4){s.done=true;s.gave=true}const inp=app.querySelector('#in');if(inp){inp.select()}}
   save();refresh(q,s);
   if(!ok&&!s.done){const h=app.querySelectorAll('.hint');h[h.length-1]?.scrollIntoView({behavior:'smooth',block:'center'})}
   if(s.done)app.querySelector('#res').scrollIntoView({behavior:'smooth',block:'center'});
