@@ -77,7 +77,7 @@
       <ul class="summary" id="summary"></ul>
       <p class="step">まちがえた問題は、図と「次はここ」をもう一度見直そう。</p>
       <p class="sendst" id="sendst"></p>
-      <p class="step" style="margin:0">答えは1問ごとに先生の表へ自動で届きます。このまま閉じてだいじょうぶです。</p>
+      <p class="step" style="margin:0">答えは1問ごとに先生の表へ自動で届きます。上に「届いていない記録」と出ているときは、通信できる所でこのページを開いたまま少し待ってください。</p>
     </div>
     <p class="sendst" id="sendst2"></p>
   </div>
@@ -100,7 +100,7 @@ let que = [];      // 先生に届いていない記録
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 try { que = JSON.parse(localStorage.getItem(QUE)) || []; } catch (e) {}
 let namae = ''; try { namae = localStorage.getItem(NK) || ''; } catch (e) {}
-const saveS = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const saveS = () => { try { const o = JSON.parse(localStorage.getItem(KEY)) || {}; for (const k in o) { if (k === 'meta') { S.meta = o.meta; } else if (!S[k] || (!S[k].done && o[k].done)) S[k] = o[k]; } } catch (e) {} try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const saveQ = () => { try { localStorage.setItem(QUE, JSON.stringify(que)); } catch (e) {} };
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -112,8 +112,10 @@ function upd() {
   const t = que.length ? `先生にまだ届いていない記録：${que.length}件（自動で送りなおします）` + (lastErr ? `　送れない理由：${lastErr}` : '') : '答えはすべて先生に届いています。';
   document.querySelectorAll('.sendst').forEach(e => { e.textContent = t; });
 }
-const done1 = () => { que.shift(); saveQ(); sending = false; lastErr = ''; sentN++; upd(); flush(); };
-const fail1 = m => { sending = false; lastErr = String(m || '').slice(0, 80); upd(); setTimeout(flush, 5000); };
+let fails = 0, curKey = '';
+const keyOf = r => r && r.data ? r.data['受験の番号'] + '-' + r.data['問題の番号'] : '';
+const done1 = () => { fails = 0; try { que = JSON.parse(localStorage.getItem(QUE)) || que; } catch (e) {} que = que.filter(x => keyOf(x) !== curKey); saveQ(); sending = false; lastErr = ''; sentN++; upd(); flush(); };
+const fail1 = m => { sending = false; lastErr = String(m || '').slice(0, 80); upd(); fails++; setTimeout(flush, Math.min(5000 * Math.pow(2, fails - 1), 120000)); };
 function viaRun(r, why) {
   if (!online()) { fail1(why); return; }
   google.script.run.withSuccessHandler(done1).withFailureHandler(e => fail1(why + ' / ' + ((e && e.message) || e))).saveRow(r);
@@ -122,18 +124,19 @@ function flush() {
   if (sending || !que.length) return;
   if (EXEC.indexOf('PASTE_') === 0) { lastErr = '送り先が未設定です'; upd(); return; }
   sending = true;
-  const r = que[0];
+  const r = que[0]; curKey = keyOf(r);
   let t;
   const ctl = window.AbortController ? new AbortController() : null;
-  if (ctl) t = setTimeout(() => ctl.abort(), 20000);
+  if (ctl) t = setTimeout(() => ctl.abort(), 60000);
   fetch(EXEC, { method: 'POST', body: JSON.stringify(r), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow', signal: ctl ? ctl.signal : undefined })
     .then(x => x.text()).then(tx => { clearTimeout(t); if (tx.trim() === 'ok') done1(); else viaRun(r, '入口' + tx.replace(/<[^>]*>/g, '').trim().slice(0, 30)); })
     .catch(e => { clearTimeout(t); viaRun(r, '通信 ' + ((e && e.message) || e)); });
 }
-setInterval(flush, 15000);
+flush(); setInterval(flush, 15000);
 
 /* 1問ごとの記録。表の列名は弱点確認1212と同じ */
 function enqueue(i, picked, wrong) {
+  try { que = JSON.parse(localStorage.getItem(QUE)) || que; } catch (e) {}
   const q = problems[i];
   const now = new Date().toLocaleString('ja-JP');
   que.push({
@@ -157,15 +160,18 @@ function enqueue(i, picked, wrong) {
       '正しい答え': q.ans
     }
   });
-  saveQ(); flush();
+  saveQ(); upd(); flush();
 }
 
 /* 画面 */
 function start() {
+  try { const o = JSON.parse(localStorage.getItem(KEY)) || {}; for (const k in o) if (!S[k] || k === 'meta' || (!S[k].done && o[k].done)) S[k] = o[k]; } catch (e) {}
   if (!S.meta) { S.meta = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) }; saveS(); }
   $('start').style.display = 'none';
   $('main').style.display = 'block';
-  render(); upd();
+  let first = problems.findIndex((q, i) => !(S[i] && S[i].done));
+  if (first < 0) { render(); finish(); upd(); return; }
+  p = first; render(); upd();
 }
 function render() {
   const pr = problems[p];
@@ -187,6 +193,7 @@ function render() {
 }
 function choose(k) {
   const pr = problems[p];
+  try { const o = JSON.parse(localStorage.getItem(KEY)) || {}; if (o[p] && o[p].done && !(S[p] && S[p].done)) { for (const k in o) if (!S[k] || !S[k].done) S[k] = o[k]; const f = problems.findIndex((q, i) => !(S[i] && S[i].done)); if (f < 0) { finish(); return; } p = f; render(); return; } } catch (e) {}
   const done = S[p] && S[p].done;
   if (done) return;
   [...$('opts').children].forEach((b, j) => {
@@ -196,7 +203,7 @@ function choose(k) {
   });
   S[p] = { done: true, chose: k + 1 };
   saveS();
-  enqueue(p, pr.opts[k].mine ? pr.opts[k].mine : pr.opts[k].t.slice(0, 60), !pr.opts[k].ok);
+  enqueue(p, pr.opts[k].ok ? '' : (pr.opts[k].mine ? pr.opts[k].mine : pr.opts[k].t.slice(0, 60)), !pr.opts[k].ok);
   const lead = pr.opts[k].ok ? '<b>せいかい！</b>' : (pr.opts[k].near ? '<b>テストのときの答案と近いまちがい方です（解答らんの答えは写っていません）。</b>' : (pr.opts[k].mine ? '<b>テストのときの答案と同じまちがい方です。</b>' : '<b>ちがう考え方です（テストのときの答案とは、べつのまちがい方）。</b>'));
   const whyT = pr.opts[k].ok ? pr.why.replace(/この答案では、/g, 'テストのときは、') : pr.why;
   $('fb').innerHTML = lead + '<br><b>正しい考え方：</b>' + whyT;
@@ -225,7 +232,7 @@ function finish() {
 $('nf').onsubmit = e => {
   e.preventDefault();
   const v = $('nm').value.trim();
-  if (!/^[ぁ-ゖ]{2,20}$/.test(v)) { $('nmsg').textContent = 'ひらがなだけで書いてください。スペース（あき）も入れないでください。'; return; }
+  if (!/^[ぁ-ゖー]{2,20}$/.test(v)) { $('nmsg').textContent = 'ひらがなだけで書いてください。スペース（あき）も入れないでください。'; return; }
   namae = v; try { localStorage.setItem(NK, namae); } catch (err) {}
   start();
 };
