@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まちがい直し15問｜1223</title>
+<meta name="claude:search" content="12/23の答案のまちがいを直す、数学4問と英語11問のスマホ向けアプリ。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:#fff;color:#1c1d22;font:17px/1.8 "Klee One",serif;line-break:strict}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:23px;margin:0}.lead{color:#5d5f66;font-size:14px;margin:0 0 10px}
+.steps{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin:0 0 12px}.steps div{height:8px;border-radius:4px;background:#e3ded3}.steps .done{background:#e8590c}.steps .now{background:#1c1d22}
+.card{border:1px solid #d8d3c8;border-radius:14px;padding:16px;background:#fffdf8}
+.tag{display:inline-block;font-size:13px;color:#e8590c;border:1.5px solid #e8590c;border-radius:99px;padding:0 12px;margin-bottom:8px}
+img{display:block;width:100%;height:auto;margin:8px auto;background:#fff;border:1px solid #e3ded3;border-radius:8px}
+.p{font-weight:600;margin-top:8px}.f{margin:6px 0;padding:8px 12px;background:#f4f2ec;border-radius:8px}
+.en{margin:8px 0;padding:10px 12px;border-left:4px solid #e8590c;background:#fff0e6;border-radius:6px}
+button,input,textarea{font:inherit;color:#1c1d22;background:#fff;border:1.5px solid #cfc9bc;border-radius:10px}
+button{min-height:48px;padding:10px 14px;text-align:left;cursor:pointer}
+.opts{display:grid;gap:10px;margin-top:12px}
+input{width:72px;height:52px;text-align:center;font-size:24px;background:#fffbe6;border-width:2px}
+textarea{width:100%;min-height:96px;padding:8px 12px;background:#fffbe6;border-width:2px}
+.go{width:100%;margin-top:14px;background:#e8590c;border-color:#e8590c;color:#fff;font-weight:600;text-align:center}
+.right{border-color:#1b7f4b!important;background:#e6f6ec!important}.wrong{border-color:#c92a2a!important;background:#fdecec!important}
+.exp{margin-top:14px;padding:14px;border-radius:10px;background:#fff0e6}.verdict{font-weight:600;font-size:20px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid}
+.tb{border-collapse:collapse;margin:10px auto}.tb th,.tb td{border:1px solid #777;width:40px;text-align:center}.tb .y{background:#cdeede}
+.sendst{font-size:13px;color:#5d5f66}
+</style></head><body><div class="wrap">
+<h1>まちがい直し15問（12/23の答案）</h1>
+<p class="lead">作成日：2026年12月24日　｜　数学4問・英語11問。順番は毎回まざります。</p>
+<div class="steps" id="steps"></div><div id="app"></div><p class="sendst"></p>
+</div>
+<script>
+const Q=[{"sub": "数", "t": "M16", "st": "合同の証明", "k": "c", "q": "円Oで、点E・C・Bは一直線、点E・D・Fも一直線です。証明の途中に、次の式があります。<img src=\"en.png\" alt=\"円と点A〜Fの図\"><div class=\"f\">③ ∠FCB＝∠FDB<br>④ ∠ECF＝180°−∠FCB<br>⑤ ∠EDB＝180°−∠FDB</div><b>④と⑤の式は、何をしようとしていますか。</b>", "o": ["③で等しいとわかった2つの角を180°から引いて、△EFCと△EBDの中の角（∠ECFと∠EDB）が等しいことにつなげようとしている。", "円周角の定理で、∠FCBと∠FDBが等しいことを、もう一度示そうとしている。", "∠ECFと∠EDBが、同じ弧に対する円周角だから等しいと示そうとしている。", "EC＝EDの二等辺三角形から、底角が等しいことを使おうとしている。"], "ex": "B・C・Eは一直線なので、∠ECF＋∠FCB＝180°。D・F・Eも一直線なので、∠EDB＋∠FDB＝180°。③で∠FCB＝∠FDBでした。等しい角を同じ180°から引くので、残りの∠ECFと∠EDBも等しくなります（これが⑥）。<br>③は円周角で示した式で、④⑤は別の仕事をしています。∠ECFは円周角ではありません。EC＝EDは①で、角の式には使いません。"}, {"sub": "数", "t": "M14", "st": "円柱の高さ", "k": "in", "q": "平行四辺形ABCDの紙を、辺ADが辺BCにぴったり重なるように巻いて、円柱を作ります。BC＝8cm、∠ABC＝60°。円柱の高さは？<img src=\"enchu.png\" alt=\"平らな紙を巻いて縦向きの円柱にする図\">", "form": "高さは {0} √ {1} cm", "a": ["4", "3"], "ex": "高さは、CからABに垂直に引いた線の長さです。できる直角三角形は、斜辺がBC＝8cm、角Bが60°。辺の比は1：2：√3なので、高さは4√3cm。"}, {"sub": "数", "t": "M15", "st": "連立（売れ残り）", "k": "txt", "q": "メロンパンとクロワッサンを合わせて380個作った。メロンパンは90％、クロワッサンは85％が売れ、売れ残りは合わせて47個だった。それぞれ何個作ったか。<div class=\"p\">あなたの下書き</div><img src=\"shitagaki.png\" alt=\"下書き\"><div class=\"p\">あなたの答案</div><img src=\"toan.png\" alt=\"答案\"><b>ふりかえりを一言入れてください。</b>", "ex": "メロンパンをx個、クロワッサンをy個とする。<br>x＋y＝380　…①<br>売れ残りは10％と15％だから<br><span class=\"fr\"><span>10</span><span>100</span></span>x＋<span class=\"fr\"><span>15</span><span>100</span></span>y＝47　…②<br>②×100　10x＋15y＝4700<br>①×10　10x＋10y＝3800<br>引くと 5y＝900 だから y＝180、①より x＝200<br><b>答え　メロンパン200個、クロワッサン180個</b><br>確かめ：200個の10％は20個、180個の15％は27個。合わせて47個。", "ans": "メロンパン200個、クロワッサン180個"}, {"sub": "数", "t": "M09", "st": "さいころの確率", "k": "c", "q": "<img src=\"saikoro_q.png\" alt=\"問5の問題文と図\">得点Aと得点Bの<b>差</b>が10点以上になる確率を考えます。<div class=\"p\">あなたの表</div><img src=\"saikoro_hyo.png\" alt=\"生徒が書いた6×6の表\">あなたの確率は16/36、正しくは12/36です。<br><b>この表で、まちがいの原因はどれ？</b>", "o": ["Aを引かず、Bが10点以上のマスを○にした", "得点Bを数えるとき、右の箱から取った", "AとBをたして、10点以上のマスを○にした", "aとbを入れかえて表を作った"], "ex": "聞かれているのは「AとBの差」です。あなたの○は、Bが10点以上のマスと同じでした。<br>たとえば a＝5、b＝2 は、A＝15、B＝3。差は12なので○です。<br>正しい表は下のとおりで、○は12通り。確率は12/36（約分して1/3）。<table class=\"tb\"><tr><th>a＼b</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>1</th><td>×</td><td>×</td><td>×</td><td>×</td><td class=\"y\">○</td><td class=\"y\">○</td></tr><tr><th>2</th><td>×</td><td>×</td><td>×</td><td>×</td><td class=\"y\">○</td><td class=\"y\">○</td></tr><tr><th>3</th><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td><td class=\"y\">○</td></tr><tr><th>4</th><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td><td class=\"y\">○</td></tr><tr><th>5</th><td class=\"y\">○</td><td class=\"y\">○</td><td>×</td><td>×</td><td>×</td><td>×</td></tr><tr><th>6</th><td class=\"y\">○</td><td class=\"y\">○</td><td class=\"y\">○</td><td class=\"y\">○</td><td>×</td><td>×</td></tr></table>"}, {"sub": "英", "t": "E22", "st": "What can I do", "k": "c", "q": "（　）に入る正しい英文はどれ？<div class=\"en\">A: Would you help me, please?<br>B: Sure. (　　　)<br>A: Will you carry this box to the kitchen?</div>", "o": ["What can I do for you?", "What do you do for me?", "What should I do for you?"], "ex": "What should I do? でも文は作れますが、手伝いを引き受けるときの決まった言い方は What can I do for you? です。"}, {"sub": "英", "t": "E22", "st": "What do you call", "k": "c", "q": "（　）に入る正しい英文はどれ？<div class=\"en\">A: Oh, you are making sushi rolls. (　　　)<br>B: Maki-zushi. Have you ever eaten one?</div>", "o": ["What do you call sushi rolls in Japanese?", "What are you call sushi rolls in Japanese?", "What sushi rolls do you call in Japanese?"], "ex": "「～を何と呼ぶ」は What do you call ～?"}, {"sub": "英", "t": "E39", "st": "How long will it take", "k": "c", "q": "（　）に入る正しい英文はどれ？<div class=\"en\">A: Will you tell me the way to the library?<br>B: Well, the library is in front of the Minami Station.<br>A: (　　　)<br>B: It will take about thirty minutes.</div>", "o": ["How long will it take if I walk?", "How long if I walk to there?", "How long does it take if I will walk?"], "ex": "時間がどのくらいかかるかは How long will it take。there の前に to はつけない。"}, {"sub": "英", "t": "E22", "st": "How did you come", "k": "c", "q": "（　）に入る正しい英文はどれ？<div class=\"en\">A: I didn't see you on the train today. (　　　)<br>B: I came here by bus today.</div>", "o": ["How did you come to school?", "How do you go to school?", "How did you came to school?"], "ex": "今日のことなので did。did のあとは come。返事の came と同じ come。"}, {"sub": "英", "t": "E42", "st": "living", "k": "c", "q": "（　）に入る正しい英文はどれ？<div class=\"en\">A: You lived in Nara for three years, didn't you?<br>B: Yes. (　　　)</div>", "o": ["I visited a lot of temples while I was living in Nara.", "I visited a lot of temples while I was live in Nara.", "I visited a lot of temples while I live in Nara."], "ex": "3年間住んでいたので live。stay は滞在。"}, {"sub": "英", "t": "E14", "st": "the story you wrote", "k": "c", "q": "（　）に入る正しい英文はどれ？<div class=\"en\">A: How do you like this story?<br>B: Fine. (　　　)</div>", "o": ["It's more interesting than the story you wrote last time.", "It's more interesting than the story wrote you last time.", "It's more interesting than you wrote the story last time."], "ex": "than the story（物語より）のあとに you wrote。"}, {"sub": "英", "t": "E38", "st": "by ～ing", "k": "c", "q": "（　）に入る正しい英文はどれ？<div class=\"en\">A: How do you play this game?<br>B: (　　　)</div>", "o": ["We play it by controlling the car on the screen.", "We play it by control the car on the screen.", "We play it by controlled the car on the screen."], "ex": "by のあとは ～ing。"}, {"sub": "英", "t": "E42", "st": "staying", "k": "c", "q": "（　）に入る正しい英文はどれ？<div class=\"en\">A: (　　　)<br>B: How long did you stay in Nara?<br>A: For two weeks.</div>", "o": ["I visited a lot of places while I was staying in Nara.", "I visited a lot of places while I was living in Nara.", "I visited a lot of places while I was stayed in Nara."], "ex": "living でも文にはなりますが、2週間の滞在は stay。次の行の How long did you stay が手がかりです。"}, {"sub": "英", "t": "E22", "st": "How do you go", "k": "c", "q": "（　）に入る正しい英文はどれ？<div class=\"en\">A: (　　　)<br>B: I usually take the train.</div>", "o": ["How do you go to school?", "How are you go to school?", "How did you come to school?"], "ex": "usually（ふだん）のことなので do。"}, {"sub": "英", "t": "E22", "st": "What should I do", "k": "c", "q": "（　）に入る正しい英文はどれ？<div class=\"en\">A: I left my homework at home. (　　　)<br>B: You should bring it tomorrow.</div>", "o": ["What should I do?", "What should I doing?", "What can I do for you?"], "ex": "自分がどうすればいいかを聞くので should。"}, {"sub": "英", "t": "E44", "st": "anything interesting", "k": "c", "q": "（　）に入る正しい英文はどれ？<div class=\"en\">A: (　　　)<br>B: No, there is nothing.</div>", "o": ["Is there anything interesting in today's newspaper?", "Is there interesting anything in today's newspaper?", "Is today's newspaper anything interesting in there?"], "ex": "Is there ～? の形。interesting は anything の後ろ。"}];
+const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
+const NAME='まちがい直し1223';
+const SEND=/github\.io$/.test(location.hostname)||/[?&]send=1/.test(location.search);
+const QK='naoshi1223_que',PK='naoshi1223_prog';
+const app=document.getElementById('app'),steps=document.getElementById('steps');
+const plain=h=>h.replace(/<br>/g,' ').replace(/<[^>]*>/g,'');
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let que=get(QK,[]),sending=false,lastErr='';
+function sendNote(){if(!SEND)return;document.querySelector('.sendst').textContent=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　${lastErr}`:''):'答えはすべて先生に届いています。'}
+function flush(){if(!SEND||sending||!que.length)return;sending=true;const c=window.AbortController?new AbortController():null;const tm=c&&setTimeout(()=>c.abort(),20000);
+ fetch(EXEC,{method:'POST',body:JSON.stringify(que[0]),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:c?c.signal:undefined})
+ .then(x=>x.text()).then(t=>{clearTimeout(tm);sending=false;if(t.trim()==='ok'){que.shift();set(QK,que);lastErr='';sendNote();flush()}else{lastErr='入口 '+t.replace(/<[^>]*>/g,'').trim().slice(0,30);sendNote();setTimeout(flush,5000)}})
+ .catch(e=>{clearTimeout(tm);sending=false;lastErr='通信 '+((e&&e.message)||e);sendNote();setTimeout(flush,5000)})}
+setInterval(flush,15000);setTimeout(flush,1500);
+function rec(k,result,mine){if(!SEND)return;const q=Q[k];const right=q.k==='c'?plain(q.o[0]):q.k==='in'?'4√3':q.ans;
+ que.push({app:'kekka',student:'OM',data:{'名前（ひらがな）':'','アプリ':NAME,'解いた時刻':new Date().toLocaleString('ja-JP'),'問題の番号':k+1,'教科':q.sub,'型ID':q.t,'タイトル':q.st,'結果':result,'自信なし':'','本人の答え':mine,'正しい答え':right}});set(QK,que);flush();sendNote()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function order(){let o;do{o=shuffle(Q.map((_,i)=>i))}while(o.some((k,n)=>n&&Q[k].sub==='英'&&Q[o[n-1]].sub==='英'&&Q[k].t===Q[o[n-1]].t&&Q[k].t==='E42'));return o}
+let S=get(PK,null);if(!S||!Array.isArray(S.o)||S.o.length!==Q.length||S.i>=Q.length)S={o:order(),i:0,res:[]};
+function bar(){steps.innerHTML=Q.map((_,n)=>`<div class="${n<S.i?'done':n===S.i?'now':''}"></div>`).join('')}
+function show(){bar();if(S.i>=Q.length)return end();const k=S.o[S.i],q=Q[k];
+ app.innerHTML=`<div class="card"><span class="tag">${S.i+1}／${Q.length}　${q.sub==='数'?'数学':'英語'}</span><div class="q">${q.q}</div><div id="ans"></div></div>`;
+ const a=document.getElementById('ans');
+ if(q.k==='c'){a.className='opts';shuffle(q.o.map((_,i)=>i)).forEach(i=>{const b=document.createElement('button');b.type='button';b.innerHTML=q.o[i];b.dataset.i=i;b.onclick=()=>{a.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.i==='0')x.classList.add('right')});if(i)b.classList.add('wrong');done(k,i?'×':'○',plain(q.o[i]))};a.appendChild(b)})}
+ else if(q.k==='in'){a.innerHTML='<p>'+q.form.replace(/\{(\d)\}/g,(m,n)=>`<input inputmode="numeric" maxlength="3" aria-label="${n==='0'?'ルートの前':'ルートの中'}">`)+'</p><button type="button" class="go">答える</button>';
+  const ins=[...a.querySelectorAll('input')],go=a.querySelector('button');
+  go.onclick=()=>{const v=ins.map(x=>x.value.normalize('NFKC').trim());if(v.some(x=>!x))return;const ok=v.every((x,n)=>x===q.a[n]);ins.forEach((x,n)=>{x.disabled=true;x.classList.add(v[n]===q.a[n]?'right':'wrong')});go.remove();done(k,ok?'○':'×',v[0]+'√'+v[1])}}
+ else{a.innerHTML='<textarea aria-label="ふりかえりを一言" placeholder="ここに入力"></textarea><button type="button" class="go">送る</button>';
+  const t=a.querySelector('textarea'),go=a.querySelector('button');go.onclick=()=>{const v=t.value.trim();if(!v)return;t.disabled=true;go.remove();done(k,'ふりかえり',v.slice(0,200))}}
+ scrollTo(0,0)}
+function done(k,result,mine){rec(k,result,mine);S.res.push(result);
+ const d=document.createElement('div');d.className='exp';const q=Q[k];
+ d.innerHTML=(q.k==='txt'?'<div class="verdict">解説</div>':`<div class="verdict">${result==='○'?'○ 正解':'× ちがいます'}</div>`)+q.ex;
+ const n=document.createElement('button');n.type='button';n.className='go';n.textContent=S.i+1<Q.length?'次へ':'おわる';
+ n.onclick=()=>{show()};app.querySelector('.card').append(d,n);S.i++;set(PK,S)}
+function end(){const ok=S.res.filter(r=>r==='○').length,all=S.res.filter(r=>r!=='ふりかえり').length;
+ app.innerHTML=`<div class="card"><div class="verdict">おつかれさま</div><p>${all}問中 ${ok}問 正解でした。</p><button type="button" class="go">もう一度やる</button></div>`;
+ app.querySelector('button').onclick=()=>{S={o:order(),i:0,res:[]};set(PK,S);show()}}
+show();sendNote();
+</script></body></html>
