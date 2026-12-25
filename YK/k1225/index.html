@@ -97,6 +97,15 @@ button.sel{border-color:#2a6fd6;background:#e8f0fc;outline:3px solid #2a6fd6;out
 .mbar button.on[data-tool=red]{background:#d63031;border-color:#d63031}
 #memo{display:block;width:100%;box-sizing:border-box;border:2px solid #888;border-radius:10px;background:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
 .mbar,.opts{-webkit-user-select:none;user-select:none}
+/* 問題の図・資料の上にも書ける：図と字を、わくの幅に合わせて同じ割合で大きくする（向きを変えても、書いた線がずれない） */
+.figw{position:relative;width:100%;max-width:560px;margin:8px auto 10px;container-type:inline-size}
+.figw>#fig{display:flow-root}
+.figw .fig{width:100%;max-width:none;margin:0}
+.figw .hon{font-size:3.6cqw;margin:0 0 1.5cqw;padding:2.2cqw 2.6cqw;border-width:.4cqw;border-radius:2cqw}
+.figw .honlab{font-size:3cqw}
+#fcv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.figw{-webkit-user-select:none;user-select:none}
+#fhint{text-align:center;font-size:15px;color:#666;margin:0 0 4px}
 /* 横向き：左に問題、右にメモ */
 @media (min-width:1000px){.wrap{max-width:1240px}#start,#menu,#finish{max-width:760px;margin-left:auto;margin-right:auto}#qcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#qcard>.main,#qcard>.after{grid-column:1}#qcard>.memo{grid-column:2;grid-row:1/span 2;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;margin:0}}
 </style>
@@ -107,7 +116,7 @@ button.sel{border-color:#2a6fd6;background:#e8f0fc;outline:3px solid #2a6fd6;out
   <div id="start" class="card">
     <p>12/24に解いた過去問の、まちがえた所と空らんを、<b>数や場面をかえて</b>もう一度解きます。算数10問、理科11問、社会8問で、どれも50点満点です。</p>
     <p>1日で全部解かなくてもかまいません。とちゅうでやめても、つづきから始められます。2つ以上答える問題は、全部合って正解です。</p>
-    <p><b>暗算はしません。</b>問題の下（横向きのときは右）のメモらんに、式や図をかきながら解きましょう。答えは1問ごとに先生の表へ自動で届きます（メモは、このiPadの中だけにのこります）。</p>
+    <p><b>暗算はしません。</b>問題の下（横向きのときは右）のメモらんに、式や図をかきながら解きましょう。問題の図・表・グラフの上にも、そのまま書きこめます。答えは1問ごとに先生の表へ自動で届きます（メモは、このiPadの中だけにのこります）。</p>
     <p class="step">これはiPad用です。スマホではなく、iPadで開いてください。</p>
     <p class="step">はじめに、自分の名前をひらがなで入れてください（先生だけが見ます）。</p>
     <form id="nf">
@@ -131,7 +140,8 @@ button.sel{border-color:#2a6fd6;background:#e8f0fc;outline:3px solid #2a6fd6;out
     <div class="step" id="pstep"></div>
     <div class="dai"><b id="dno"></b><span id="lead"></span></div>
     <p class="prob" id="prob"></p>
-    <div id="fig"></div>
+    <p id="fhint">図や資料の上にも、ペンで書きこめます。</p>
+    <div class="figw" id="figw"><div id="fig"></div><canvas id="fcv" aria-label="問題の図の上（ペンで書きこめる所）"></canvas></div>
     </div>
     <div class="memo">
       <div class="mbar"><b>メモ</b><button type="button" data-tool="pen">黒ペン</button><button type="button" data-tool="red">赤ペン</button><button type="button" data-tool="rub">けしゴム</button><button type="button" id="undo">1つもどす</button><button type="button" id="clr">ぜんぶ消す</button></div>
@@ -263,7 +273,7 @@ function render(){
   $('dno').textContent = p.dno; $('lead').innerHTML = ''; rich($('lead'), p.lead);
   $('prob').innerHTML = ''; rich($('prob'), `（${p.sno}）${p.prob}`);
   const t = el('span', 'ten', `　［${p.ten}点］`); $('prob').appendChild(t);
-  $('fig').innerHTML = p.fig || '';
+  $('fig').innerHTML = p.fig || ''; $('figw').style.display = $('fhint').style.display = p.fig ? '' : 'none';
   $('fb').className = 'fb'; $('fb').innerHTML = '';
   $('next').className = 'next';
   $('next').textContent = cur < list.length - 1 ? '次へ' : '結果を見る';
@@ -360,7 +370,10 @@ const MK = 'furi1225-memo-v1', MW = 1000, MH0 = 640, MHL = 940;   /* たて向�
 let memos = {}; try { memos = JSON.parse(localStorage.getItem(MK)) || {}; } catch (e) {}
 const saveM = () => { try { localStorage.setItem(MK, JSON.stringify(memos)); } catch (e) {} };
 let mid = '', tool = 'pen', stroke = null, pid = null, penSeen = false;
-const cv = $('memo'), cx = cv.getContext('2d');
+/* 書ける所は2つ：メモらんと、問題の図の上。線は1つの列に書いた順で持ち、図の上の線だけ f:1 をつける */
+const cv = $('memo'), fcv = $('fcv');
+const SF = [{ cv: cv, cx: cv.getContext('2d'), f: 0, w: 3.2, e: 16 }, { cv: fcv, cx: fcv.getContext('2d'), f: 1, w: 4.4, e: 22 }];
+let on = SF[0], lx = 0, ly = 0;
 const memoOf = () => memos[mid] || (memos[mid] = { h: window.innerWidth >= 1000 ? MHL : ((P.find(p => p.id === mid) || {}).type === 'num' ? MH0 : 360), st: [] });
 function setMemo(id){ mid = id; setTool('pen'); $('clr').textContent = 'ぜんぶ消す'; fit(); }
 function fit(){
@@ -368,62 +381,72 @@ function fit(){
   const d = Math.min(window.devicePixelRatio || 1, 2), h = memoOf().h;
   cv.style.height = (w * h / MW) + 'px';
   cv.width = Math.round(w * d); cv.height = Math.round(w * h / MW * d);
+  fcv.width = Math.round(fcv.clientWidth * d); fcv.height = Math.round(fcv.clientHeight * d);
   draw();
 }
-function line(s){
+function line(o, s){
+  const cx = o.cx, q = s.p;
   cx.strokeStyle = s.c === 'r' ? '#d63031' : '#222'; cx.fillStyle = cx.strokeStyle;
-  const q = s.p;
-  if (q.length === 2) { cx.beginPath(); cx.arc(q[0], q[1], 2, 0, 7); cx.fill(); return; }
+  if (q.length === 2) { cx.beginPath(); cx.arc(q[0], q[1], o.w * .65, 0, 7); cx.fill(); return; }
   cx.beginPath(); cx.moveTo(q[0], q[1]);
   for (let i = 2; i < q.length; i += 2) cx.lineTo(q[i], q[i + 1]);
   cx.stroke();
 }
 function draw(){
-  const k = cv.width / MW, h = memoOf().h;
-  cx.setTransform(k, 0, 0, k, 0, 0); cx.clearRect(0, 0, MW, h);
-  cx.lineWidth = 1; cx.strokeStyle = '#cfd8e2'; cx.beginPath();
-  for (let x = 40; x < MW; x += 40) { cx.moveTo(x, 0); cx.lineTo(x, h); }
-  for (let y = 40; y < h; y += 40) { cx.moveTo(0, y); cx.lineTo(MW, y); }
-  cx.stroke();
-  cx.lineWidth = 3.2; cx.lineCap = cx.lineJoin = 'round';
-  memoOf().st.forEach(line); if (stroke) line(stroke);
+  SF.forEach(o => {
+    if (!o.cv.width) return;
+    const cx = o.cx, k = o.cv.width / MW, h = o.cv.height / k;
+    cx.setTransform(k, 0, 0, k, 0, 0); cx.clearRect(0, 0, MW, h);
+    if (!o.f) {
+      cx.lineWidth = 1; cx.strokeStyle = '#cfd8e2'; cx.beginPath();
+      for (let x = 40; x < MW; x += 40) { cx.moveTo(x, 0); cx.lineTo(x, h); }
+      for (let y = 40; y < h; y += 40) { cx.moveTo(0, y); cx.lineTo(MW, y); }
+      cx.stroke();
+    }
+    cx.lineWidth = o.w; cx.lineCap = cx.lineJoin = 'round';
+    memoOf().st.forEach(s => { if ((s.f || 0) === o.f) line(o, s); }); if (stroke && on === o) line(o, stroke);
+  });
 }
 function setTool(t){ tool = t; document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t)); }
-const at = e => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * MW), Math.round((e.clientY - r.top) / r.width * MW)]; };
+const at = e => { const r = on.cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * MW), Math.round((e.clientY - r.top) / r.width * MW)]; };
 function segD(x, y, a, b, c, d){ const L = (c - a) ** 2 + (d - b) ** 2, t = L ? Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / L)) : 0; return Math.hypot(x - a - t * (c - a), y - b - t * (d - b)); }
 function rub(x, y){
   const m = memoOf(), n = m.st.length;
-  m.st = m.st.filter(s => { const q = s.p; if (q.length === 2) return Math.hypot(q[0] - x, q[1] - y) > 16; for (let i = 0; i + 3 < q.length; i += 2) if (segD(x, y, q[i], q[i + 1], q[i + 2], q[i + 3]) < 16) return false; return true; });
+  m.st = m.st.filter(s => { if ((s.f || 0) !== on.f) return true; const q = s.p; if (q.length === 2) return Math.hypot(q[0] - x, q[1] - y) > on.e; for (let i = 0; i + 3 < q.length; i += 2) if (segD(x, y, q[i], q[i + 1], q[i + 2], q[i + 3]) < on.e) return false; return true; });
   if (m.st.length !== n) draw();
 }
-cv.addEventListener('pointerdown', e => {
-  if (e.pointerType === 'pen' && !penSeen) { penSeen = true; if (stroke) { stroke = null; pid = null; draw(); } }
-  if (e.pointerType === 'touch' && penSeen) return;   /* ペンを使う子の、手のひらは書かない */
-  if (pid !== null) return;
-  e.preventDefault(); pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (x) {}
-  const [x, y] = at(e);
-  if (tool === 'rub') rub(x, y); else { stroke = { c: tool === 'red' ? 'r' : 'k', p: [x, y] }; draw(); }
-});
-cv.addEventListener('pointermove', e => {
-  if (e.pointerId !== pid) return; e.preventDefault();
-  const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-  (ev.length ? ev : [e]).forEach(v => {
-    const [x, y] = at(v);
-    if (tool === 'rub') { rub(x, y); return; }
-    if (!stroke) return;
-    const q = stroke.p, n = q.length;
-    if (Math.hypot(x - q[n - 2], y - q[n - 1]) < 2) return;
-    q.push(x, y); cx.lineWidth = 3.2; cx.strokeStyle = stroke.c === 'r' ? '#d63031' : '#222';
-    cx.beginPath(); cx.moveTo(q[n - 2], q[n - 1]); cx.lineTo(x, y); cx.stroke();
-  });
-});
 const up = e => {
   if (e.pointerId !== pid) return; pid = null;
   if (stroke) { memoOf().st.push(stroke); stroke = null; draw(); }
   saveM(); $('kmsg').textContent = ''; $('clr').textContent = 'ぜんぶ消す';
 };
-cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-['touchstart', 'touchmove'].forEach(t => cv.addEventListener(t, e => e.preventDefault(), { passive: false }));
+SF.forEach(o => {
+  const c = o.cv, cx = o.cx;
+  c.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'pen' && !penSeen) { penSeen = true; fcv.style.touchAction = 'pan-y pinch-zoom'; if (stroke) { stroke = null; pid = null; draw(); } }
+    if (e.pointerType === 'touch' && penSeen) return;   /* ペンを使う子の、手のひらは書かない */
+    if (pid !== null) return;
+    e.preventDefault(); on = o; pid = e.pointerId; try { c.setPointerCapture(pid); } catch (x) {}
+    const [x, y] = at(e);
+    lx = x; ly = y; if (tool === 'rub') rub(x, y); else { stroke = { c: tool === 'red' ? 'r' : 'k', p: [x, y] }; if (o.f) stroke.f = 1; draw(); }
+  });
+  c.addEventListener('pointermove', e => {
+    if (e.pointerId !== pid || on !== o) return; e.preventDefault();
+    const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    (ev.length ? ev : [e]).forEach(v => {
+      const [x, y] = at(v);
+      if (tool === 'rub') { const n = Math.max(1, Math.ceil(Math.hypot(x - lx, y - ly) / o.e)); for (let i = 1; i <= n; i++) rub(lx + (x - lx) * i / n, ly + (y - ly) * i / n); lx = x; ly = y; return; }   /* 速くこすっても、間がぬけない */
+      if (!stroke) return;
+      const q = stroke.p, n = q.length;
+      if (Math.hypot(x - q[n - 2], y - q[n - 1]) < 2) return;
+      q.push(x, y); cx.lineWidth = o.w; cx.strokeStyle = stroke.c === 'r' ? '#d63031' : '#222';
+      cx.beginPath(); cx.moveTo(q[n - 2], q[n - 1]); cx.lineTo(x, y); cx.stroke();
+    });
+  });
+  c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  /* 図の上だけ：ペンを使う子が指でさわったときは、画面を動かせる */
+  ['touchstart', 'touchmove'].forEach(t => c.addEventListener(t, e => { const k = e.changedTouches[0]; if (o.f && penSeen && k && k.touchType !== 'stylus' && pid === null) return; e.preventDefault(); }, { passive: false }));
+});
 document.querySelectorAll('[data-tool]').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
 $('undo').addEventListener('click', () => { memoOf().st.pop(); saveM(); draw(); });
 $('clr').addEventListener('click', () => {
