@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まちがい直し28問｜1223</title>
+<meta name="claude:search" content="12/23の答案のまちがいを直す、数学4問・英語11問・社会13問のスマホ向けアプリ。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:#fff;color:#1c1d22;font:17px/1.8 "Klee One",serif;line-break:strict}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:23px;margin:0}.lead{color:#5d5f66;font-size:14px;margin:0 0 10px}
+.steps{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin:0 0 12px}.steps div{height:8px;border-radius:4px;background:#e3ded3}.steps .done{background:#e8590c}.steps .now{background:#1c1d22}
+.card{border:1px solid #d8d3c8;border-radius:14px;padding:16px;background:#fffdf8}
+.tag{display:inline-block;font-size:13px;color:#e8590c;border:1.5px solid #e8590c;border-radius:99px;padding:0 12px;margin-bottom:8px}
+img{display:block;width:100%;height:auto;margin:8px auto;background:#fff;border:1px solid #e3ded3;border-radius:8px}
+.p{font-weight:600;margin-top:8px}.f{margin:6px 0;padding:8px 12px;background:#f4f2ec;border-radius:8px}
+.en{margin:8px 0;padding:10px 12px;border-left:4px solid #e8590c;background:#fff0e6;border-radius:6px}
+button,input,textarea{font:inherit;color:#1c1d22;background:#fff;border:1.5px solid #cfc9bc;border-radius:10px}
+button{min-height:48px;padding:10px 14px;text-align:left;cursor:pointer}
+.opts{display:grid;gap:10px;margin-top:12px}
+input{width:72px;height:52px;text-align:center;font-size:24px;background:#fffbe6;border-width:2px}
+textarea{width:100%;min-height:96px;padding:8px 12px;background:#fffbe6;border-width:2px}
+.go{width:100%;margin-top:14px;background:#e8590c;border-color:#e8590c;color:#fff;font-weight:600;text-align:center}
+.right{border-color:#1b7f4b!important;background:#e6f6ec!important}.wrong{border-color:#c92a2a!important;background:#fdecec!important}
+.exp{margin-top:14px;padding:14px;border-radius:10px;background:#fff0e6}.verdict{font-weight:600;font-size:20px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid}
+.tb{border-collapse:collapse;margin:10px auto}.tb th,.tb td{border:1px solid #777;width:40px;text-align:center}.tb .y{background:#cdeede}
+.ans{color:#c2410c;font-weight:600}.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);overflow:auto;z-index:9}.zoom img{width:250%;max-width:1800px;margin:0;border-radius:0}.sendst{font-size:13px;color:#5d5f66}
+</style></head><body><div class="wrap">
+<h1>ふりかえり10問（12/25までのまちがい）</h1>
+<p class="lead">作成日：2026年12月26日　｜　英語3問・数学3問・理科2問・国語2問。順番は毎回まざります。絵はタップで大きくなります。</p>
+<div class="steps" id="steps"></div><div id="app"></div><p class="sendst"></p>
+</div>
+<script>
+const Q=[{"sub": "英", "t": "E38", "st": "by ～ing", "k": "c", "q": "正しい英文を選ぼう。<div class=\"en\">A: How do you play this game?<br>B: (　　　)</div>", "o": ["We play it by controlling the car on the screen.", "We play it by controlled the car on the screen.", "We play it by control the car on the screen."], "ex": "by のあとに動詞を置くときは ～ing の形です。「車を操作することで」は by controlling。controlled は「操作した・操作された」の形なので、by のあとには置けません。"}, {"sub": "英", "t": "E22", "st": "どれを持っていくか", "k": "c", "q": "正しい英文を選ぼう。<div class=\"en\">A: There are so many bags in the box. (　　　)<br>B: This one. It's so big. Can you carry it?</div>", "o": ["Do you know which one I have to take tomorrow?", "Do you know which I should have one take tomorrow?", "Do you know which one do I have to take tomorrow?"], "ex": "Do you know のあとは「どれを（which one）→だれが（I）→どうする（have to take）」の順です。文の中に入った疑問文では do I の形にしません。"}, {"sub": "英", "t": "E22", "st": "How much rain", "k": "c", "q": "正しい英文を選ぼう。<div class=\"en\">A: It's been raining hard since yesterday, so I've been at home.<br>B: (　　　)</div>", "o": ["How much rain have you had since then?", "How long rain have you had since then?", "How many rain have you had since then?"], "ex": "rain（雨）は数えられないので、量をたずねるときは How much です。How long は時間の長さ、How many は数えられるものに使います。"}, {"sub": "数", "t": "M15", "st": "食塩水の式", "k": "c", "q": "<b>食塩水の問題</b><br>テストのときのあなたの書きこみです。<img src=\"shoku.png\" alt=\"食塩水の問題と書きこみ\"><b>どこで式がくずれた？</b>", "o": ["x の項と y の項をまとめて「14xy」にした", "8％を 8/100 と書いた", "右がわを 11 にした"], "ex": "x と y はちがう文字なので、8x＋6y はこれ以上まとめられません。式は2本作ります。<br>食塩の重さ：8x＋6y＝1100<br>全体の重さ：x＋y−40＝110（x＋y＝150）<br>これを解くと x＝100 です。"}, {"sub": "数", "t": "M03", "st": "中央値", "k": "in", "q": "40人のテストの点数のグラフです。<img src=\"graph.png\" alt=\"点数ごとの人数のグラフ\"><div class=\"f\">人数は 1点1人、2点1人、3点2人、4点3人、5点3人、6点5人、7点7人、8点9人、9点5人、10点4人。テストでは、あなたは中央値を「6のあたり」と考えました。</div><b>中央値は何点？</b>", "form": "中央値は {0} 点", "a": ["7"], "ans": "7", "ex": "中央値はグラフの横の真ん中ではなく、点数順に並べた真ん中の人の点数です。40人なので20番目と21番目。6点までで15人、7点までで22人なので、どちらも7点です。<br>平均値は 272÷40＝6.8点、最頻値は8点。だから 平均値＜中央値＜最頻値 です。"}, {"sub": "数", "t": "M14", "st": "円柱の高さ", "k": "in", "q": "平行四辺形ABCDの紙を、辺ADが辺BCにぴったり重なるように巻いて、円柱を作ります。BC＝8cm、∠ABC＝60°。円柱の高さは？<img src=\"enchu.png\" alt=\"平らな紙を巻いて縦向きの円柱にする図\">", "form": "高さは {0} √ {1} cm", "a": ["4", "3"], "ans": "4√3", "ex": "高さは、CからABに垂直に引いた線の長さです。斜辺がBC＝8cm、角Bが60°の直角三角形で、辺の比は1：2：√3。高さは 4√3cm です。<br>8×√3÷2＝4√3 です。16√3 にはなりません。"}, {"sub": "理", "t": "R03", "st": "地層の深さ", "k": "in", "q": "<b>地点Dは何m掘る？</b><br>テストでのあなたの答えは5mでした（向きの「東から西に下がる」は正解）。<img src=\"chiso.png\" alt=\"地点A・B・Cの地層の図と書きこみ\"><div class=\"f\">地面の標高：A地点 41m、B地点 47m、地点D 60m。地点DはAとBのまん中です。凝灰岩の層Yが出てくる深さを図で読んで、層Yの高さをそろえて考えよう。</div>", "form": "地点Dで層Yに届くのは {0} m", "a": ["21"], "ans": "21", "ex": "層Yの上の面の標高は、Aが 41−6＝35m、Bが 47−4＝43m。DはAとBのまん中なので (35＋43)÷2＝39m。60−39＝21m掘ります。<br>地面からの深さのままくらべず、標高にそろえます。"}, {"sub": "理", "t": "R14", "st": "発電機の電流の向き", "k": "c", "q": "<b>発電機の電流の向き</b><img src=\"hatsuden.png\" alt=\"発電機の図①〜④\"><div class=\"f\">①の電流は左向きです。テストでは、②③④を「左、右、右」と答えました。</div><b>②③④の電流の向きは？</b>", "o": ["右向き、右向き、左向き", "左向き、右向き、右向き", "右向き、左向き、右向き"], "ex": "コイルAに近い極を順に見ます。<br>① S極が近づく → 左<br>② S極がはなれる → 右<br>③ N極が近づく → 右<br>④ N極がはなれる → 左<br>「近づく⇔はなれる」で逆、「S極⇔N極」でも逆。2つとも変わると元の向きです。"}, {"sub": "国", "t": "K02", "st": "頒布", "k": "c", "q": "<b>「チラシをハンプする」を漢字で書くと？</b><br>テストのあなたの答えです。<img src=\"hanpu.png\" alt=\"生徒が書いた答え\" style=\"max-width:150px\">", "o": ["頒布", "販布", "版布"], "ex": "「頒」は分けて配る、「販」は売るという意味です。チラシは売らずに配るので「頒布」。「販売」の「販」と分けて覚えます。"}, {"sub": "国", "t": "K06", "st": "選択肢のうそ", "k": "c", "q": "<b>本文と合わないのはどこ？</b><br>線2「厄介な側面もある」の説明で、あなたは次の4を選びました。本文と<u>合わない</u>部分を選びましょう。<div class=\"f\">4　正確な言語化を行ったとしても、命題表現として成立させた時点で言葉に多義性が生じてしまうという点。</div><div class=\"en\">本文：自然言語は、多義性を持つからである。</div>", "o": ["時点で言葉に多義性が生じてしまう", "命題表現として成立させた", "正確な言語化を行ったとしても"], "ex": "多義性は、文にした時点で生まれるのではなく、言葉がもともと持っています。<br>テストの正しい選択肢は2の「たとえ正確な言葉を探して選び取ったとしても、論理的思考の展開に支障をきたす可能性があるという点。」です。「支障をきたす」は、本文の「混乱や誤謬をきたす」の言いかえです。"}];
+const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
+const NAME='ふりかえり1226';
+const SEND=/github\.io$/.test(location.hostname)||/[?&]send=1/.test(location.search);
+const QK='furikaeri1226_que',PK='furikaeri1226_prog';
+const app=document.getElementById('app'),steps=document.getElementById('steps');
+const plain=h=>h.replace(/<br>/g,' ').replace(/<[^>]*>/g,'');
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let que=get(QK,[]),sending=false,lastErr='';
+function sendNote(){if(!SEND)return;document.querySelector('.sendst').textContent=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　${lastErr}`:''):'答えはすべて先生に届いています。'}
+function flush(){if(!SEND||sending||!que.length)return;sending=true;const c=window.AbortController?new AbortController():null;const tm=c&&setTimeout(()=>c.abort(),20000);
+ fetch(EXEC,{method:'POST',body:JSON.stringify(que[0]),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:c?c.signal:undefined})
+ .then(x=>x.text()).then(t=>{clearTimeout(tm);sending=false;if(t.trim()==='ok'){que.shift();set(QK,que);lastErr='';sendNote();flush()}else{lastErr='入口 '+t.replace(/<[^>]*>/g,'').trim().slice(0,30);sendNote();setTimeout(flush,5000)}})
+ .catch(e=>{clearTimeout(tm);sending=false;lastErr='通信 '+((e&&e.message)||e);sendNote();setTimeout(flush,5000)})}
+setInterval(flush,15000);setTimeout(flush,1500);
+function rec(k,result,mine){if(!SEND)return;const q=Q[k];const right=q.k==='c'?plain(q.o[0]):q.ans;
+ que.push({app:'kekka',student:'OM',data:{'名前（ひらがな）':'','アプリ':NAME,'解いた時刻':new Date().toLocaleString('ja-JP'),'問題の番号':k+1,'教科':q.sub,'型ID':q.t,'タイトル':q.st,'結果':result,'自信なし':'','本人の答え':mine,'正しい答え':right}});set(QK,que);flush();sendNote()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function order(){let o;do{o=shuffle(Q.map((_,i)=>i))}while(o.some((k,n)=>n&&Q[k].sub==='英'&&Q[o[n-1]].sub==='英'&&Q[k].t===Q[o[n-1]].t&&Q[k].t==='E42'));return o}
+let S=get(PK,null);if(!S||!Array.isArray(S.o)||S.o.length!==Q.length||S.i>=Q.length)S={o:order(),i:0,res:[]};
+function bar(){steps.innerHTML=Q.map((_,n)=>`<div class="${n<S.i?'done':n===S.i?'now':''}"></div>`).join('')}
+function show(){bar();if(S.i>=Q.length)return end();const k=S.o[S.i],q=Q[k];
+ app.innerHTML=`<div class="card"><span class="tag">${S.i+1}／${Q.length}　${{'数':'数学','英':'英語','理':'理科','国':'国語'}[q.sub]}</span><div class="q">${q.q}</div><div id="ans"></div></div>`;
+ const a=document.getElementById('ans');
+ if(q.k==='c'){a.className='opts';shuffle(q.o.map((_,i)=>i)).forEach(i=>{const b=document.createElement('button');b.type='button';b.innerHTML=q.o[i];b.dataset.i=i;b.onclick=()=>{a.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.i==='0')x.classList.add('right')});if(i)b.classList.add('wrong');if(q.r)a.querySelectorAll('button').forEach(x=>{const d=document.createElement('div');d.className='ans';d.textContent='答え：'+q.r[x.dataset.i];x.appendChild(d)});done(k,i?'×':'○',plain(q.o[i]))};a.appendChild(b)})}
+ else if(q.k==='in'){a.innerHTML='<p>'+q.form.replace(/\{(\d)\}/g,(m,n)=>`<input inputmode="numeric" maxlength="3" aria-label="答え">`)+'</p><button type="button" class="go">答える</button>';
+  const ins=[...a.querySelectorAll('input')],go=a.querySelector('button');
+  go.onclick=()=>{const v=ins.map(x=>x.value.normalize('NFKC').trim());if(v.some(x=>!x))return;const ok=v.every((x,n)=>x===q.a[n]);ins.forEach((x,n)=>{x.disabled=true;x.classList.add(v[n]===q.a[n]?'right':'wrong')});go.remove();done(k,ok?'○':'×',v.length>1?v[0]+'√'+v[1]:v[0])}}
+ else{a.innerHTML='<textarea aria-label="ふりかえりを一言" placeholder="ここに入力"></textarea><button type="button" class="go">送る</button>';
+  const t=a.querySelector('textarea'),go=a.querySelector('button');go.onclick=()=>{const v=t.value.trim();if(!v)return;t.disabled=true;go.remove();done(k,'ふりかえり',v.slice(0,200))}}
+ scrollTo(0,0)}
+function done(k,result,mine){rec(k,result,mine);S.res.push(result);
+ const d=document.createElement('div');d.className='exp';const q=Q[k];
+ d.innerHTML=(q.k==='txt'?'<div class="verdict">解説</div>':`<div class="verdict">${result==='○'?'○ 正解':'× ちがいます'}</div>`)+q.ex;
+ const n=document.createElement('button');n.type='button';n.className='go';n.textContent=S.i+1<Q.length?'次へ':'おわる';
+ n.onclick=()=>{show()};app.querySelector('.card').append(d,n);S.i++;set(PK,S)}
+function end(){const ok=S.res.filter(r=>r==='○').length,all=S.res.filter(r=>r!=='ふりかえり').length;
+ app.innerHTML=`<div class="card"><div class="verdict">おつかれさま</div><p>${all}問中 ${ok}問 正解でした。</p><button type="button" class="go">もう一度やる</button></div>`;
+ app.querySelector('button').onclick=()=>{S={o:order(),i:0,res:[]};set(PK,S);show()}}
+app.addEventListener('click',e=>{if(e.target.tagName!=='IMG'||e.target.closest('button'))return;const z=document.createElement('div');z.className='zoom';const i=e.target.cloneNode();z.appendChild(i);z.onclick=()=>z.remove();document.body.appendChild(z)});
+show();sendNote();
+</script></body></html>
