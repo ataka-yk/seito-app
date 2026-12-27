@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ふりかえり10問その2｜1227</title>
+<meta name="claude:search" content="最新と過去のまちがいを直す、理科3問・英語5問・社会2問のスマホ向けアプリ。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:#fff;color:#1c1d22;font:17px/1.8 "Klee One",serif;line-break:strict}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:23px;margin:0}.lead{color:#5d5f66;font-size:14px;margin:0 0 10px}
+.steps{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin:0 0 12px}.steps div{height:8px;border-radius:4px;background:#e3ded3}.steps .done{background:#e8590c}.steps .now{background:#1c1d22}
+.card{border:1px solid #d8d3c8;border-radius:14px;padding:16px;background:#fffdf8}
+.tag{display:inline-block;font-size:13px;color:#e8590c;border:1.5px solid #e8590c;border-radius:99px;padding:0 12px;margin-bottom:8px}
+img{display:block;width:100%;height:auto;margin:8px auto;background:#fff;border:1px solid #e3ded3;border-radius:8px}
+.p{font-weight:600;margin-top:8px}.f{margin:6px 0;padding:8px 12px;background:#f4f2ec;border-radius:8px}
+.en{margin:8px 0;padding:10px 12px;border-left:4px solid #e8590c;background:#fff0e6;border-radius:6px}
+button,input,textarea{font:inherit;color:#1c1d22;background:#fff;border:1.5px solid #cfc9bc;border-radius:10px}
+button{min-height:48px;padding:10px 14px;text-align:left;cursor:pointer}
+.opts{display:grid;gap:10px;margin-top:12px}
+input{width:72px;height:52px;text-align:center;font-size:24px;background:#fffbe6;border-width:2px}
+textarea{width:100%;min-height:96px;padding:8px 12px;background:#fffbe6;border-width:2px}
+.go{width:100%;margin-top:14px;background:#e8590c;border-color:#e8590c;color:#fff;font-weight:600;text-align:center}
+.right{border-color:#1b7f4b!important;background:#e6f6ec!important}.wrong{border-color:#c92a2a!important;background:#fdecec!important}
+.exp{margin-top:14px;padding:14px;border-radius:10px;background:#fff0e6}.verdict{font-weight:600;font-size:20px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid}
+.tb{border-collapse:collapse;margin:10px auto}.tb th,.tb td{border:1px solid #777;width:40px;text-align:center}.tb .y{background:#cdeede}
+.ans{color:#c2410c;font-weight:600}.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);overflow:auto;z-index:9}.zoom img{width:250%;max-width:1800px;margin:0;border-radius:0}.sendst{font-size:13px;color:#5d5f66}
+</style></head><body><div class="wrap">
+<h1>ふりかえり10問 その2（最新と前からの苦手）</h1>
+<p class="lead">作成日：2026年12月27日　｜　理科3問・英語5問・社会2問。順番は毎回まざります。絵はタップで大きくなります。</p>
+<div class="steps" id="steps"></div><div id="app"></div><p class="sendst"></p>
+</div>
+<script>
+const Q=[{"sub": "理", "t": "R06", "st": "作用・反作用の相手", "k": "c", "q": "<b>④は「小球が糸を引く力」です。④と作用・反作用の関係にある力は？</b><br>テストでも前回のアプリでも、①と③が入れかわりました。<img src=\"ito.png\" alt=\"天井・糸・小球と①から⑤の力の矢印\">", "o": ["糸が小球を引く力（③）", "天井が糸を引く力（①）", "地球が小球を引く力（⑤）"], "ex": "作用・反作用は、言葉の2つを入れかえた力です。「小球が糸を引く」を入れかえると「糸が小球を引く」で③。<br>つり合いは、同じもの（糸）にはたらく反対向きの力で、①「天井が糸を引く力」です。"}, {"sub": "理", "t": "", "st": "ふりこの運動エネルギー（2段）", "k": "in", "q": "<b>Aで静かに手をはなします。Aの位置エネルギーを3、Bの位置エネルギーを1とします。</b><br>前回のアプリでは「3倍」と答えました。<img src=\"furiko.png\" alt=\"ふりこの図と問題\">", "form": "Bの運動エネルギーは {0} 。だからCの運動エネルギーはBの {1} 倍", "a": ["2", "1.5"], "j": "と", "ans": "2と1.5", "ex": "Aは運動エネルギー0、位置エネルギー3なので、合計は3です。Bは位置1だから運動2。Cは位置0だから運動3。3÷2＝1.5倍です。わる数はBの「運動」の2です。"}, {"sub": "理", "t": "", "st": "台車が水平面に入る時刻", "k": "c", "q": "<b>台車が点Bを通ったのはいつ？</b><br>テストでは「0.65秒後」、前回のアプリでは「0.7秒後」と答えました。テープ⑦は、0.6秒後から0.7秒後の記録です。<img src=\"daisha.png\" alt=\"台車の実験の図とテープのグラフ\">", "o": ["テープ⑦が始まる0.6秒後", "テープ⑦のまん中の0.65秒後", "テープ⑦が終わる0.7秒後"], "ex": "テープ⑦は点の間かくが全部同じです。つまり⑦のはじめから速さが変わらず、もう水平面にいます。だからBを通ったのは⑦が始まる0.6秒後です。"}, {"sub": "英", "t": "", "st": "go to の to", "k": "c", "q": "<b>手紙の（　2　）に入る、どの国へ行きたいかをたずねる文は？</b><br>テストでは「Which country do you want to go?」と書きました。<img src=\"tegami.png\" alt=\"兄弟や趣味の表と2通の手紙\">", "o": ["What country do you want to go to?", "What country do you want to go?", "What country do you want to go there?"], "ex": "「その国へ行く」は go to the country。country を前に出して聞いても、to は後ろに残ります。"}, {"sub": "英", "t": "", "st": "want＋人＋to", "k": "c", "q": "<b>正しい英文を選ぼう。</b><br>テストのときのあなたの書きこみです。<img src=\"mom.png\" alt=\"並べかえの問題と書きこみ\">", "o": ["I don't want her to say that so often.", "I don't want say to her that so often.", "I don't want her say that so often."], "ex": "「人に〜してほしい」は want＋人＋to＋動詞。her（お母さん）が先で、そのあとに to say that です。"}, {"sub": "英", "t": "E38", "st": "before のあとの ing", "k": "c", "q": "<b>上の文とほぼ同じ意味の文は？</b><br>テストのときのあなたの書きこみです。<img src=\"bed.png\" alt=\"書きかえの問題と書きこみ\">", "o": ["Do your homework before going to bed.", "Do your homework before go to bed.", "Do your homework before to go to bed."], "ex": "この before は「〜の前に」という前置詞です。後ろに主語がないときは、動詞を ing の形にします。"}, {"sub": "英", "t": "", "st": "見られる山は seen", "k": "c", "q": "<b>「向こうに見える山は雪でおおわれています。」</b><br>テストでは seeing を選びました。", "o": ["The mountain seen over there is covered with snow.", "The mountain seeing over there is covered with snow.", "The mountain see over there is covered with snow."], "ex": "山は「見る」側ではなく「見られる」側なので、過去分詞の seen を使います。"}, {"sub": "英", "t": "E31", "st": "if のあとの天気", "k": "c", "q": "<b>正しい英文を選ぼう。</b><br>前に「if the weather will be nice」を選びました。", "o": ["Let's run together if the weather is nice tomorrow morning.", "Let's run together if the weather will be nice tomorrow morning.", "Let's run together if the weather was nice tomorrow morning."], "ex": "if（もし〜なら）の中は、明日のことでも現在形で書きます。"}, {"sub": "社", "t": "S23", "st": "享保の改革の年", "k": "c", "q": "<b>徳川吉宗の享保の改革が始まった年は？</b><br>前に「1787年」と答えました。", "o": ["1716年", "1787年", "1841年"], "ex": "享保の改革は1716年（吉宗）、寛政の改革は1787年（松平定信）、天保の改革は1841年（水野忠邦）です。"}, {"sub": "社", "t": "S22", "st": "千利休の時代", "k": "c", "q": "<b>千利休がわび茶を完成させたのは、何時代？</b><br>前に「江戸時代」と答えました。", "o": ["安土桃山時代", "江戸時代", "室町時代"], "ex": "千利休は織田信長と豊臣秀吉に仕えた人なので、安土桃山時代です。秀吉の命令で1591年に亡くなっていて、江戸幕府（1603年）より前です。"}];
+const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
+const NAME='ふりかえり1227その2';
+const SEND=/github\.io$/.test(location.hostname)||/[?&]send=1/.test(location.search);
+const QK='furikaeri1227b_que',PK='furikaeri1227b_prog';
+const app=document.getElementById('app'),steps=document.getElementById('steps');
+const plain=h=>h.replace(/<br>/g,' ').replace(/<[^>]*>/g,'');
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let que=get(QK,[]),sending=false,lastErr='';
+function sendNote(){if(!SEND)return;document.querySelector('.sendst').textContent=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　${lastErr}`:''):'答えはすべて先生に届いています。'}
+function flush(){if(!SEND||sending||!que.length)return;sending=true;const c=window.AbortController?new AbortController():null;const tm=c&&setTimeout(()=>c.abort(),20000);
+ fetch(EXEC,{method:'POST',body:JSON.stringify(que[0]),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:c?c.signal:undefined})
+ .then(x=>x.text()).then(t=>{clearTimeout(tm);sending=false;if(t.trim()==='ok'){que.shift();set(QK,que);lastErr='';sendNote();flush()}else{lastErr='入口 '+t.replace(/<[^>]*>/g,'').trim().slice(0,30);sendNote();setTimeout(flush,5000)}})
+ .catch(e=>{clearTimeout(tm);sending=false;lastErr='通信 '+((e&&e.message)||e);sendNote();setTimeout(flush,5000)})}
+setInterval(flush,15000);setTimeout(flush,1500);
+function rec(k,result,mine){if(!SEND)return;const q=Q[k];const right=q.k==='c'?plain(q.o[0]):q.ans;
+ que.push({app:'kekka',student:'OM',data:{'名前（ひらがな）':'','アプリ':NAME,'解いた時刻':new Date().toLocaleString('ja-JP'),'問題の番号':k+1,'教科':q.sub,'型ID':q.t,'タイトル':q.st,'結果':result,'自信なし':'','本人の答え':mine,'正しい答え':right}});set(QK,que);flush();sendNote()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function order(){let o;do{o=shuffle(Q.map((_,i)=>i))}while(o.some((k,n)=>n&&Q[k].sub==='英'&&Q[o[n-1]].sub==='英'&&Q[k].t===Q[o[n-1]].t&&Q[k].t==='E42'));return o}
+let S=get(PK,null);if(!S||!Array.isArray(S.o)||S.o.length!==Q.length||S.i>=Q.length)S={o:order(),i:0,res:[]};
+function bar(){steps.innerHTML=Q.map((_,n)=>`<div class="${n<S.i?'done':n===S.i?'now':''}"></div>`).join('')}
+function show(){bar();if(S.i>=Q.length)return end();const k=S.o[S.i],q=Q[k];
+ app.innerHTML=`<div class="card"><span class="tag">${S.i+1}／${Q.length}　${{'社':'社会','英':'英語','理':'理科'}[q.sub]}</span><div class="q">${q.q}</div><div id="ans"></div></div>`;
+ const a=document.getElementById('ans');
+ if(q.k==='c'){a.className='opts';shuffle(q.o.map((_,i)=>i)).forEach(i=>{const b=document.createElement('button');b.type='button';b.innerHTML=q.o[i];b.dataset.i=i;b.onclick=()=>{a.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.i==='0')x.classList.add('right')});if(i)b.classList.add('wrong');if(q.r)a.querySelectorAll('button').forEach(x=>{const d=document.createElement('div');d.className='ans';d.textContent='答え：'+q.r[x.dataset.i];x.appendChild(d)});done(k,i?'×':'○',plain(q.o[i]))};a.appendChild(b)})}
+ else if(q.k==='in'){a.innerHTML='<p>'+q.form.replace(/\{(\d)\}/g,(m,n)=>`<input inputmode="decimal" maxlength="3" aria-label="答え">`)+'</p><button type="button" class="go">答える</button>';
+  const ins=[...a.querySelectorAll('input')],go=a.querySelector('button');
+  go.onclick=()=>{const v=ins.map(x=>x.value.normalize('NFKC').trim());if(v.some(x=>!x))return;const ok=v.every((x,n)=>x===q.a[n]);ins.forEach((x,n)=>{x.disabled=true;x.classList.add(v[n]===q.a[n]?'right':'wrong')});go.remove();done(k,ok?'○':'×',v.join(q.j||''))}}
+ else{a.innerHTML='<textarea aria-label="ふりかえりを一言" placeholder="ここに入力"></textarea><button type="button" class="go">送る</button>';
+  const t=a.querySelector('textarea'),go=a.querySelector('button');go.onclick=()=>{const v=t.value.trim();if(!v)return;t.disabled=true;go.remove();done(k,'ふりかえり',v.slice(0,200))}}
+ scrollTo(0,0)}
+function done(k,result,mine){rec(k,result,mine);S.res.push(result);
+ const d=document.createElement('div');d.className='exp';const q=Q[k];
+ d.innerHTML=(q.k==='txt'?'<div class="verdict">解説</div>':`<div class="verdict">${result==='○'?'○ 正解':'× ちがいます'}</div>`)+q.ex;
+ const n=document.createElement('button');n.type='button';n.className='go';n.textContent=S.i+1<Q.length?'次へ':'おわる';
+ n.onclick=()=>{show()};app.querySelector('.card').append(d,n);S.i++;set(PK,S)}
+function end(){const ok=S.res.filter(r=>r==='○').length,all=S.res.filter(r=>r!=='ふりかえり').length;
+ app.innerHTML=`<div class="card"><div class="verdict">おつかれさま</div><p>${all}問中 ${ok}問 正解でした。</p><button type="button" class="go">もう一度やる</button></div>`;
+ app.querySelector('button').onclick=()=>{S={o:order(),i:0,res:[]};set(PK,S);show()}}
+app.addEventListener('click',e=>{if(e.target.tagName!=='IMG'||e.target.closest('button'))return;const z=document.createElement('div');z.className='zoom';const i=e.target.cloneNode();z.appendChild(i);z.onclick=()=>z.remove();document.body.appendChild(z)});
+show();sendNote();
+</script></body></html>
