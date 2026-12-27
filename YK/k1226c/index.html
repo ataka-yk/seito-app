@@ -103,7 +103,10 @@ button.sel{border-color:#2a6fd6;background:#e8f0fc;outline:3px solid #2a6fd6;out
 .figw .hon{font-size:3.6cqw;margin:0 0 1.5cqw;padding:2.2cqw 2.6cqw;border-width:.4cqw;border-radius:2cqw}
 .figw .honlab{font-size:3cqw}
 #fcv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
-.figw{-webkit-user-select:none;user-select:none}
+.figw,.kaku{-webkit-user-select:none;user-select:none}
+.kaku{position:relative}
+.ov{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;-webkit-touch-callout:none;cursor:crosshair}
+#acv{touch-action:pan-y pinch-zoom}
 #fhint{text-align:center;font-size:15px;color:#666;margin:0 0 4px}
 /* 横向き：左に問題、右にメモ */
 @media (min-width:1000px){.wrap{max-width:1240px}#start,#menu,#finish{max-width:760px;margin-left:auto;margin-right:auto}#qcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#qcard>.main,#qcard>.after{grid-column:1}#qcard>.memo{grid-column:2;grid-row:1/span 2;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;margin:0}}
@@ -138,12 +141,12 @@ button.sel{border-color:#2a6fd6;background:#e8f0fc;outline:3px solid #2a6fd6;out
     <div class="main">
     <div class="step" id="pstep"></div>
     <div class="dai"><b id="dno"></b><span id="lead"></span></div>
-    <p class="prob" id="prob"></p>
-    <p id="fhint">図や資料の上にも、ペンで書きこめます。</p>
+    <p id="fhint">問題文・式・図の上にも、ペンで書きこめます。</p>
+    <div class="kaku" id="probw"><p class="prob" id="prob"></p><canvas class="ov" id="pcv" aria-label="問題文と式の上（ペンで書きこめる所）"></canvas></div>
     <div class="figw" id="figw"><div id="fig"></div><canvas id="fcv" aria-label="問題の図の上（ペンで書きこめる所）"></canvas></div>
     </div>
     <div class="memo">
-      <div class="mbar"><b>メモ</b><button type="button" data-tool="pen">黒ペン</button><button type="button" data-tool="red">赤ペン</button><button type="button" data-tool="rub">けしゴム</button><button type="button" id="undo">1つもどす</button><button type="button" id="clr">ぜんぶ消す</button></div>
+      <div class="mbar"><b>メモ</b><button type="button" data-tool="pen">黒ペン</button><button type="button" data-tool="red">赤ペン</button><button type="button" data-tool="rub">けしゴム</button><button type="button" id="yubi" aria-pressed="true">指でも書く</button><button type="button" id="undo">1つもどす</button><button type="button" id="clr">ぜんぶ消す</button></div>
       <canvas id="memo" aria-label="メモらん（指やペンで書く所）"></canvas>
       <button type="button" class="small" id="wide" style="margin-top:6px">＋ メモらんを下に広げる</button>
     </div>
@@ -153,7 +156,7 @@ button.sel{border-color:#2a6fd6;background:#e8f0fc;outline:3px solid #2a6fd6;out
     <p id="kmsg" role="alert"></p>
     <button type="button" class="kime" id="kime">この答えに決める</button>
     <button type="button" class="small" id="reset" style="display:none;margin-top:8px">ならべ方をやり直す</button>
-    <div class="fb" id="fb"></div>
+    <div class="kaku" id="fbw"><div class="fb" id="fb"></div><canvas class="ov" id="acv" aria-label="解説の上（ペンで書きこめる所）"></canvas></div>
     <button type="button" class="next" id="next">次へ</button>
     </div>
   </div>
@@ -272,7 +275,7 @@ function render(){
   $('dno').textContent = p.dno; $('lead').innerHTML = ''; rich($('lead'), p.lead);
   $('prob').innerHTML = ''; rich($('prob'), (p.solo ? '' : `（${p.sno}）`) + p.prob);
   const t = el('span', 'ten', `　［${p.ten}点］`); $('prob').appendChild(t);
-  $('fig').innerHTML = p.fig || ''; $('figw').style.display = $('fhint').style.display = p.fig ? '' : 'none';
+  $('fig').innerHTML = p.fig || ''; $('figw').style.display = p.fig ? '' : 'none';
   $('fb').className = 'fb'; $('fb').innerHTML = '';
   $('next').className = 'next';
   $('next').textContent = cur < list.length - 1 ? '次へ' : '結果を見る';
@@ -368,19 +371,26 @@ function jiko(p){
 const MK = 'furi1226c-memo-v1', MW = 1000, MH0 = 640, MHL = 940;   /* たて向き・横向きの、はじめの高さ */
 let memos = {}; try { memos = JSON.parse(localStorage.getItem(MK)) || {}; } catch (e) {}
 const saveM = () => { try { localStorage.setItem(MK, JSON.stringify(memos)); } catch (e) {} };
-let mid = '', tool = 'pen', stroke = null, pid = null, penSeen = false;
-/* 書ける所は2つ：メモらんと、問題の図の上。線は1つの列に書いた順で持ち、図の上の線だけ f:1 をつける */
-const cv = $('memo'), fcv = $('fcv');
-const SF = [{ cv: cv, cx: cv.getContext('2d'), f: 0, w: 3.2, e: 16 }, { cv: fcv, cx: fcv.getContext('2d'), f: 1, w: 4.4, e: 22 }];
+let mid = '', tool = 'pen', stroke = null, pid = null, penSeen = false, yubi = true, yubiSet = false;
+/* 書ける所は4つ：メモらん(f:0)、問題の図(f:1)、問題文と式(f:2)、答え合わせの解説(f:3)。線は1つの列に、書いた順で持つ */
+const cv = $('memo'), fcv = $('fcv'), pcv = $('pcv'), acv = $('acv');
+const SF = [{ cv: cv, cx: cv.getContext('2d'), f: 0, w: 3.2, e: 16 }, { cv: fcv, cx: fcv.getContext('2d'), f: 1, w: 4.4, e: 22 }, { cv: pcv, cx: pcv.getContext('2d'), f: 2, w: 3.2, e: 16, box: $('probw') }, { cv: acv, cx: acv.getContext('2d'), f: 3, w: 3.2, e: 16, box: $('fbw') }];
 let on = SF[0], lx = 0, ly = 0;
 const memoOf = () => memos[mid] || (memos[mid] = { h: window.innerWidth >= 1000 ? MHL : ((P.find(p => p.id === mid) || {}).type === 'num' ? MH0 : 360), st: [] });
-function setMemo(id){ mid = id; setTool('pen'); $('clr').textContent = 'ぜんぶ消す'; fit(); }
+/* 字の所は、書いたときの幅のまま全体を縮める・広げる（向きを変えても、字の折り返しと書いた線がずれない） */
+const has = f => memoOf().st.some(s => (s.f || 0) === f);
+function lay(o){
+  const b = o.box, W = has(o.f) && (memoOf().w || {})[o.f]; b.style.width = b.style.zoom = '';
+  const w = b.getBoundingClientRect().width;
+  if (W && w && Math.abs(W - w) > 1) { b.style.width = W + 'px'; b.style.zoom = w / W; }
+}
+function setMemo(id){ mid = id; const m = memoOf(); m.st = m.st.filter(s => s.f !== 3); setTool('pen'); $('clr').textContent = 'ぜんぶ消す'; fit(); }
 function fit(){
   const w = cv.clientWidth; if (!w || !mid) return;
   const d = Math.min(window.devicePixelRatio || 1, 2), h = memoOf().h;
   cv.style.height = (w * h / MW) + 'px';
   cv.width = Math.round(w * d); cv.height = Math.round(w * h / MW * d);
-  fcv.width = Math.round(fcv.clientWidth * d); fcv.height = Math.round(fcv.clientHeight * d);
+  SF.forEach(o => { if (!o.f) return; if (o.box) lay(o); const r = o.cv.getBoundingClientRect(); o.cv.width = Math.round(r.width * d); o.cv.height = Math.round(r.height * d); });
   draw();
 }
 function line(o, s){
@@ -419,15 +429,23 @@ const up = e => {
   if (stroke) { memoOf().st.push(stroke); stroke = null; draw(); }
   saveM(); $('kmsg').textContent = ''; $('clr').textContent = 'ぜんぶ消す';
 };
+/* 指で書くか、指で画面を動かすか。ペンを使ったら、自分で切りかえるまでは「動かす」になる */
+function touchSet(pen){ SF.forEach(o => { if (o.f) o.cv.style.touchAction = pen || (o.f === 3 ? yubi && yubiSet : yubi) ? 'none' : 'pan-y pinch-zoom'; }); $('yubi').classList.toggle('on', yubi); $('yubi').setAttribute('aria-pressed', yubi); }
+function sawPen(){ if (penSeen) return; penSeen = true; if (!yubiSet) yubi = false; if (stroke) { stroke = null; pid = null; draw(); } touchSet(); }
+document.addEventListener('pointerdown', e => { if (e.pointerType === 'pen') sawPen(); }, true);
+$('yubi').addEventListener('click', () => { yubi = !yubi; yubiSet = true; touchSet(); });
 SF.forEach(o => {
   const c = o.cv, cx = o.cx;
+  /* ペンが近づいている間は、画面を動かさずに書けるようにする */
+  c.addEventListener('pointermove', e => { if (e.pointerType === 'pen' && pid === null && !e.buttons) touchSet(true); });
+  c.addEventListener('pointerleave', e => { if (e.pointerType === 'pen' && pid === null) touchSet(); });
   c.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'pen' && !penSeen) { penSeen = true; fcv.style.touchAction = 'pan-y pinch-zoom'; if (stroke) { stroke = null; pid = null; draw(); } }
-    if (e.pointerType === 'touch' && penSeen) return;   /* ペンを使う子の、手のひらは書かない */
+    if (e.pointerType === 'pen') sawPen();
+    if (e.pointerType === 'touch' && !(o.f === 3 ? yubi && yubiSet : yubi)) return;   /* ペンを使う子の、手のひらは書かない。解説は、指なら画面を動かす */
     if (pid !== null) return;
-    e.preventDefault(); on = o; pid = e.pointerId; try { c.setPointerCapture(pid); } catch (x) {}
+    e.preventDefault(); on = o; pid = e.pointerId; if (o.box && !has(o.f)) { const m = memoOf(); (m.w = m.w || {})[o.f] = o.box.getBoundingClientRect().width; } try { c.setPointerCapture(pid); } catch (x) {}
     const [x, y] = at(e);
-    lx = x; ly = y; if (tool === 'rub') rub(x, y); else { stroke = { c: tool === 'red' ? 'r' : 'k', p: [x, y] }; if (o.f) stroke.f = 1; draw(); }
+    lx = x; ly = y; if (tool === 'rub') rub(x, y); else { stroke = { c: tool === 'red' ? 'r' : 'k', p: [x, y] }; if (o.f) stroke.f = o.f; draw(); }
   });
   c.addEventListener('pointermove', e => {
     if (e.pointerId !== pid || on !== o) return; e.preventDefault();
@@ -444,7 +462,7 @@ SF.forEach(o => {
   });
   c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
   /* 図の上だけ：ペンを使う子が指でさわったときは、画面を動かせる */
-  ['touchstart', 'touchmove'].forEach(t => c.addEventListener(t, e => { const k = e.changedTouches[0]; if (o.f && penSeen && k && k.touchType !== 'stylus' && pid === null) return; e.preventDefault(); }, { passive: false }));
+  ['touchstart', 'touchmove'].forEach(t => c.addEventListener(t, e => { const k = e.changedTouches[0]; if (o.f && k && k.touchType !== 'stylus' && pid === null && !(o.f === 3 ? yubi && yubiSet : yubi)) return; e.preventDefault(); }, { passive: false }));
 });
 document.querySelectorAll('[data-tool]').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
 $('undo').addEventListener('click', () => { memoOf().st.pop(); saveM(); draw(); });
@@ -474,7 +492,8 @@ function finishQ(ok, mine, picked){
   if (p.shiki) { const w = el('div', 'shiki'); w.appendChild(el('div', 'shl', 'テストの式の、どこでまちがえたか')); p.shiki.forEach(s => w.appendChild(rich(el('div', s.indexOf('正しくは') === 0 ? 'tada' : null), s))); pk.appendChild(w); }
   rich(pk, p.pink); fb.appendChild(pk);
   const mz = el('div', 'box mizu'); mz.appendChild(el('b', null, '次はここ')); rich(mz, p.next); fb.appendChild(mz);
-  setTool('red'); fb.className = 'fb on'; $('qline').scrollIntoView({ block: 'start' });
+  fb.appendChild(el('p', 'step', '解説の上にも、ペンで書きこめます。'));
+  setTool('red'); fb.className = 'fb on'; fit(); setTimeout(fit, 300); $('qline').scrollIntoView({ block: 'start' });
   $('next').className = 'next on';
 }
 
@@ -515,6 +534,7 @@ function menu(){
     b.textContent = `${s}（${n}問・50点）` + (left(s) === n ? 'をはじめる' : 'を、はじめから解く');
   });
 }
+touchSet();
 menu();
 </script>
 </body>
