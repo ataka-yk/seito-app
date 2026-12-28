@@ -59,6 +59,10 @@ textarea{width:100%;font:16px/1.6 "Zen Kaku Gothic New",sans-serif;border:1.5px 
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease}@keyframes pop{from{transform:scale(.97);opacity:0}}}
 @media(max-width:600px){h1{font-size:28px}.qt{font-size:18px}}
 button{white-space:nowrap}
+#cv{position:absolute;left:0;top:0;z-index:5;pointer-events:none}#cv.on{pointer-events:auto;touch-action:none}#cv[hidden],#drawbar[hidden]{display:none}
+#drawbar{position:fixed;right:10px;bottom:10px;z-index:6;display:flex;gap:8px}#drawbar button{box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#drawbar #pen[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+body.drawing{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body.drawing .wrap{padding-bottom:420px}
 </style></head><body><div class="wrap" id="app"><h1>苦手ふりかえり1228</h1><p>読みこみ中…</p></div>
 <script>
 const SECS=[{"k": "A", "t": "同じ間かくの文字", "src": "苦手DB No.27", "lead": ""}, {"k": "B", "t": "条件ぜんぶ", "src": "苦手DB No.46", "lead": ""}, {"k": "C", "t": "2倍・3倍の券", "src": "苦手DB No.46", "lead": ""}, {"k": "D", "t": "早い行き方", "src": "苦手DB No.25", "lead": ""}, {"k": "E", "t": "運賃", "src": "苦手DB No.25", "lead": ""}, {"k": "F", "t": "追いこし", "src": "苦手DB No.34", "lead": ""}, {"k": "G", "t": "座り方", "src": "苦手DB No.40", "lead": ""}, {"k": "H", "t": "何人以上", "src": "苦手DB No.40", "lead": ""}, {"k": "I", "t": "出会う時間", "src": "苦手DB No.34", "lead": ""}, {"k": "J", "t": "絵の間かく", "src": "苦手DB No.27", "lead": ""}, {"k": "K", "t": "川わたり", "src": "苦手DB No.26", "lead": ""}, {"k": "L", "t": "何位かな", "src": "苦手DB No.39", "lead": ""}, {"k": "M", "t": "重なる印", "src": "苦手DB No.30", "lead": ""}, {"k": "N", "t": "最後のカード", "src": "苦手DB No.29", "lead": ""}];
@@ -124,8 +128,7 @@ function show(i){
   :`<div class="ch">${q.c.map((c,j)=>`<button data-j="${j}" ${s.done?'disabled':''} class="${s.done&&j===q.a?'yes':''}">${c}</button>`).join('')}</div>`}
   <div id="hs">${hintsHTML(q,s)}</div><div id="res">${s.done?resHTML(q,s):''}</div>
   ${s.done?'':`<div class="row"><button id="hb">ヒントを1つ見る</button></div>`}
-  <div class="padbar"><strong>書きこみ欄（指やペンで書ける）</strong><button id="clr">消す</button></div>
-  <div class="pad"><canvas id="cv"></canvas></div></div><p class="sendst sub"></p>`;upd();
+  <p class="sub">ペンは画面のどこにでも書けるよ。指で書くときは、右下の「指でかく」をおしてね。</p></div><p class="sendst sub"></p>`;upd();
   app.querySelector('#home').onclick=home;
   const kb=app.querySelector('#kb');if(kb)kb.onclick=()=>{s.kk=true;save();app.querySelector('#kk').innerHTML=kkHTML(q)};
   const f=app.querySelector('#f');if(f)f.onsubmit=e=>{e.preventDefault();const v=parse(app.querySelector('#in').value);if(isNaN(v))return;judge(q,Math.abs(v-q.a)<1e-6,app.querySelector('#in').value.trim())};
@@ -188,16 +191,57 @@ function result(){
   upd();flush();
   scrollTo(0,0);
 }
-let ro;
+// 画面のどこにでも書きこめる紙を、ページ全体に重ねる。
+// ペン：いつでも書ける（ちょんと押せばボタンが押せる）。指・マウス：「かく」を入れている間だけ書ける。
+let DR;
 function pad(){
-  const cv=app.querySelector('#cv'),box=cv.parentElement,cx=cv.getContext('2d');let dr=false,lx,ly;
-  const fit=()=>{const r=box.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);cx.lineCap=cx.lineJoin='round';cx.strokeStyle=getComputedStyle(document.body).color;cx.lineWidth=2.6};
-  ro?.disconnect();ro=new ResizeObserver(fit);ro.observe(box);
-  const p=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  cv.onpointerdown=e=>{dr=true;[lx,ly]=p(e);cv.setPointerCapture(e.pointerId)};
-  cv.onpointermove=e=>{if(!dr)return;const[x,y]=p(e);cx.lineWidth=e.pointerType==='pen'?1.5+e.pressure*2.5:2.6;cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(x,y);cx.stroke();lx=x;ly=y};
-  cv.onpointerup=cv.onpointercancel=()=>dr=false;
-  app.querySelector('#clr').onclick=()=>{const r=box.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height)};
+  if(!DR){
+    const cv=document.createElement('canvas');cv.id='cv';
+    const bar=document.createElement('div');bar.id='drawbar';
+    bar.innerHTML='<button type="button" id="pen" aria-pressed="false">✏️ 指でかく</button><button type="button" id="clr">消す</button>';
+    document.body.append(cv,bar);
+    const cx=cv.getContext('2d');let on=false,cur=null,W=0,H=0,D=1;
+    const style=()=>{cx.setTransform(D,0,0,D,0,0);cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#e8590c'};
+    const fit=()=>{
+      if(cv.hidden)return;
+      const w=document.documentElement.clientWidth,h=Math.max(app.getBoundingClientRect().bottom+scrollY+110,innerHeight);
+      if(w===W&&Math.abs(h-H)<2)return;
+      const old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;if(cv.width&&cv.height)old.getContext('2d').drawImage(cv,0,0);
+      const ow=cv.width/D,oh=cv.height/D;W=w;H=h;D=Math.min(devicePixelRatio||1,Math.sqrt(12e6/(w*h)));
+      cv.width=Math.round(w*D);cv.height=Math.round(h*D);cv.style.width=w+'px';cv.style.height=h+'px';style();
+      if(old.width&&old.height)cx.drawImage(old,0,0,ow,oh);
+    };
+    const clear=()=>cx.clearRect(0,0,W,H);
+    const mode=v=>{on=v;const b=bar.querySelector('#pen');b.setAttribute('aria-pressed',v);b.textContent=v?'👆 こたえる・動かす':'✏️ 指でかく';cv.classList.toggle('on',v)};
+    bar.querySelector('#pen').onclick=()=>mode(!on);bar.querySelector('#clr').onclick=clear;
+    addEventListener('pointerdown',e=>{
+      if(cv.hidden||cur||bar.contains(e.target))return;
+      if(!(e.pointerType==='pen'||(on&&e.target===cv)))return;
+      if(e.target.closest&&e.target.closest('input,textarea'))return;
+      fit();cur={id:e.pointerId,x:e.pageX,y:e.pageY,sx:e.pageX,sy:e.pageY,moved:false};
+    },true);
+    addEventListener('pointermove',e=>{
+      if(!cur||e.pointerId!==cur.id)return;
+      if(!cur.moved&&Math.hypot(e.pageX-cur.sx,e.pageY-cur.sy)<4)return;
+      cur.moved=true;cx.lineWidth=e.pointerType==='pen'?1.5+e.pressure*2.5:2.8;
+      cx.beginPath();cx.moveTo(cur.x,cur.y);cx.lineTo(e.pageX,e.pageY);cx.stroke();cur.x=e.pageX;cur.y=e.pageY;
+    },true);
+    const end=e=>{
+      if(!cur||e.pointerId!==cur.id)return;
+      if(cur.moved){const stop=ev=>{if(!bar.contains(ev.target)){ev.preventDefault();ev.stopPropagation()}};
+        addEventListener('click',stop,true);setTimeout(()=>removeEventListener('click',stop,true),50)}
+      else if(on&&e.target===cv){cx.fillStyle='#e8590c';cx.beginPath();cx.arc(cur.x,cur.y,1.6,0,7);cx.fill()}
+      cur=null;
+    };
+    addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true);
+    // iPadのペンで書くとき、画面が動かないようにする
+    document.addEventListener('touchmove',e=>{if(!cv.hidden&&[...e.changedTouches].some(t=>t.touchType==='stylus'))e.preventDefault()},{passive:false});
+    new ResizeObserver(fit).observe(app);addEventListener('resize',fit);
+    const show=v=>{cv.hidden=bar.hidden=!v;document.body.classList.toggle('drawing',v)};
+    new MutationObserver(()=>{if(!app.querySelector('#hs'))show(false)}).observe(app,{childList:true});
+    DR={show,fit,clear,mode};
+  }
+  DR.mode(false);DR.show(true);DR.fit();DR.clear();
 }
 function review(){
  cur=-1;mode='all';const L=stumbled();
