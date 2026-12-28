@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1228冬期04算数ふりかえりアプリ（15問）</title>
+<style>
+body{font-family:"Hiragino Sans","Yu Gothic",sans-serif;margin:0;background:#fbfaf6;color:#222;font-size:18px;line-height:1.6}
+.wrap{max-width:800px;margin:0 auto;padding:14px}
+h1{font-size:21px;margin:4px 0 10px}
+.card{background:#fff;border:2px solid #ddd;border-radius:14px;padding:14px;margin-bottom:12px}
+.step{font-size:15px;color:#666}
+.kata{display:inline-block;font-size:15px;color:#2a7a3a;border:1.5px solid #2a7a3a;border-radius:20px;padding:1px 10px;margin:4px 0}
+.lead{font-size:17px;margin:8px 0 4px}
+.prob{font-size:19px;margin:6px 0 8px;font-weight:bold;background:#eef7ea;border-left:6px solid #2a7a3a;padding:8px 10px;border-radius:6px}
+.fig{width:100%;max-width:460px;display:block;margin:8px auto 10px}
+@media (max-width:480px){.fig{width:calc(100% + 28px);margin:8px -14px 10px;max-width:none}}
+.fig.crop{max-width:100%;height:auto}
+.q{font-weight:bold;margin:10px 0 6px}
+.opts{display:grid;gap:10px}
+button{font-size:17px;padding:12px;border-radius:12px;border:2px solid #888;background:#fff;cursor:pointer;min-height:54px;font-family:inherit;text-align:left;line-height:1.5;color:#222}
+button.wrong{border-color:#c0392b;background:#ffeaea;color:#8a1c12}
+button.right{border-color:#2a9d4a;background:#e6f7ea;color:#17602c;font-weight:bold}
+button.picked{outline:3px solid #c0392b;outline-offset:2px}
+button.right.picked{outline-color:#2a7a3a}
+.num{display:inline-block;min-width:26px;height:26px;border-radius:13px;background:#2a6fd6;color:#fff;text-align:center;font-weight:bold;margin-right:8px;line-height:26px}
+.tag{display:block;font-size:14px;color:#8a1c12;margin-top:4px;font-weight:normal}
+.fb{display:none;margin-top:12px}
+.fb.on{display:block}
+.ansband{background:#fff6cc;border:2px solid #e0b400;border-radius:8px;padding:8px 12px;font-weight:bold;font-size:18px}
+.box{border-radius:8px;padding:8px 12px;margin-top:10px;font-size:16px}
+.box b{display:block;margin-bottom:2px}
+.blue{border:2px solid #2a6fd6;background:#fff}
+.blue ol{margin:4px 0 0 0;padding-left:0;list-style:none}
+.blue li{margin:4px 0;padding-left:28px;position:relative}
+.blue li span.no{position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:11px;background:#2a6fd6;color:#fff;font-size:14px;text-align:center;line-height:22px}
+.pink{background:#fdeef5;border-left:6px solid #c2185b}
+.mizu{background:#e6f6fb;border-left:6px solid #1e9bc4}
+.next{width:100%;margin-top:12px;background:#2a6fd6;color:#fff;border-color:#2a6fd6;display:none;text-align:center}
+.next.on{display:block}
+.small{font-size:15px;padding:8px 12px;min-height:40px;text-align:center}
+.menu{display:grid;gap:10px}
+.menu button{text-align:center;font-weight:bold}
+.res li{margin:4px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+.fig2{margin-top:10px}
+button .fr{font-size:1em}
+.shiki{background:#fff;border:1.5px solid #c2185b;border-radius:8px;padding:8px 10px;margin:6px 0;line-height:2}
+.shl{font-size:14px;color:#777;line-height:1.4}
+.tada{color:#17602c;font-weight:bold}
+.maru{display:inline-block;border:3px solid #d63031;border-radius:999px;padding:0 9px;color:#b71c1c;font-weight:bold;line-height:1.6}
+.chk{color:#1e9e5a;font-weight:bold;margin:0 4px}
+button.right::before{content:"○ "}
+button.wrong::before{content:"× "}
+.made{font-size:13px;color:#888;text-align:right}
+.hon{border:2px dashed #999;border-radius:10px;padding:10px 12px;margin:8px 0 10px;background:#fff;font-size:17px;line-height:1.8}
+.hon u{text-decoration:none;border-bottom:2.5px solid #d9730d}
+.honlab{font-size:14px;color:#777;margin-bottom:2px}
+.kj{font-size:22px;text-align:center}
+.kj .honlab{font-size:15px}
+.kj u{display:inline-block;min-width:2.2em;border:2px solid #d9730d;border-bottom:2px solid #d9730d;text-align:center}
+.dai{border:2px solid #222;padding:8px 12px;margin:8px 0;background:#fff}
+.dai b{display:inline-block;border:2px solid #222;padding:0 9px;margin-right:8px;font-size:1.05em}
+.dai,.prob,.stem{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+.prob{font-weight:normal;background:#fff;border-left:0;padding:4px 2px;white-space:pre-line;line-height:1.75}
+.ten{font-family:sans-serif;font-size:.8em;color:#555;white-space:nowrap}
+.kaitou{border:2px solid #222;padding:10px 12px;display:grid;gap:12px}
+.kaitou label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kaitou input,.kaitou textarea{font:inherit;font-size:22px;border:0;border-bottom:2.5px solid #222;border-radius:0;padding:6px 8px;background:#fffdf3;color:#222}
+.kaitou input.n{width:6em;text-align:right}.kaitou input.w{width:11em}
+.kaitou textarea{width:100%;box-sizing:border-box;border:2px solid #222;min-height:4.2em;line-height:1.6}
+.bl .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
+.bl .chips button{min-height:46px;padding:8px 14px}
+.bl+.bl{border-top:1px solid #bbb;padding-top:10px}
+.jd{font-weight:bold;font-size:.92em}.jd.o{color:#17602c}.jd.x{color:#b71c1c}
+.mk{font-weight:bold;margin-right:6px;color:#2a6fd6}
+.tag2{display:block;font-size:.85em;margin-top:4px;font-weight:normal;color:#333}
+.opts.one{grid-template-columns:1fr !important}
+.pt{display:flex;gap:10px;align-items:flex-start;width:100%}
+.mihon{border:2px solid #e0b400;background:#fff6cc;border-radius:8px;padding:8px 12px;margin:8px 0}
+@media (min-width:700px){body{font-size:20px}.fig{max-width:480px}.opts{grid-template-columns:1fr 1fr}}
+button.sel{border-color:#2a6fd6;background:#e8f0fc;outline:3px solid #2a6fd6;outline-offset:1px}
+.kime{width:100%;margin-top:12px;background:#2a6fd6;color:#fff;border-color:#2a6fd6;text-align:center;font-weight:bold}
+.kime:disabled{background:#d5d9df;border-color:#d5d9df;color:#555}
+#kmsg{color:#c0392b;font-weight:bold;margin:8px 0 0}
+.memo{margin:12px 0}
+.mbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.mbar b{margin-right:auto}
+.mbar button{font-size:16px;padding:6px 10px;min-height:44px}
+#clr{margin-left:10px;color:#a33}
+.you{font-size:.85em;font-weight:normal}
+#nf button{background:#2a6fd6;color:#fff;border-color:#2a6fd6}
+.sendst:empty{display:none}h1{margin:0 0 6px}
+.mbar button.on{background:#222;color:#fff;border-color:#222}
+.mbar button.on[data-tool=red]{background:#d63031;border-color:#d63031}
+#memo{display:block;width:100%;box-sizing:border-box;border:2px solid #888;border-radius:10px;background:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.mbar,.opts{-webkit-user-select:none;user-select:none}
+/* 問題の図・資料の上にも書ける：図と字を、わくの幅に合わせて同じ割合で大きくする（向きを変えても、書いた線がずれない） */
+.figw{position:relative;width:100%;max-width:560px;margin:8px auto 10px;container-type:inline-size}
+.figw>#fig{display:flow-root}
+.figw .fig{width:100%;max-width:none;margin:0}
+.figw .hon{font-size:3.6cqw;margin:0 0 1.5cqw;padding:2.2cqw 2.6cqw;border-width:.4cqw;border-radius:2cqw}
+.figw .honlab{font-size:3cqw}
+#fcv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.figw{-webkit-user-select:none;user-select:none}
+#fhint{text-align:center;font-size:15px;color:#666;margin:0 0 4px}
+/* 横向き：左に問題、右にメモ */
+@media (min-width:1000px){.wrap{max-width:1240px}#start,#menu,#finish{max-width:760px;margin-left:auto;margin-right:auto}#qcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#qcard>.main,#qcard>.after{grid-column:1}#qcard>.memo{grid-column:2;grid-row:1/span 2;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;margin:0}}
+
+/* ───── 画面のどこにでも書ける：1枚の透明な紙(#ink)を、画面全体にかぶせる ───── */
+#ink{position:absolute;left:0;top:0;pointer-events:none;z-index:4}
+#qcard .mbar{position:sticky;top:0;z-index:5;background:#fff;padding:8px 0;margin:0 0 4px;border-bottom:1.5px solid #ddd}
+#fhint{text-align:center;font-size:15px;color:#666;margin:4px 0}
+#qline{scroll-margin-top:76px}
+body.kaku,body.kaku *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.kaku input,body.kaku textarea{-webkit-user-select:text;user-select:text}
+body.kaku .wrap{min-height:100vh;box-sizing:border-box}
+body.kaku #qcard{cursor:crosshair}
+button:disabled{pointer-events:none}
+body.pen,body.pen .wrap{touch-action:none}
+@media (min-width:1000px){#qcard>.mbar,#qcard>#fhint{grid-column:1/-1}#qcard>.memo{grid-row:3/span 2;top:76px;max-height:none;overflow:visible}#qcard>.memo.takai{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>1228冬期04算数ふりかえり</h1>
+  <div id="start" class="card">
+    <p>冬期04の算数で<b>まちがえた所</b>と<b>手が止まった所</b>に、<b>前からの苦手</b>で関係のあるものをまぜて、数や場面をかえて出します。「算数①　数と文章題」8問、「算数②　速さと図形」7問で、どちらも50点満点です。</p>
+    <p>2回に分けて解いてもかまいません。とちゅうでやめても、つづきから始められます。2つ以上答える問題は、全部合って正解です。</p>
+    <p><b>暗算はしません。</b>問題の下（横向きのときは右）のメモらんに、式や図をかきながら解きましょう。問題の図・表・グラフの上にも、そのまま書きこめます。答えは1問ごとに先生の表へ自動で届きます（メモは、このiPadの中だけにのこります）。</p>
+    <p class="step">これはiPad用です。スマホではなく、iPadで開いてください。</p>
+    <p class="step">はじめに、自分の名前をひらがなで入れてください（先生だけが見ます）。</p>
+    <form id="nf">
+      <input id="nm" placeholder="ひらがなで（例：やまだたろう）" autocomplete="off" aria-label="なまえ（ひらがな）" style="font-size:20px;padding:8px 10px;border:2px solid #888;border-radius:10px;width:100%;box-sizing:border-box">
+      <p id="nmsg" class="step" style="color:#c0392b"></p>
+      <button type="submit" style="width:100%;text-align:center">はじめる</button>
+    </form>
+  </div>
+  <p class="sendst step" id="sendtop"></p>
+  <div id="menu" class="card" style="display:none">
+    <p>答えを入れたら、「この答えに決める」をおします。とちゅうでやめても、つづきから始められます。</p>
+    <div class="menu">
+      <button type="button" data-sec="nokori">つづきから（まだの問題）</button>
+      <button type="button" data-sec="算数①　数と文章題"></button>
+      <button type="button" data-sec="算数②　速さと図形"></button>
+    </div>
+  </div>
+  <div class="card" id="qcard" style="display:none">
+    <div class="mbar"><b>ペン</b><button type="button" data-tool="pen">黒ペン</button><button type="button" data-tool="red">赤ペン</button><button type="button" data-tool="rub">けしゴム</button><button type="button" id="yubi" aria-pressed="false">指でも書く</button><button type="button" id="undo">1つもどす</button><button type="button" id="clr">ぜんぶ消す</button></div>
+    <p id="fhint">画面のどこにでも、ペンで書きこめます。</p>
+    <div class="main">
+    <div class="step" id="pstep"></div>
+    <div class="dai"><b id="dno"></b><span id="lead"></span></div>
+    <div id="probw"><p class="prob" id="prob"></p></div>
+    <div class="figw" id="figw"><div id="fig"></div></div>
+    </div>
+    <div class="memo">
+      <canvas id="memo" aria-label="メモらん（指やペンで書く所）"></canvas>
+      <button type="button" class="small" id="wide" style="margin-top:6px">＋ メモらんを下に広げる</button>
+    </div>
+    <div class="after">
+    <p class="q" id="qline"></p>
+    <div class="opts" id="opts"></div>
+    <p id="kmsg" role="alert"></p>
+    <button type="button" class="kime" id="kime">この答えに決める</button>
+    <button type="button" class="small" id="reset" style="display:none;margin-top:8px">ならべ方をやり直す</button>
+    <div class="fb" id="fb"></div>
+    <button type="button" class="next" id="next">次へ</button>
+    </div>
+  </div>
+  <div class="card" id="finish" style="display:none">
+    <p><b id="score"></b></p>
+    <p>まちがえた問題の「次はここ」：</p>
+    <ul class="res" id="missed"></ul>
+    <p class="sendst step"></p>
+    <button type="button" class="next on" id="again">はじめの画面にもどる</button>
+  </div>
+  <p class="made">作成日：2026年12月28日</p>
+</div>
+<canvas id="ink" aria-hidden="true"></canvas>
+<script>
+const P = [{"id": "M1-1", "sec": "算数①　数と文章題", "dno": 1, "sno": 1, "lead": "数の性質と、お金の問題です。式や図をメモに書きながら解きなさい。", "ten": 6, "type": "num", "bunya": "算数①　数と文章題　割り切れない数の列", "moto": "冬期04算数 2(4) 4でも5でも割り切れない数", "prob": "3でも4でも割り切れない整数を、1, 2, 5, 7, 10, 11, 13, … と小さい順に並べました。左から50番目の数はいくつですか。", "ans": "98", "steps": ["3と4の最小公倍数は12。12までで残るのは 1, 2, 5, 7, 10, 11 の6個。", "13からも同じ場所が残るので、12ごとに6個ずつ。", "50÷6＝8あまり2。8組で、12×8＝96まで進む。", "次の組の2番目は 96＋2＝98。"], "pink": "答えが出たら、列の決まりにもどします。98は、3で割っても4で割っても割り切れないので、列の中にあります。", "next": "「□ごとに○個」を1行書き、わり算の「あまり」が、1組の中の何番目かを指でさす。", "honban": "55とした（前の問題での正しい答えは166）。55は5で割り切れるので、その列にはない数だった", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 116\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"1から24まで。3でも4でも割り切れない数を緑にした図\"><rect x=\"6.0\" y=\"8.0\" width=\"28.0\" height=\"30.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.4\" /><text x=\"20.0\" y=\"29\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">1</text><rect x=\"36.4\" y=\"8.0\" width=\"28.0\" height=\"30.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.4\" /><text x=\"50.4\" y=\"29\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">2</text><rect x=\"66.8\" y=\"8.0\" width=\"28.0\" height=\"30.0\" fill=\"#eee\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"80.8\" y=\"29\" font-size=\"16\" text-anchor=\"middle\" fill=\"#888\">3</text><line x1=\"69.8\" y1=\"35.0\" x2=\"91.8\" y2=\"11.0\" stroke=\"#999\" stroke-width=\"1.4\" /><rect x=\"97.2\" y=\"8.0\" width=\"28.0\" height=\"30.0\" fill=\"#eee\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"111.19999999999999\" y=\"29\" font-size=\"16\" text-anchor=\"middle\" fill=\"#888\">4</text><line x1=\"100.2\" y1=\"35.0\" x2=\"122.2\" y2=\"11.0\" stroke=\"#999\" stroke-width=\"1.4\" /><rect x=\"127.6\" y=\"8.0\" width=\"28.0\" height=\"30.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.4\" /><text x=\"141.6\" y=\"29\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">5</text><rect x=\"158.0\" y=\"8.0\" width=\"28.0\" height=\"30.0\" fill=\"#eee\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"172.0\" y=\"29\" font-size=\"16\" text-anchor=\"middle\" fill=\"#888\">6</text><line x1=\"161.0\" y1=\"35.0\" x2=\"183.0\" y2=\"11.0\" stroke=\"#999\" stroke-width=\"1.4\" /><rect x=\"188.4\" y=\"8.0\" width=\"28.0\" height=\"30.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.4\" /><text x=\"202.39999999999998\" y=\"29\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">7</text><rect x=\"218.8\" y=\"8.0\" width=\"28.0\" height=\"30.0\" fill=\"#eee\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"232.79999999999998\" y=\"29\" font-size=\"16\" text-anchor=\"middle\" fill=\"#888\">8</text><line x1=\"221.8\" y1=\"35.0\" x2=\"243.8\" y2=\"11.0\" stroke=\"#999\" stroke-width=\"1.4\" /><rect x=\"249.2\" y=\"8.0\" width=\"28.0\" height=\"30.0\" fill=\"#eee\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"263.2\" y=\"29\" font-size=\"16\" text-anchor=\"middle\" fill=\"#888\">9</text><line x1=\"252.2\" y1=\"35.0\" x2=\"274.2\" y2=\"11.0\" stroke=\"#999\" stroke-width=\"1.4\" /><rect x=\"279.6\" y=\"8.0\" width=\"28.0\" height=\"30.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.4\" /><text x=\"293.59999999999997\" y=\"29\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">10</text><rect x=\"310.0\" y=\"8.0\" width=\"28.0\" height=\"30.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.4\" /><text x=\"324.0\" y=\"29\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">11</text><rect x=\"340.4\" y=\"8.0\" width=\"28.0\" height=\"30.0\" fill=\"#eee\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"354.4\" y=\"29\" font-size=\"16\" text-anchor=\"middle\" fill=\"#888\">12</text><line x1=\"343.4\" y1=\"35.0\" x2=\"365.4\" y2=\"11.0\" stroke=\"#999\" stroke-width=\"1.4\" /><rect x=\"6.0\" y=\"48.0\" width=\"28.0\" height=\"30.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.4\" /><text x=\"20.0\" y=\"69\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">13</text><rect x=\"36.4\" y=\"48.0\" width=\"28.0\" height=\"30.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.4\" /><text x=\"50.4\" y=\"69\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">14</text><rect x=\"66.8\" y=\"48.0\" width=\"28.0\" height=\"30.0\" fill=\"#eee\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"80.8\" y=\"69\" font-size=\"16\" text-anchor=\"middle\" fill=\"#888\">15</text><line x1=\"69.8\" y1=\"75.0\" x2=\"91.8\" y2=\"51.0\" stroke=\"#999\" stroke-width=\"1.4\" /><rect x=\"97.2\" y=\"48.0\" width=\"28.0\" height=\"30.0\" fill=\"#eee\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"111.19999999999999\" y=\"69\" font-size=\"16\" text-anchor=\"middle\" fill=\"#888\">16</text><line x1=\"100.2\" y1=\"75.0\" x2=\"122.2\" y2=\"51.0\" stroke=\"#999\" stroke-width=\"1.4\" /><rect x=\"127.6\" y=\"48.0\" width=\"28.0\" height=\"30.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.4\" /><text x=\"141.6\" y=\"69\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">17</text><rect x=\"158.0\" y=\"48.0\" width=\"28.0\" height=\"30.0\" fill=\"#eee\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"172.0\" y=\"69\" font-size=\"16\" text-anchor=\"middle\" fill=\"#888\">18</text><line x1=\"161.0\" y1=\"75.0\" x2=\"183.0\" y2=\"51.0\" stroke=\"#999\" stroke-width=\"1.4\" /><rect x=\"188.4\" y=\"48.0\" width=\"28.0\" height=\"30.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.4\" /><text x=\"202.39999999999998\" y=\"69\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">19</text><rect x=\"218.8\" y=\"48.0\" width=\"28.0\" height=\"30.0\" fill=\"#eee\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"232.79999999999998\" y=\"69\" font-size=\"16\" text-anchor=\"middle\" fill=\"#888\">20</text><line x1=\"221.8\" y1=\"75.0\" x2=\"243.8\" y2=\"51.0\" stroke=\"#999\" stroke-width=\"1.4\" /><rect x=\"249.2\" y=\"48.0\" width=\"28.0\" height=\"30.0\" fill=\"#eee\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"263.2\" y=\"69\" font-size=\"16\" text-anchor=\"middle\" fill=\"#888\">21</text><line x1=\"252.2\" y1=\"75.0\" x2=\"274.2\" y2=\"51.0\" stroke=\"#999\" stroke-width=\"1.4\" /><rect x=\"279.6\" y=\"48.0\" width=\"28.0\" height=\"30.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.4\" /><text x=\"293.59999999999997\" y=\"69\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">22</text><rect x=\"310.0\" y=\"48.0\" width=\"28.0\" height=\"30.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.4\" /><text x=\"324.0\" y=\"69\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">23</text><rect x=\"340.4\" y=\"48.0\" width=\"28.0\" height=\"30.0\" fill=\"#eee\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"354.4\" y=\"69\" font-size=\"16\" text-anchor=\"middle\" fill=\"#888\">24</text><line x1=\"343.4\" y1=\"75.0\" x2=\"365.4\" y2=\"51.0\" stroke=\"#999\" stroke-width=\"1.4\" /><text x=\"188\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#1c7a3e\" font-weight=\"bold\">12ごとに、同じ場所の6個が残る</text></svg>", "fields": [{"lab": "", "unit": "", "a": 98, "mine": []}]}, {"id": "M1-2", "sec": "算数①　数と文章題", "dno": 1, "sno": 2, "lead": "数の性質と、お金の問題です。式や図をメモに書きながら解きなさい。", "ten": 6, "type": "num", "bunya": "算数①　数と文章題　所持金を求める", "moto": "冬期04算数 2(6) 所持金", "prob": "所持金の[[1/4]]より350円高い本を買い、次に、残ったお金の[[1/5]]でノートを買ったところ、最後に残ったお金は、本の代金と等しくなりました。はじめの所持金は何円ですか。", "ans": "1800円", "steps": ["ノートを①とすると、本を買った残りは⑤、最後に残ったのは④。", "本の代金も同じ④。所持金は ④＋①＋④＝⑨。", "本は所持金の[[4/9]]。これが「[[1/4]]より350円高い」。", "[[4/9]]−[[1/4]]＝[[7/36]] が350円。", "350÷[[7/36]]＝1800円。"], "pink": "たしかめ：本は450＋350＝800円、残り1000円、ノート200円、最後に800円。本と同じになります。", "next": "「等しい」という言葉に線を引き、同じ数（ここでは④）を、2か所に書きこむ。", "honban": "式を2本とも正しく作って、答えの前で止まった", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 136\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"所持金を9つに分けた帯。長さは本当の割合\"><text x=\"4\" y=\"32\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">所持金</text><rect x=\"78.0\" y=\"10.0\" width=\"128.0\" height=\"32.0\" fill=\"#e3eefb\" stroke=\"#1f5fbf\" stroke-width=\"1.8\" /><text x=\"142.0\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">本 ④</text><rect x=\"206.0\" y=\"10.0\" width=\"32.0\" height=\"32.0\" fill=\"#fff3c4\" stroke=\"#c65d00\" stroke-width=\"1.8\" /><text x=\"222.0\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">①</text><rect x=\"238.0\" y=\"10.0\" width=\"128.0\" height=\"32.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.8\" /><text x=\"302.0\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1c7a3e\" font-weight=\"bold\">最後の残り ④</text><path d=\"M206 48 V55 H366 V48\" fill=\"none\" stroke=\"#6b3fa0\" stroke-width=\"2\" /><text x=\"372\" y=\"74\" font-size=\"15\" text-anchor=\"end\" fill=\"#6b3fa0\" font-weight=\"bold\">本を買った残り。5分の1がノート</text><text x=\"4\" y=\"116\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">本</text><rect x=\"78.0\" y=\"94.0\" width=\"72.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.8\" /><text x=\"114.0\" y=\"116\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">4分の1</text><rect x=\"150.0\" y=\"94.0\" width=\"56.0\" height=\"32.0\" fill=\"#fde3e3\" stroke=\"#c0392b\" stroke-width=\"1.8\" /><text x=\"178.0\" y=\"116\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">350円</text><text x=\"214\" y=\"116\" font-size=\"15\" text-anchor=\"start\" fill=\"#1f5fbf\" font-weight=\"bold\">⑨のうちの④＝9分の4</text></svg>", "fields": [{"lab": "", "unit": "円", "a": 1800, "mine": [800]}]}, {"id": "M1-3", "sec": "算数①　数と文章題", "dno": 1, "sno": 3, "lead": "数の性質と、お金の問題です。式や図をメモに書きながら解きなさい。", "ten": 6, "type": "num", "bunya": "算数①　数と文章題　36の倍数（2通りを調べる）", "moto": "冬期04算数 2(7) 36の倍数", "prob": "5けたの整数 A7B3C は、36の倍数です。\n① 考えられる整数のうち、最も大きいものを答えなさい。\n② 考えられる整数のうち、最も小さいものを答えなさい。", "ans": "① 97632　② 17136", "steps": ["36＝4×9。4の倍数だから、下2けた「3C」は 32 か 36。Cは2か6。", "9の倍数だから、各位の和が9の倍数。", "① Aを9にする。C＝2なら 21＋Bで B＝6、C＝6なら 25＋Bで B＝2。大きいのは97632。", "② Aを1にする。C＝2なら 13＋Bで B＝5、C＝6なら 17＋Bで B＝1。小さいのは17136。"], "pink": "一の位が大きいほうが、全体も大きいとはかぎりません。大きさを決めるのは、上の位のBです。", "next": "「C＝」の横に、当てはまる数を全部書く。1つ終わるごとに✓をつけ、✓のない数を残さない。", "honban": "Cが6のときだけを調べて、94356とした（前の問題での正しい答えは、Cが2のときの94752）", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 374 104\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cが2のときと6のとき\"><rect x=\"4.0\" y=\"4.0\" width=\"44.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"26.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">C</text><rect x=\"48.0\" y=\"4.0\" width=\"126.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"111.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">各位の和</text><rect x=\"174.0\" y=\"4.0\" width=\"98.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"223.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">最大</text><rect x=\"272.0\" y=\"4.0\" width=\"98.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"321.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">最小</text><rect x=\"4.0\" y=\"36.0\" width=\"44.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"26.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">2</text><rect x=\"48.0\" y=\"36.0\" width=\"126.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"111.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">12＋A＋B</text><rect x=\"174.0\" y=\"36.0\" width=\"98.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"223.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">97632</text><rect x=\"272.0\" y=\"36.0\" width=\"98.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"321.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">17532</text><rect x=\"4.0\" y=\"68.0\" width=\"44.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"26.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">6</text><rect x=\"48.0\" y=\"68.0\" width=\"126.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"111.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">16＋A＋B</text><rect x=\"174.0\" y=\"68.0\" width=\"98.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"223.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">97236</text><rect x=\"272.0\" y=\"68.0\" width=\"98.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"321.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">17136</text></svg>", "fields": [{"lab": "①", "unit": "", "a": 97632, "mine": [97236]}, {"lab": "②", "unit": "", "a": 17136, "mine": [17532]}]}, {"id": "M1-4", "sec": "算数①　数と文章題", "dno": 1, "sno": 4, "lead": "数の性質と、お金の問題です。式や図をメモに書きながら解きなさい。", "ten": 6, "type": "num", "bunya": "算数①　数と文章題　2つの条件に合う数", "moto": "苦手DB 72・78 倍数と余りの条件", "prob": "5をたすと7の倍数になり、2をたすと9の倍数になる整数があります。\n① このような整数のうち、2けたで最も大きいものはいくつですか。\n② このような整数のうち、3けたで最も小さいものはいくつですか。", "ans": "① 79　② 142", "steps": ["5をたすと7の倍数：2, 9, 16, 23, … と、7ずつふえる。", "2をたすと9の倍数：7, 16, 25, … と、9ずつふえる。", "最初に両方に出るのは16。", "その次からは、7と9の最小公倍数の63ずつふえる。16、79、142、…"], "pink": "たしかめ：79＋5＝84＝7×12、79＋2＝81＝9×9。条件が2つあるときは、2つとも確かめます。", "next": "最初の1つを書き出しで見つけたら、あとは最小公倍数をたすだけ。「2けた」「3けた」に線を引く。", "honban": "", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 374 136\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"条件に合う数を書き出した表\"><rect x=\"4.0\" y=\"4.0\" width=\"160.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">条件</text><rect x=\"164.0\" y=\"4.0\" width=\"206.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"267.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">合う数（小さい順）</text><rect x=\"4.0\" y=\"36.0\" width=\"160.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">5をたすと7の倍数</text><rect x=\"164.0\" y=\"36.0\" width=\"206.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"267.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">2, 9, 16, 23, 30, …</text><rect x=\"4.0\" y=\"68.0\" width=\"160.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">2をたすと9の倍数</text><rect x=\"164.0\" y=\"68.0\" width=\"206.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"267.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">7, 16, 25, 34, …</text><rect x=\"4.0\" y=\"100.0\" width=\"160.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">両方に合う</text><rect x=\"164.0\" y=\"100.0\" width=\"206.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"267.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">16, 79, 142, …</text></svg>", "fields": [{"lab": "①", "unit": "", "a": 79, "mine": [16]}, {"lab": "②", "unit": "", "a": 142, "mine": []}]}, {"id": "M2-1", "sec": "算数①　数と文章題", "dno": 2, "sno": 1, "lead": "長いすに座る問題です。", "ten": 7, "type": "num", "bunya": "算数①　数と文章題　長いすと空席", "moto": "冬期04算数 5(1)〜(3) 長イス", "prob": "4人がけの長いすと6人がけの長いすが、合わせて50脚あります。4人がけから先に座らせると、最後に3人だけが座る6人がけが1脚と、だれも座らない6人がけが17脚できます。6人がけから先に座らせると、最後に5人だけが座る6人がけが1脚と、だれも座らない6人がけが4脚でき、4人がけにはだれも座りません。\n① あと何人座れますか。\n② 4人がけは何脚ありますか。\n③ 全部で何人いますか。", "ans": "① 105人　② 20脚　③ 155人", "steps": ["① 3人の長いすの空きが 6−3＝3。だれも座らない17脚の空きが 6×17＝102。合わせて105人。", "② 座り方を変えても、空席は同じ105。1＋6×4＋4×□＝105 だから、4×□＝80、□＝20脚。", "③ 6人がけは 50−20＝30脚。席は全部で 4×20＋6×30＝260。", "260−105＝155人。"], "pink": "①の答えは、②で使う道具です。2つの座り方の、どちらにも出てくる数をさがします。", "next": "用紙に答えが出たら、その場で答案に写す。②で止まったら「①の数は、どこで使う？」と考える。", "honban": "①と同じ形の問いは、問題用紙に「88あまる」と正しく書けていたのに、答案は空らんだった", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 210\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"2つの座り方。長さは本当の割合ではない\"><text x=\"6\" y=\"18\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">4人がけから座らせる</text><rect x=\"6.0\" y=\"26.0\" width=\"66.0\" height=\"34.0\" fill=\"#e3eefb\" stroke=\"#1f5fbf\" stroke-width=\"1.8\" /><text x=\"39.0\" y=\"48\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">4人がけ</text><rect x=\"72.0\" y=\"26.0\" width=\"100.0\" height=\"34.0\" fill=\"#e3eefb\" stroke=\"#1f5fbf\" stroke-width=\"1.8\" /><text x=\"122.0\" y=\"48\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">6人がけ 満席</text><rect x=\"172.0\" y=\"26.0\" width=\"56.0\" height=\"34.0\" fill=\"#fff3c4\" stroke=\"#c65d00\" stroke-width=\"1.8\" /><text x=\"200.0\" y=\"48\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">3人</text><text x=\"200.0\" y=\"78\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">空き3</text><rect x=\"228.0\" y=\"26.0\" width=\"142.0\" height=\"34.0\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.8\" /><text x=\"299.0\" y=\"48\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">6人がけ 17脚</text><text x=\"299.0\" y=\"78\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">空き 6×17＝102</text><text x=\"6\" y=\"114\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">6人がけから座らせる</text><rect x=\"6.0\" y=\"122.0\" width=\"76.0\" height=\"34.0\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.8\" /><text x=\"44.0\" y=\"144\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">4人がけ</text><text x=\"44.0\" y=\"174\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">4×□</text><rect x=\"82.0\" y=\"122.0\" width=\"150.0\" height=\"34.0\" fill=\"#e3eefb\" stroke=\"#1f5fbf\" stroke-width=\"1.8\" /><text x=\"157.0\" y=\"144\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">6人がけ 満席</text><rect x=\"232.0\" y=\"122.0\" width=\"56.0\" height=\"34.0\" fill=\"#fff3c4\" stroke=\"#c65d00\" stroke-width=\"1.8\" /><text x=\"260.0\" y=\"144\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">5人</text><text x=\"260.0\" y=\"174\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">空き1</text><rect x=\"288.0\" y=\"122.0\" width=\"82.0\" height=\"34.0\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"1.8\" /><text x=\"329.0\" y=\"144\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">4脚</text><text x=\"329.0\" y=\"174\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">空き24</text><text x=\"185\" y=\"200\" font-size=\"17\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">空席は、どちらも 105</text></svg>", "fields": [{"lab": "①", "unit": "人", "a": 105, "mine": []}, {"lab": "②", "unit": "脚", "a": 20, "mine": []}, {"lab": "③", "unit": "人", "a": 155, "mine": []}]}, {"id": "M3-1", "sec": "算数①　数と文章題", "dno": 3, "sno": 1, "lead": "A、B、C、Dの4人が、かべにペンキを塗ります。AとBの2人で塗るときと、C1人で塗るときは、かかる時間が同じです。AとCの2人で塗るときと、D1人で塗るときも、かかる時間が同じです。Aが30分で塗る面積を、Bは15分で塗ります。", "ten": 6, "type": "num", "bunya": "算数①　数と文章題　1分に塗る量をそろえる", "moto": "冬期04算数 7(1) 仕事算", "prob": "あるかべは、AとBとCの3人で塗ると、28分で塗り終わります。このかべをD1人で塗ると、何分かかりますか。", "ans": "42分", "steps": ["同じ面積にかかる時間が 30：15＝2：1 だから、1分に塗る量は、逆の A：B＝1：2。", "C＝A＋B＝3、D＝A＋C＝4。", "かべの面積は（1＋2＋3）×28＝168。", "D1人では 168÷4＝42分。"], "pink": "3人では1分に6、D1人では1分に4です。Dのほうがおそいので、答えは28分より長くなるはずです。", "next": "数の右に、必ず「/分」か「分」を書く。たしてよいのは「/分」どうしだけ。", "honban": "前の問題では、出した「時間（分）」の数を、「1分に塗る量」として使った", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 176\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"4人が1分に塗る量\"><text x=\"16\" y=\"27\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">A</text><rect x=\"36.0\" y=\"6.0\" width=\"32.0\" height=\"28.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"1.3\" /><text x=\"80\" y=\"27\" font-size=\"16\" text-anchor=\"start\" fill=\"#1f5fbf\" font-weight=\"bold\">①</text><text x=\"16\" y=\"63\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1c7a3e\" font-weight=\"bold\">B</text><rect x=\"36.0\" y=\"42.0\" width=\"32.0\" height=\"28.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"70.0\" y=\"42.0\" width=\"32.0\" height=\"28.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"1.3\" /><text x=\"114\" y=\"63\" font-size=\"16\" text-anchor=\"start\" fill=\"#1c7a3e\" font-weight=\"bold\">②</text><text x=\"16\" y=\"99\" font-size=\"17\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">C</text><rect x=\"36.0\" y=\"78.0\" width=\"32.0\" height=\"28.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"70.0\" y=\"78.0\" width=\"32.0\" height=\"28.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"104.0\" y=\"78.0\" width=\"32.0\" height=\"28.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"1.3\" /><text x=\"148\" y=\"99\" font-size=\"16\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">①＋②＝③</text><text x=\"16\" y=\"135\" font-size=\"17\" text-anchor=\"middle\" fill=\"#6b3fa0\" font-weight=\"bold\">D</text><rect x=\"36.0\" y=\"114.0\" width=\"32.0\" height=\"28.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"70.0\" y=\"114.0\" width=\"32.0\" height=\"28.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"104.0\" y=\"114.0\" width=\"32.0\" height=\"28.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"138.0\" y=\"114.0\" width=\"32.0\" height=\"28.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"1.3\" /><text x=\"182\" y=\"135\" font-size=\"16\" text-anchor=\"start\" fill=\"#6b3fa0\" font-weight=\"bold\">①＋③＝④</text><text x=\"188\" y=\"168\" font-size=\"16\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">1マスは、1分に塗る量</text></svg>", "fields": [{"lab": "", "unit": "分", "a": 42, "mine": []}]}, {"id": "M3-2", "sec": "算数①　数と文章題", "dno": 3, "sno": 2, "lead": "A、B、C、Dの4人が、かべにペンキを塗ります。AとBの2人で塗るときと、C1人で塗るときは、かかる時間が同じです。AとCの2人で塗るときと、D1人で塗るときも、かかる時間が同じです。Aが30分で塗る面積を、Bは15分で塗ります。", "ten": 7, "type": "num", "bunya": "算数①　数と文章題　手伝いのある仕事算", "moto": "冬期04算数 7(2)(3) 手伝う仕事算", "prob": "AとDがかべQに、BがかべRに、CがかべSに、同時に塗り始めました。RとSの面積は同じです。Qを塗り終わったとき、RとSはまだだったので、AはCを手伝い、DはBを手伝いました。すると、RとSは同時に塗り終わりました。\n① Bが塗った面積は、R全体の何倍ですか。分数で答えなさい。（これ以上約分できない形）\n② C1人でRを塗ると70分かかります。QをA、B、Dの3人で塗ると、何分かかりますか。", "ans": "① [[3/5]]倍　② 30分", "steps": ["1分に塗る量は A1、B2、C3、D4。前半（Qが終わるまで）は、SがRより1分に 3−2＝1 多い。", "後半は、Rが 2＋4＝6、Sが 3＋1＝4。Rが1分に2ずつ追いつく。", "最後は同じだから、時間の比は 前半：後半＝2：1。", "① Rは 2×2＋6×1＝10。Bは 2×3＝6。6÷10＝[[3/5]]。", "② Rの面積は 3×70＝210。10が210なので、1は21。Qは（1＋4）×2＝10だから、同じ210。210÷（1＋2＋4）＝30分。"], "pink": "「追いつく」と考えると、旅人算と同じです。前半にはなれた分と、後半にちぢんだ分が等しくなります。", "next": "「はじめ」と「手伝ってから」の2段の表を作り、だれがどのかべにいるかだけを、先に書く。", "honban": "前の問題では、手伝いの後の2問が、どちらも空らんだった", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 176\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"壁Q・R・Sを、だれがぬったかの帯。長さは本当の割合\"><text x=\"70\" y=\"18\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">前半②・後半① とした、ぬる量</text><text x=\"6\" y=\"50\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">壁Q</text><rect x=\"70.0\" y=\"28.0\" width=\"240.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.8\" /><text x=\"190.0\" y=\"50\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">A・D　(1＋4)×2＝10</text><text x=\"6\" y=\"94\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">壁R</text><rect x=\"70.0\" y=\"72.0\" width=\"96.0\" height=\"32.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.8\" /><text x=\"118.0\" y=\"94\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1c7a3e\" font-weight=\"bold\">B 2×2＝4</text><rect x=\"166.0\" y=\"72.0\" width=\"48.0\" height=\"32.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.8\" /><text x=\"190.0\" y=\"94\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1c7a3e\" font-weight=\"bold\">B 2</text><rect x=\"214.0\" y=\"72.0\" width=\"96.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#6b3fa0\" stroke-width=\"1.8\" /><text x=\"262.0\" y=\"94\" font-size=\"15\" text-anchor=\"middle\" fill=\"#6b3fa0\" font-weight=\"bold\">D 4×1＝4</text><text x=\"6\" y=\"138\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">壁S</text><rect x=\"70.0\" y=\"116.0\" width=\"144.0\" height=\"32.0\" fill=\"#fff3c4\" stroke=\"#c65d00\" stroke-width=\"1.8\" /><text x=\"142.0\" y=\"138\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">C 3×2＝6</text><rect x=\"214.0\" y=\"116.0\" width=\"72.0\" height=\"32.0\" fill=\"#fff3c4\" stroke=\"#c65d00\" stroke-width=\"1.8\" /><text x=\"250.0\" y=\"138\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">C 3</text><rect x=\"286.0\" y=\"116.0\" width=\"24.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#1f5fbf\" stroke-width=\"1.8\" /><text x=\"298.0\" y=\"138\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">A1</text><text x=\"320\" y=\"51\" font-size=\"18\" text-anchor=\"start\" fill=\"#c0392b\" font-weight=\"bold\">10</text><text x=\"320\" y=\"95\" font-size=\"18\" text-anchor=\"start\" fill=\"#c0392b\" font-weight=\"bold\">10</text><text x=\"320\" y=\"139\" font-size=\"18\" text-anchor=\"start\" fill=\"#c0392b\" font-weight=\"bold\">10</text><text x=\"188\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">3つの壁の右はしが、ぴったりそろう</text></svg>", "fields": [{"lab": "① 分子", "unit": "", "a": 3, "mine": []}, {"lab": "① 分母", "unit": "", "a": 5, "mine": []}, {"lab": "②", "unit": "分", "a": 30, "mine": []}]}, {"id": "M3-3", "sec": "算数①　数と文章題", "dno": 3, "sno": 3, "lead": "A、B、C、Dの4人が、かべにペンキを塗ります。AとBの2人で塗るときと、C1人で塗るときは、かかる時間が同じです。AとCの2人で塗るときと、D1人で塗るときも、かかる時間が同じです。Aが30分で塗る面積を、Bは15分で塗ります。", "ten": 6, "type": "num", "bunya": "算数①　数と文章題　機械を組み合わせる仕事算", "moto": "苦手DB 471・621 仕事算", "prob": "（かべの問題とは別の問題です）\n同じ仕事をするのに、機械Aを3台と機械Bを1台使うと8時間、機械Aを1台と機械Bを2台使うと12時間かかります。機械Aを3台と機械Bを4台使うと、何時間かかりますか。", "ans": "5時間", "steps": ["同じ仕事だから、（A3＋B1）×8 と（A1＋B2）×12 は等しい。", "A24＋B8＝A12＋B24 なので、A12＝B16。", "1時間の量は A：B＝4：3。", "仕事全体は（4×3＋3）×8＝120。", "A3台とB4台では、1時間に 12＋12＝24。120÷24＝5時間。"], "pink": "時間がかかる組み合わせほど、1時間の量は少なくなります。15と10を見て、8時間と12時間の順と合うかを確かめます。", "next": "「全体÷1時間の量＝時間」を先に書き、どの数を入れるかを、後から決める。", "honban": "12/24のアプリでは、最後のわり算を入れかえて、時間のかわりに別の数を答えた", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 136\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Aを4、Bを3とした表\"><rect x=\"4.0\" y=\"4.0\" width=\"112.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"60.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\"></text><rect x=\"116.0\" y=\"4.0\" width=\"146.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"189.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">1時間の量</text><rect x=\"262.0\" y=\"4.0\" width=\"50.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"287.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">時間</text><rect x=\"312.0\" y=\"4.0\" width=\"60.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"342.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">全体</text><rect x=\"4.0\" y=\"36.0\" width=\"112.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"60.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">A3台とB1台</text><rect x=\"116.0\" y=\"36.0\" width=\"146.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"189.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">4×3＋3＝15</text><rect x=\"262.0\" y=\"36.0\" width=\"50.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"287.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">8</text><rect x=\"312.0\" y=\"36.0\" width=\"60.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"342.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">120</text><rect x=\"4.0\" y=\"68.0\" width=\"112.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"60.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">A1台とB2台</text><rect x=\"116.0\" y=\"68.0\" width=\"146.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"189.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">4＋3×2＝10</text><rect x=\"262.0\" y=\"68.0\" width=\"50.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"287.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">12</text><rect x=\"312.0\" y=\"68.0\" width=\"60.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"342.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">120</text><rect x=\"4.0\" y=\"100.0\" width=\"112.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"60.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">A3台とB4台</text><rect x=\"116.0\" y=\"100.0\" width=\"146.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"189.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">4×3＋3×4＝24</text><rect x=\"262.0\" y=\"100.0\" width=\"50.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"287.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">5</text><rect x=\"312.0\" y=\"100.0\" width=\"60.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"342.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">120</text></svg>", "fields": [{"lab": "", "unit": "時間", "a": 5, "mine": []}]}, {"id": "M4-1", "sec": "算数②　速さと図形", "dno": 4, "sno": 1, "lead": "速さの問題です。", "ten": 7, "type": "num", "bunya": "算数②　速さと図形　道のりと時間の比", "moto": "冬期04算数 6(1) 道のり", "prob": "姉は、家から図書館までの道のりの[[1/4]]を分速60mで歩き、残りを分速90mで進んだところ、全部で60分かかりました。家から図書館までの道のりは何mですか。", "ans": "4800m", "steps": ["道のりの比は [[1/4]]：[[3/4]]＝1：3。", "時間の比は（1÷60）：（3÷90）＝[[1/60]]：[[1/30]]＝1：2。", "60分を1：2に分けると、はじめの[[1/4]]は20分。", "60×20＝1200m が[[1/4]]だから、1200×4＝4800m。"], "pink": "たしかめ：1200÷60＝20分、3600÷90＝40分。合わせて60分です。", "next": "道のりの線分図のすぐ下に、「時間」の帯をもう1本かく。60分は、時間の帯に書きこむ。", "honban": "線分図を1：2に分けた所で止まった", "fig": "<svg class=\"fig\" viewBox=\"0 0 376 90\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"家から図書館までの線分図\"><text x=\"44.0\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">家</text><text x=\"334.0\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">図書館</text><line x1=\"44.0\" y1=\"46.0\" x2=\"334.0\" y2=\"46.0\" stroke=\"#222\" stroke-width=\"2.4\" /><line x1=\"44.0\" y1=\"36.0\" x2=\"44.0\" y2=\"56.0\" stroke=\"#222\" stroke-width=\"2.2\" /><line x1=\"116.5\" y1=\"36.0\" x2=\"116.5\" y2=\"56.0\" stroke=\"#222\" stroke-width=\"2.2\" /><line x1=\"334.0\" y1=\"36.0\" x2=\"334.0\" y2=\"56.0\" stroke=\"#222\" stroke-width=\"2.2\" /><text x=\"80.25\" y=\"76\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">分速60m</text><text x=\"225.25\" y=\"76\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">分速90m</text><text x=\"80.25\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">4分の1</text></svg>", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"上は道のりの割合、下は時間の割合\"><text x=\"44.0\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">家</text><text x=\"334.0\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">図書館</text><line x1=\"44.0\" y1=\"46.0\" x2=\"334.0\" y2=\"46.0\" stroke=\"#222\" stroke-width=\"2.4\" /><line x1=\"44.0\" y1=\"36.0\" x2=\"44.0\" y2=\"56.0\" stroke=\"#222\" stroke-width=\"2.2\" /><line x1=\"116.5\" y1=\"36.0\" x2=\"116.5\" y2=\"56.0\" stroke=\"#222\" stroke-width=\"2.2\" /><line x1=\"334.0\" y1=\"36.0\" x2=\"334.0\" y2=\"56.0\" stroke=\"#222\" stroke-width=\"2.2\" /><text x=\"80.25\" y=\"76\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">分速60m</text><text x=\"225.25\" y=\"76\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">分速90m</text><text x=\"80.25\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">4分の1</text><text x=\"80.25\" y=\"97\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">道のり ①</text><text x=\"225.25\" y=\"97\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">道のり ③</text><text x=\"6\" y=\"138\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">時間</text><rect x=\"44.0\" y=\"116.0\" width=\"96.7\" height=\"34.0\" fill=\"#e3eefb\" stroke=\"#1f5fbf\" stroke-width=\"2\" /><rect x=\"140.7\" y=\"116.0\" width=\"193.3\" height=\"34.0\" fill=\"#fff3c4\" stroke=\"#c65d00\" stroke-width=\"2\" /><text x=\"92.33333333333334\" y=\"138\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">① 20分</text><text x=\"237.33333333333334\" y=\"138\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">② 40分</text><text x=\"188\" y=\"178\" font-size=\"16\" text-anchor=\"middle\" fill=\"#1c7a3e\" font-weight=\"bold\">①÷60：③÷90 ＝ 1：2　（全部で60分）</text></svg>", "fields": [{"lab": "", "unit": "m", "a": 4800, "mine": []}]}, {"id": "M4-2", "sec": "算数②　速さと図形", "dno": 4, "sno": 2, "lead": "速さの問題です。", "ten": 7, "type": "num", "bunya": "算数②　速さと図形　休みながら進む人とのすれちがい", "moto": "冬期04算数 6(2) すれちがい", "prob": "家から図書館までは4800mで、姉は、はじめの1200mを分速60m、残りを分速90mで進みます。姉が家を出ると同時に、弟が図書館から家に向かって出発しました。弟は分速90mで進み、10分進むたびに1分休みます。2人がすれちがうのは、家から何mの地点ですか。", "ans": "2190m", "steps": ["弟は、11分で 90×10＝900m 進む。これを1セットにする。", "22分後、弟は1800m。姉は、20分で1200m、残り2分で180m、合わせて1380m。", "2人の間は 4800−1380−1800＝1620m。", "ここから10分は、弟も休まない。1620÷（90＋90）＝9分ですれちがう。", "姉は 1380＋90×9＝2190m。"], "pink": "33分後（3セット）で調べると、2人が進んだ道のりは合わせて5070mになり、もうすれちがった後です。1つ前のセットにもどります。", "next": "休む人は「○分で○m」を1セットにする。セットの切れ目で、2人の間を順に書いていく。", "honban": "空らんだった", "fig": "<svg class=\"fig\" viewBox=\"0 0 376 90\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"家から図書館までの線分図\"><text x=\"44.0\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">家</text><text x=\"334.0\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">図書館</text><line x1=\"44.0\" y1=\"46.0\" x2=\"334.0\" y2=\"46.0\" stroke=\"#222\" stroke-width=\"2.4\" /><line x1=\"44.0\" y1=\"36.0\" x2=\"44.0\" y2=\"56.0\" stroke=\"#222\" stroke-width=\"2.2\" /><line x1=\"116.5\" y1=\"36.0\" x2=\"116.5\" y2=\"56.0\" stroke=\"#222\" stroke-width=\"2.2\" /><line x1=\"334.0\" y1=\"36.0\" x2=\"334.0\" y2=\"56.0\" stroke=\"#222\" stroke-width=\"2.2\" /><text x=\"80.25\" y=\"76\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">分速60m</text><text x=\"225.25\" y=\"76\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">分速90m</text><text x=\"80.25\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">4分の1</text></svg>", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"22分後と31分後の、2人の場所。長さは本当の割合\"><text x=\"34.0\" y=\"18\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">家</text><text x=\"338.0\" y=\"18\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">図書館</text><text x=\"6\" y=\"42\" font-size=\"16\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">22分</text><line x1=\"34.0\" y1=\"66.0\" x2=\"338.0\" y2=\"66.0\" stroke=\"#bbb\" stroke-width=\"5\" /><line x1=\"34.0\" y1=\"60.0\" x2=\"121.4\" y2=\"60.0\" stroke=\"#1f5fbf\" stroke-width=\"5\" /><line x1=\"224.0\" y1=\"72.0\" x2=\"338.0\" y2=\"72.0\" stroke=\"#c65d00\" stroke-width=\"5\" /><text x=\"117.4\" y=\"52\" font-size=\"15\" text-anchor=\"end\" fill=\"#1f5fbf\" font-weight=\"bold\"></text><text x=\"338.0\" y=\"96\" font-size=\"15\" text-anchor=\"end\" fill=\"#c65d00\" font-weight=\"bold\">弟 1800m</text><text x=\"68.0\" y=\"50\" font-size=\"15\" text-anchor=\"start\" fill=\"#1f5fbf\" font-weight=\"bold\">姉 1380m</text><path d=\"M121.4 76 V84 H224.0 V76\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"172.7\" y=\"102\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">間 1620m</text><text x=\"6\" y=\"132\" font-size=\"16\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">31分</text><line x1=\"34.0\" y1=\"156.0\" x2=\"338.0\" y2=\"156.0\" stroke=\"#bbb\" stroke-width=\"5\" /><line x1=\"34.0\" y1=\"150.0\" x2=\"172.7\" y2=\"150.0\" stroke=\"#1f5fbf\" stroke-width=\"5\" /><line x1=\"172.7\" y1=\"162.0\" x2=\"338.0\" y2=\"162.0\" stroke=\"#c65d00\" stroke-width=\"5\" /><text x=\"168.7\" y=\"142\" font-size=\"15\" text-anchor=\"end\" fill=\"#1f5fbf\" font-weight=\"bold\"></text><text x=\"338.0\" y=\"186\" font-size=\"15\" text-anchor=\"end\" fill=\"#c65d00\" font-weight=\"bold\">弟 2610m</text><text x=\"68.0\" y=\"140\" font-size=\"15\" text-anchor=\"start\" fill=\"#1f5fbf\" font-weight=\"bold\">姉 2190m</text><circle cx=\"172.7\" cy=\"156.0\" r=\"7\" fill=\"#c0392b\" stroke=\"none\" stroke-width=\"1.5\"/><text x=\"186.7\" y=\"142\" font-size=\"15\" text-anchor=\"start\" fill=\"#c0392b\" font-weight=\"bold\">すれちがい</text></svg>", "fields": [{"lab": "", "unit": "m", "a": 2190, "mine": [2610]}]}, {"id": "M4-3", "sec": "算数②　速さと図形", "dno": 4, "sno": 3, "lead": "速さの問題です。", "ten": 7, "type": "num", "bunya": "算数②　速さと図形　往復する2人", "moto": "苦手DB 269・714 出会いのくり返し", "prob": "A町とB町は2.4kmはなれています。兄はA町から分速70m、妹はB町から分速50mで、同時に出発し、2つの町の間を休まずに往復します。\n① 2人が最初にすれちがうのは、出発してから何分後ですか。\n② 最初にすれちがってから、2回目にすれちがうまで、何分かかりますか。", "ans": "① 20分後　② 40分", "steps": ["① 2人合わせて2400m進むと、すれちがう。2400÷（70＋50）＝20分後。", "② 1回目のあと、2人はそれぞれの町に着いて、折り返してくる。", "次にすれちがうまでに、2人合わせて片道2つ分の4800mを進む。", "4800÷120＝40分。"], "pink": "「出発してから」なら60分、「1回目から」なら40分です。どこから数えるかで、答えが変わります。", "next": "「何から何まで」に線を引き、グラフの横軸に、その2か所の印をつける。", "honban": "", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 232\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"兄と妹の進み方のグラフ\"><rect x=\"52.0\" y=\"36.0\" width=\"303.6\" height=\"140.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\" /><text x=\"46\" y=\"181.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">A町</text><text x=\"46\" y=\"41.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">B町</text><line x1=\"52.0\" y1=\"176.0\" x2=\"209.7\" y2=\"36.0\" stroke=\"#1f5fbf\" stroke-width=\"2.4\" /><line x1=\"209.7\" y1=\"36.0\" x2=\"355.6\" y2=\"165.5\" stroke=\"#1f5fbf\" stroke-width=\"2.4\" /><line x1=\"52.0\" y1=\"36.0\" x2=\"272.8\" y2=\"176.0\" stroke=\"#c65d00\" stroke-width=\"2.4\" /><line x1=\"272.8\" y1=\"176.0\" x2=\"355.6\" y2=\"123.5\" stroke=\"#c65d00\" stroke-width=\"2.4\" /><circle cx=\"144.0\" cy=\"94.3\" r=\"6\" fill=\"#c0392b\" stroke=\"none\" stroke-width=\"1.5\"/><line x1=\"144.0\" y1=\"94.3\" x2=\"144.0\" y2=\"176.0\" stroke=\"#c0392b\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><circle cx=\"328.0\" cy=\"141.0\" r=\"6\" fill=\"#c0392b\" stroke=\"none\" stroke-width=\"1.5\"/><line x1=\"328.0\" y1=\"141.0\" x2=\"328.0\" y2=\"176.0\" stroke=\"#c0392b\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"144.0\" y=\"196\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">20分</text><text x=\"328.0\" y=\"196\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">60分</text><text x=\"176.2\" y=\"62\" font-size=\"16\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">兄</text><text x=\"217.6\" y=\"158\" font-size=\"16\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">妹</text><text x=\"188\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">1回目まで：2人で片道1つ分</text><text x=\"188\" y=\"222\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1c7a3e\" font-weight=\"bold\">1回目から2回目まで：2人で片道2つ分</text></svg>", "fields": [{"lab": "①", "unit": "分後", "a": 20, "mine": []}, {"lab": "②", "unit": "分", "a": 40, "mine": [20, 60]}]}, {"id": "M5-1", "sec": "算数②　速さと図形", "dno": 5, "sno": 1, "lead": "図形と、くり返しの問題です。円周率は3.14とします。", "ten": 7, "type": "num", "bunya": "算数②　速さと図形　正方形を回転させる", "moto": "冬期04算数 3(5) 回転体の体積", "prob": "図のような1辺2cmの正方形5つを、直線Lを軸として1回転させます。5つの正方形が通過した部分の体積は何cm³ですか。", "ans": "276.32cm³", "steps": ["軸にくっついた列の1つは、半径2cm、高さ2cmの円柱。2×2×3.14×2＝8×3.14。", "外の列の1つは、4×4×3.14×2−8×3.14＝24×3.14。軸の列の3倍。", "1と3を図に書いて、全部たす。3＋1＋3＋1＋3＝11。", "11×8×3.14＝88×3.14＝276.32cm³。"], "pink": "1辺が2cmなので、「1」にあたる体積は3.14ではなく、8×3.14です。最後にかけわすれないようにします。", "next": "図に書いた数を「3＋1＋3＋1＋3＝11」と、必ず式の形で1行に残す。", "honban": "図には正しく 3・1・3・1 と書けていたのに、答えは6×3.14の18.84だった（正しくは8×3.14＝25.12）", "fig": "<svg class=\"fig\" viewBox=\"0 0 340 172\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"直線Lと、2cmの正方形5つ\"><line x1=\"96.0\" y1=\"6.0\" x2=\"96.0\" y2=\"164.0\" stroke=\"#222\" stroke-width=\"2.2\" stroke-dasharray=\"9 4 2 4\"/><text x=\"88\" y=\"18\" font-size=\"16\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">L</text><rect x=\"140.0\" y=\"16.0\" width=\"44.0\" height=\"44.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"2\" /><rect x=\"96.0\" y=\"60.0\" width=\"44.0\" height=\"44.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"2\" /><rect x=\"140.0\" y=\"60.0\" width=\"44.0\" height=\"44.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"2\" /><rect x=\"96.0\" y=\"104.0\" width=\"44.0\" height=\"44.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"2\" /><rect x=\"140.0\" y=\"104.0\" width=\"44.0\" height=\"44.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"2\" /><text x=\"194\" y=\"43.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">1辺 2cm</text><text x=\"194\" y=\"87.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">どれも同じ正方形</text></svg>", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"正方形ごとの体積の比\"><line x1=\"40.0\" y1=\"6.0\" x2=\"40.0\" y2=\"164.0\" stroke=\"#222\" stroke-width=\"2.2\" stroke-dasharray=\"9 4 2 4\"/><text x=\"32\" y=\"18\" font-size=\"16\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">L</text><rect x=\"84.0\" y=\"16.0\" width=\"44.0\" height=\"44.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"2\" /><text x=\"106.0\" y=\"45.0\" font-size=\"20\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">③</text><rect x=\"40.0\" y=\"60.0\" width=\"44.0\" height=\"44.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"2\" /><text x=\"62.0\" y=\"89.0\" font-size=\"20\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">①</text><rect x=\"84.0\" y=\"60.0\" width=\"44.0\" height=\"44.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"2\" /><text x=\"106.0\" y=\"89.0\" font-size=\"20\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">③</text><rect x=\"40.0\" y=\"104.0\" width=\"44.0\" height=\"44.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"2\" /><text x=\"62.0\" y=\"133.0\" font-size=\"20\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">①</text><rect x=\"84.0\" y=\"104.0\" width=\"44.0\" height=\"44.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"2\" /><text x=\"106.0\" y=\"133.0\" font-size=\"20\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">③</text><text x=\"150\" y=\"44.0\" font-size=\"17\" text-anchor=\"start\" fill=\"#c0392b\" font-weight=\"bold\">3</text><text x=\"150\" y=\"88.0\" font-size=\"17\" text-anchor=\"start\" fill=\"#c0392b\" font-weight=\"bold\">1＋3＝4</text><text x=\"150\" y=\"132.0\" font-size=\"17\" text-anchor=\"start\" fill=\"#c0392b\" font-weight=\"bold\">1＋3＝4</text><text x=\"238\" y=\"44\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">① ＝ 2×2×3.14×2</text><text x=\"262\" y=\"66\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">＝ 8×3.14</text><text x=\"238\" y=\"100\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">③ ＝ ①の3つ分</text><text x=\"238\" y=\"136\" font-size=\"18\" text-anchor=\"start\" fill=\"#1c7a3e\" font-weight=\"bold\">合計 ⑪</text><text x=\"188\" y=\"192\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1c7a3e\" font-weight=\"bold\">11 × 8×3.14 ＝ 88×3.14</text></svg>", "fields": [{"lab": "", "unit": "cm³", "a": 276.32, "mine": []}]}, {"id": "M5-2", "sec": "算数②　速さと図形", "dno": 5, "sno": 2, "lead": "図形と、くり返しの問題です。円周率は3.14とします。", "ten": 7, "type": "num", "bunya": "算数②　速さと図形　直方体を2回切る", "moto": "冬期04算数 3(6) 立方体を2回切る", "prob": "図の直方体を、A、C、Fを通る平面で切ります。次に、点Gをふくむ立体を、D、F、Hを通る平面で切ります。このとき、点Gをふくむ立体の体積は何cm³ですか。", "ans": "180cm³", "steps": ["直方体の体積は 6×8×9＝432cm³。", "1回目に切り落とす三角すいは、6×8÷2×9÷3＝72cm³。", "点Gをふくむ立体は 432−72＝360cm³。", "2回目の平面は、点Bの所も通り、もとの直方体を半分にする。切り落とした三角すいも、ACの真ん中を通って半分に分けていた。だから、残りも半分ずつになる。", "360÷2＝180cm³。"], "pink": "角を3つの頂点で切り落とした三角すいは、直方体の[[1/6]]です。432÷6＝72で、たしかめられます。", "next": "「次に」という言葉の前で止まり、1回目の後の体積を、必ず1行書く。", "honban": "立方体を半分にしただけの108とした（前の問題での正しい答えは、切り落とした分をひいて90）", "fig": "<svg class=\"fig\" viewBox=\"0 0 340 218\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"直方体ABCD−EFGH\"><line x1=\"155.6\" y1=\"28.0\" x2=\"110.0\" y2=\"64.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"110.0\" y1=\"64.0\" x2=\"222.0\" y2=\"64.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"222.0\" y1=\"64.0\" x2=\"267.6\" y2=\"28.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"267.6\" y1=\"28.0\" x2=\"155.6\" y2=\"28.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"110.0\" y1=\"64.0\" x2=\"110.0\" y2=\"190.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"222.0\" y1=\"64.0\" x2=\"222.0\" y2=\"190.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"267.6\" y1=\"28.0\" x2=\"267.6\" y2=\"154.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"110.0\" y1=\"190.0\" x2=\"222.0\" y2=\"190.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"222.0\" y1=\"190.0\" x2=\"267.6\" y2=\"154.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"155.6\" y1=\"28.0\" x2=\"155.6\" y2=\"154.0\" stroke=\"#888\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"155.6\" y1=\"154.0\" x2=\"110.0\" y2=\"190.0\" stroke=\"#888\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"155.6\" y1=\"154.0\" x2=\"267.6\" y2=\"154.0\" stroke=\"#888\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><text x=\"151.6\" y=\"22.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">A</text><text x=\"96.0\" y=\"68.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">B</text><text x=\"227.0\" y=\"80.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">C</text><text x=\"271.6\" y=\"24.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">D</text><text x=\"161.6\" y=\"149.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">E</text><text x=\"98.0\" y=\"204.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">F</text><text x=\"224.0\" y=\"207.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">G</text><text x=\"273.6\" y=\"160.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">H</text><text x=\"102\" y=\"140\" font-size=\"15\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">9cm</text><text x=\"166\" y=\"210\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">8cm</text><text x=\"256\" y=\"184\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">6cm</text></svg>", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 264\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"2回切ったようす\"><polygon points=\"63.6,37.0 18.0,73.0 18.0,190.0\" fill=\"#fde3e3\" stroke=\"#c0392b\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"18.0,73.0 122.0,73.0 18.0,190.0\" fill=\"#fde3e3\" stroke=\"#c0392b\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"63.6,37.0 18.0,73.0 122.0,73.0\" fill=\"#fde3e3\" stroke=\"#c0392b\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"63.6\" y1=\"37.0\" x2=\"122.0\" y2=\"73.0\" stroke=\"#c0392b\" stroke-width=\"2.6\" /><line x1=\"122.0\" y1=\"73.0\" x2=\"18.0\" y2=\"190.0\" stroke=\"#c0392b\" stroke-width=\"2.6\" /><line x1=\"63.6\" y1=\"37.0\" x2=\"18.0\" y2=\"190.0\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"63.6\" y1=\"37.0\" x2=\"18.0\" y2=\"73.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"18.0\" y1=\"73.0\" x2=\"122.0\" y2=\"73.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"122.0\" y1=\"73.0\" x2=\"167.6\" y2=\"37.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"167.6\" y1=\"37.0\" x2=\"63.6\" y2=\"37.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"18.0\" y1=\"73.0\" x2=\"18.0\" y2=\"190.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"122.0\" y1=\"73.0\" x2=\"122.0\" y2=\"190.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"167.6\" y1=\"37.0\" x2=\"167.6\" y2=\"154.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"18.0\" y1=\"190.0\" x2=\"122.0\" y2=\"190.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"122.0\" y1=\"190.0\" x2=\"167.6\" y2=\"154.0\" stroke=\"#222\" stroke-width=\"1.8\" /><line x1=\"63.6\" y1=\"37.0\" x2=\"63.6\" y2=\"154.0\" stroke=\"#888\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"63.6\" y1=\"154.0\" x2=\"18.0\" y2=\"190.0\" stroke=\"#888\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"63.6\" y1=\"154.0\" x2=\"167.6\" y2=\"154.0\" stroke=\"#888\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><text x=\"59.599999999999994\" y=\"31.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">A</text><text x=\"4.0\" y=\"77.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">B</text><text x=\"127.0\" y=\"89.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">C</text><text x=\"171.6\" y=\"33.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">D</text><text x=\"69.6\" y=\"149.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">E</text><text x=\"6.0\" y=\"204.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">F</text><text x=\"124.0\" y=\"207.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">G</text><text x=\"173.6\" y=\"160.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">H</text><polygon points=\"272.8,55.0 302.0,73.0 347.6,37.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"302.0,73.0 347.6,37.0 347.6,154.0 302.0,190.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"198.0,190.0 302.0,73.0 302.0,190.0\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"272.8,55.0 302.0,73.0 198.0,190.0\" fill=\"#c9ead5\" stroke=\"#1c7a3e\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"347.6,37.0 347.6,154.0 198.0,190.0 272.8,55.0\" fill=\"none\" stroke=\"#c65d00\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><line x1=\"243.6\" y1=\"37.0\" x2=\"198.0\" y2=\"73.0\" stroke=\"#999\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"198.0\" y1=\"73.0\" x2=\"302.0\" y2=\"73.0\" stroke=\"#999\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"347.6\" y1=\"37.0\" x2=\"243.6\" y2=\"37.0\" stroke=\"#999\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"198.0\" y1=\"73.0\" x2=\"198.0\" y2=\"190.0\" stroke=\"#999\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"243.6\" y1=\"37.0\" x2=\"243.6\" y2=\"154.0\" stroke=\"#888\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"243.6\" y1=\"154.0\" x2=\"198.0\" y2=\"190.0\" stroke=\"#888\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"243.6\" y1=\"154.0\" x2=\"347.6\" y2=\"154.0\" stroke=\"#888\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><text x=\"239.6\" y=\"31.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">A</text><text x=\"184.0\" y=\"77.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">B</text><text x=\"307.0\" y=\"89.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">C</text><text x=\"351.6\" y=\"33.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">D</text><text x=\"249.6\" y=\"149.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">E</text><text x=\"186.0\" y=\"204.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">F</text><text x=\"304.0\" y=\"207.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">G</text><text x=\"353.6\" y=\"160.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">H</text><text x=\"80\" y=\"222\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">① 角を切り落とす</text><text x=\"266\" y=\"222\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1c7a3e\" font-weight=\"bold\">② 残りを2つに分ける</text><text x=\"188\" y=\"252\" font-size=\"17\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">432 − 72 ＝ 360　→　360 ÷ 2 ＝ 180</text></svg>", "fields": [{"lab": "", "unit": "cm³", "a": 180, "mine": [216]}]}, {"id": "M5-3", "sec": "算数②　速さと図形", "dno": 5, "sno": 3, "lead": "図形と、くり返しの問題です。円周率は3.14とします。", "ten": 7, "type": "num", "bunya": "算数②　速さと図形　台形を回した立体の表面積", "moto": "苦手DB 481・698・707 回転体の表面積", "prob": "図の台形を、軸のまわりに1回転させてできる立体の表面積は何cm²ですか。", "ans": "282.6cm²", "steps": ["上と下の円は、3×3＋6×6＝45。（×3.14は、最後にまとめる）", "ななめの辺をのばすと、小さい円すいができる。半径が3：6だから、大きい円すいの母線は 5×2＝10cm、小さい円すいの母線は5cm。", "側面は、母線×半径×3.14 の差。10×6−5×3＝45。", "全部で（45＋45）×3.14＝90×3.14＝282.6cm²。"], "pink": "面は「上・下・側面」の3つです。側面だけ、または円だけで終わると、ちょうど半分の141.3になります。", "next": "計算の前に「上の円・下の円・側面」と3つ書き、出した面から✓をつける。", "honban": "", "fig": "<svg class=\"fig\" viewBox=\"0 0 340 156\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"台形と回転の軸\"><polygon points=\"120.0,30.0 192.0,30.0 264.0,126.0 120.0,126.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"120.0\" y1=\"8.0\" x2=\"120.0\" y2=\"144.0\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"9 4 2 4\"/><text x=\"112\" y=\"20\" font-size=\"15\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">軸</text><text x=\"156.0\" y=\"23\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">3cm</text><text x=\"112\" y=\"83\" font-size=\"15\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">4cm</text><text x=\"192\" y=\"146\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">6cm</text><text x=\"238.0\" y=\"76\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">5cm</text></svg>", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"円すい台の3つの面\"><line x1=\"108.0\" y1=\"12.0\" x2=\"60.0\" y2=\"76.0\" stroke=\"#999\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"108.0\" y1=\"12.0\" x2=\"156.0\" y2=\"76.0\" stroke=\"#999\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><path d=\"M60 76 L12 140 A96 25.0 0 0 0 204 140 L156 76 Z\" fill=\"#dff3e6\" stroke=\"#1c7a3e\" stroke-width=\"2\" /><ellipse cx=\"108\" cy=\"76\" rx=\"48\" ry=\"12.5\" fill=\"#fff3c4\" stroke=\"#c65d00\" stroke-width=\"2\"/><text x=\"108\" y=\"81\" font-size=\"16\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">①</text><text x=\"108\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#1c7a3e\" font-weight=\"bold\">③</text><text x=\"108\" y=\"186\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1f5fbf\" font-weight=\"bold\">②底（うら）</text><text x=\"144.0\" y=\"38\" font-size=\"15\" text-anchor=\"start\" fill=\"#666\">5cm</text><text x=\"156\" y=\"116\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1c7a3e\" font-weight=\"bold\">5cm</text><text x=\"222\" y=\"34\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">① 上の円</text><text x=\"222\" y=\"52\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">3×3</text><text x=\"370\" y=\"44\" font-size=\"18\" text-anchor=\"end\" fill=\"#c65d00\" font-weight=\"bold\">9</text><text x=\"222\" y=\"74\" font-size=\"15\" text-anchor=\"start\" fill=\"#1f5fbf\" font-weight=\"bold\">② 下の円</text><text x=\"222\" y=\"92\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">6×6</text><text x=\"370\" y=\"84\" font-size=\"18\" text-anchor=\"end\" fill=\"#1f5fbf\" font-weight=\"bold\">36</text><text x=\"222\" y=\"114\" font-size=\"15\" text-anchor=\"start\" fill=\"#1c7a3e\" font-weight=\"bold\">③ 側面</text><text x=\"222\" y=\"132\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">10×6−5×3</text><text x=\"370\" y=\"124\" font-size=\"18\" text-anchor=\"end\" fill=\"#1c7a3e\" font-weight=\"bold\">45</text><text x=\"222\" y=\"154\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">合計</text><text x=\"222\" y=\"172\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">×3.14</text><text x=\"370\" y=\"164\" font-size=\"18\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">90</text></svg>", "fields": [{"lab": "", "unit": "cm²", "a": 282.6, "mine": [141.3]}]}, {"id": "M5-4", "sec": "算数②　速さと図形", "dno": 5, "sno": 4, "lead": "図形と、くり返しの問題です。円周率は3.14とします。", "ten": 8, "type": "num", "bunya": "算数②　速さと図形　電球の周期", "moto": "苦手DB 476・701 電球の点めつ", "prob": "電球Aは「20秒ついて10秒消える」、電球Bは「24秒ついて12秒消える」を、くり返します。2つの電球が同時につき始めてから50分間に、もう一度同時につき始めるのは、全部で何回ですか。（はじめの1回は数えません）", "ans": "16回", "steps": ["Aがつき始めるのは30秒ごと、Bがつき始めるのは36秒ごと。", "30と36の最小公倍数は180。180秒＝3分ごとに、同時につき始める。", "50÷3＝16あまり2。", "はじめの1回は数えないので、3分後、6分後、…、48分後の16回。"], "pink": "周期は「ついている時間＋消えている時間」です。20と24の最小公倍数の120で考えると、合いません。", "next": "「はじめの1回」を入れるか入れないかに線を引き、最初と最後の時こくを書いて確かめる。", "honban": "", "fig": "<svg class=\"fig\" viewBox=\"0 0 376 116\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"電球AとBの、ついている時間\"><text x=\"18\" y=\"33\" font-size=\"17\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">A</text><rect x=\"40.0\" y=\"14.0\" width=\"72.0\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><text x=\"76.0\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">20秒</text><rect x=\"148.0\" y=\"14.0\" width=\"72.0\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><text x=\"184.0\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">20秒</text><rect x=\"256.0\" y=\"14.0\" width=\"72.0\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><text x=\"292.0\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">20秒</text><line x1=\"40.0\" y1=\"40.0\" x2=\"364.0\" y2=\"40.0\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"18\" y=\"73\" font-size=\"17\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">B</text><rect x=\"40.0\" y=\"54.0\" width=\"86.4\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><text x=\"83.2\" y=\"72\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">24秒</text><rect x=\"169.6\" y=\"54.0\" width=\"86.4\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><text x=\"212.8\" y=\"72\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">24秒</text><rect x=\"299.2\" y=\"54.0\" width=\"64.8\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><line x1=\"40.0\" y1=\"80.0\" x2=\"364.0\" y2=\"80.0\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"188\" y=\"110\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">黄色の所が、ついている時間</text></svg>", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 146\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"180秒で、つき始めがそろう\"><text x=\"18\" y=\"33\" font-size=\"17\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">A</text><rect x=\"40.0\" y=\"14.0\" width=\"34.0\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"91.0\" y=\"14.0\" width=\"34.0\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"142.0\" y=\"14.0\" width=\"34.0\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"193.0\" y=\"14.0\" width=\"34.0\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"244.0\" y=\"14.0\" width=\"34.0\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"295.0\" y=\"14.0\" width=\"34.0\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"346.0\" y=\"14.0\" width=\"17.0\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><line x1=\"40.0\" y1=\"40.0\" x2=\"363.0\" y2=\"40.0\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"18\" y=\"73\" font-size=\"17\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">B</text><rect x=\"40.0\" y=\"54.0\" width=\"40.8\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"101.2\" y=\"54.0\" width=\"40.8\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"162.4\" y=\"54.0\" width=\"40.8\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"223.6\" y=\"54.0\" width=\"40.8\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"284.8\" y=\"54.0\" width=\"40.8\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"346.0\" y=\"54.0\" width=\"17.0\" height=\"26.0\" fill=\"#fff3c4\" stroke=\"#222\" stroke-width=\"1.3\" /><line x1=\"40.0\" y1=\"80.0\" x2=\"363.0\" y2=\"80.0\" stroke=\"#222\" stroke-width=\"1.2\" /><line x1=\"40.0\" y1=\"6.0\" x2=\"40.0\" y2=\"90.0\" stroke=\"#c0392b\" stroke-width=\"2.4\" /><text x=\"40.0\" y=\"108\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">0秒</text><line x1=\"346.0\" y1=\"6.0\" x2=\"346.0\" y2=\"90.0\" stroke=\"#c0392b\" stroke-width=\"2.4\" /><text x=\"346.0\" y=\"108\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c0392b\" font-weight=\"bold\">180秒</text><text x=\"188\" y=\"134\" font-size=\"16\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">30と36の最小公倍数 180秒＝3分ごと</text></svg>", "fields": [{"lab": "", "unit": "回", "a": 16, "mine": [17]}]}], SECS = ["算数①　数と文章題", "算数②　速さと図形"];
+/* 送り先：1217・1218・1219・1220のアプリと同じ入口・同じ列。1問ごとに表 kekka へ送る。つながらないときは端末にためて送りなおす */
+const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
+const TITLE='1228冬期04算数ふりかえりアプリiPad版';
+const KEY='furi1228s-v1', QUE='furi1228s-que-v1', NK='furi1228s-namae-v1';
+const STU=(()=>{try{return (new URLSearchParams(location.search).get('s')||'YK').replace(/[^0-9A-Za-z_\-]/g,'').slice(0,40)}catch(e){return ''}})();
+let S = {}, que = [];
+try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+try { que = JSON.parse(localStorage.getItem(QUE)) || []; } catch (e) {}
+let namae = ''; try { namae = localStorage.getItem(NK) || ''; } catch (e) {}
+const saveS = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const saveQ = () => { try { localStorage.setItem(QUE, JSON.stringify(que)); } catch (e) {} };
+let sending = false, lastErr = '', fails = 0, curKey = '';
+const online = () => !!(window.google && google.script && google.script.run);
+function upd() {
+  const t = que.length ? `先生にまだ届いていない記録：${que.length}件（自動で送りなおします）` + (lastErr ? `　送れない理由：${lastErr}` : '') : (Object.keys(S).some(k => S[k].done) ? 'ここまでに決めた答えは、すべて先生に届いています。' : '');
+  document.querySelectorAll('.sendst').forEach(e => { e.textContent = t; });
+}
+const keyOf = r => r && r.data ? r.data['受験の番号'] + '-' + r.data['問題の番号'] + '-' + r.data['解いた時刻'] : '';
+const done1 = () => { fails = 0; try { que = JSON.parse(localStorage.getItem(QUE)) || que; } catch (e) {} que = que.filter(x => keyOf(x) !== curKey); saveQ(); sending = false; lastErr = ''; upd(); flush(); };
+const fail1 = m => { sending = false; lastErr = String(m || '').slice(0, 80); upd(); fails++; setTimeout(flush, Math.min(5000 * Math.pow(2, fails - 1), 120000)); };
+function viaRun(r, why) {
+  if (!online()) { fail1(why); return; }
+  google.script.run.withSuccessHandler(done1).withFailureHandler(e => fail1(why + ' / ' + ((e && e.message) || e))).saveRow(r);
+}
+function flush() {
+  if (sending || !que.length) return;
+  sending = true;
+  const r = que[0]; curKey = keyOf(r);
+  let t;
+  const ctl = window.AbortController ? new AbortController() : null;
+  if (ctl) t = setTimeout(() => ctl.abort(), 60000);
+  fetch(EXEC, { method: 'POST', body: JSON.stringify(r), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+    .then(x => x.text()).then(tx => { clearTimeout(t); if (tx.trim() === 'ok') done1(); else viaRun(r, '入口' + tx.replace(/<[^>]*>/g, '').trim().slice(0, 30)); })
+    .catch(e => { clearTimeout(t); viaRun(r, '通信 ' + ((e && e.message) || e)); });
+}
+flush(); setInterval(flush, 15000);
+
+/* 1問ごとの記録。列は 1217算数ふくしゅうアプリ と同じ */
+function enqueue(p, ok, mine, picked) {
+  try { que = JSON.parse(localStorage.getItem(QUE)) || que; } catch (e) {}
+  if (!S.meta) { S.meta = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) }; }
+  const n = P.indexOf(p) + 1;
+  const again = !!(S[p.id] && S[p.id].done);
+  S[p.id] = { done: true, ok: ok };
+  saveS();
+  que.push({
+    app: 'kekka', student: STU,
+    data: {
+      '名前（ひらがな）': namae,
+      'アプリ': TITLE,
+      '解いた時刻': new Date().toLocaleString('ja-JP'),
+      '受験の番号': S.meta.id,
+      '問題の番号': n,
+      '記号': p.id,
+      '分野': p.bunya,
+      'もとの問題': p.moto,
+      '問題': plain(p.prob).slice(0, 60),
+      '1回目／解き直し': again ? '解き直し' : '1回目',
+      '結果': ok ? '○（正解）' : (mine ? '×（前と同じまちがい）' : '×（まちがい）'),
+      '見たヒントの数': 0,
+      'まちがえた回数': ok ? 0 : 1,
+      'ヒントボタンを押した回数': 0,
+      '本人のまちがえた答え': ok && p.type !== 'kijutsu' ? '' : String(picked).slice(0, 90),
+      '正しい答え': plain(p.ans)
+    }
+  });
+  saveQ(); upd(); flush();
+}
+
+const MARK = ['①','②','③','④','⑤','⑥','⑦'];
+/* [[a/b]] を、たての分数（上に分子・下に分母）にする */
+const plain = t => String(t || '').replace(/(\d?)\[\[(\d+)\/(\d+)\]\]/g, (m, w, n, d) => (w ? w + 'と' : '') + n + '/' + d);
+function rich(node, t) {
+  String(t || '').split(/(\{[×○](?:\[\[\d+\/\d+\]\]|[^}])*\}|\[\[\d+\/\d+\]\])/).forEach(part => {
+    if (/^\{[×○]/.test(part)) { const s = document.createElement('span'); const bad = part[1] === '×'; s.className = bad ? 'maru' : 'chk'; rich(s, bad ? part.slice(2, -1) : '✓'); node.appendChild(s); return; }
+    const m = part.match(/^\[\[(\d+)\/(\d+)\]\]$/);
+    if (m) { const f = document.createElement('span'); f.className = 'fr'; const a = document.createElement('span'); a.textContent = m[1]; const b = document.createElement('span'); b.textContent = m[2]; f.appendChild(a); f.appendChild(b); node.appendChild(f); }
+    else if (part) node.appendChild(document.createTextNode(part));
+  });
+  return node;
+}
+let list = [], cur = 0, score = 0, missed = [], orderPick = [];
+const $ = id => document.getElementById(id);
+
+function start(sec){
+  list = sec === 'nokori' ? P.filter(p => !(S[p.id] && S[p.id].done)) : P.filter(p => p.sec === sec);
+  if (sec !== 'nokori') { list.forEach(p => { delete memos[p.id]; }); saveM(); }
+  cur = 0; score = 0; missed = [];
+  $('menu').style.display = 'none'; $('finish').style.display = 'none';
+  $('qcard').style.display = '';
+  render();
+}
+
+const NO = ['①','②','③','④','⑤','⑥','⑦'];
+const QL = { choice: '1つえらびましょう。', multi: '当てはまるものを、すべてえらびましょう。', order: '古い順に、1つずつタップしましょう。', num: '解答らんに、数を書きましょう。', word: '解答らんに書きましょう。', fill: 'それぞれ1つずつえらびましょう。', kijutsu: '解答らんに書きましょう。' };
+let ans = null, locked = false;
+function btn(t, f){ const b = document.createElement('button'); b.type = 'button'; if (t) rich(b, t); b.addEventListener('click', f); return b; }
+function render(){
+  const p = list[cur];
+  locked = false; asked = '';
+  $('pstep').textContent = `${p.sec}　${cur + 1} / ${list.length}`;
+  $('dno').textContent = p.dno; $('lead').innerHTML = ''; rich($('lead'), p.lead);
+  $('prob').innerHTML = ''; rich($('prob'), (p.solo ? '' : `（${p.sno}）`) + p.prob);
+  const t = el('span', 'ten', `　［${p.ten}点］`); $('prob').appendChild(t);
+  $('fig').innerHTML = p.fig || ''; $('figw').style.display = p.fig ? '' : 'none';
+  $('fb').className = 'fb'; $('fb').innerHTML = '';
+  $('next').className = 'next';
+  $('next').textContent = cur < list.length - 1 ? '次へ' : '結果を見る';
+  $('reset').style.display = 'none';
+  $('qline').textContent = p.qline || QL[p.type];
+  const box = $('opts'); box.innerHTML = ''; box.className = 'opts' + (p.type === 'choice' && p.opts.every(o => o.t.length < 14) ? '' : ' one');
+  if (p.type === 'choice') { ans = -1; p.opts.forEach((o, i) => { const b = btn('', () => { ans = i; mark(box, j => j === i); }); b.appendChild(el('span', 'mk', NO[i])); b.appendChild(document.createTextNode(o.t)); box.appendChild(b); }); }
+  if (p.type === 'multi') { ans = []; p.stmts.forEach((o, i) => { const b = btn('', () => { ans = ans.includes(i) ? ans.filter(x => x !== i) : ans.concat(i).sort(); mark(box, j => ans.includes(j)); }); b.appendChild(el('span', 'mk', NO[i])); b.appendChild(document.createTextNode(o.t)); box.appendChild(b); }); }
+  if (p.type === 'order') { ans = []; p.items.forEach((o, i) => { const b = btn(o, () => { if (ans.includes(i)) return; ans.push(i); b.prepend(el('span', 'num', String(ans.length))); $('reset').style.display = 'block'; ready(); }); box.appendChild(b); }); }
+  if (['num', 'word', 'kijutsu', 'fill'].includes(p.type)) {
+    const k = el('div', 'kaitou'); box.appendChild(k);
+    if (p.type === 'num') { ans = p.fields.map(() => ''); p.fields.forEach((f, i) => { const l = el('label', null, f.lab); const n = inp('n', i); n.inputMode = 'decimal'; n.setAttribute('aria-label', f.lab || f.unit); l.appendChild(n); l.appendChild(el('span', null, f.unit)); k.appendChild(l); }); }
+    if (p.type === 'word') { ans = ['']; const l = el('label', null, '答え'); l.appendChild(inp('w', 0)); k.appendChild(l); }
+    if (p.type === 'kijutsu') {
+      ans = ['']; const x = document.createElement('textarea'), c = el('div', 'step', '0字');
+      x.setAttribute('aria-label', '記述の解答らん'); x.addEventListener('input', () => { ans[0] = x.value.replace(/\s/g, ''); c.textContent = `${ans[0].length}字（${p.lim[0]}〜${p.lim[1]}字）`; ready(); });
+      k.appendChild(x); k.appendChild(c);
+    }
+    if (p.type === 'fill') { ans = p.blanks.map(() => -1); p.blanks.forEach((f, i) => { const d = el('div', 'bl'); d.appendChild(el('div', 'stem', f.lab)); const c = el('div', 'chips'); f.opts.forEach((o, j) => c.appendChild(btn(o, () => { ans[i] = j; mark(c, z => z === j); }))); d.appendChild(c); k.appendChild(d); }); }
+  }
+  $('kime').style.display = 'block'; $('kime').textContent = 'この答えに決める'; $('kmsg').textContent = ''; ready();
+  setMemo(p.id);
+  window.scrollTo(0, 0);
+}
+function inp(c, i){ const n = document.createElement('input'); n.className = c; n.autocomplete = 'off'; n.addEventListener('input', () => { ans[i] = n.value.trim(); ready(); }); return n; }
+function mark(box, f){ [...box.querySelectorAll('button')].forEach((b, j) => b.classList.toggle('sel', f(j))); ready(); }
+const half = t => String(t).replace(/[０-９．]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。、,，]/g, '.').replace(/[^\d.\/]/g, '');
+const toN = t => { const h = half(t); return /^(\d+\.?\d*|\.\d+)$/.test(h) ? parseFloat(h) : NaN; };
+const same = (a, b) => Math.abs(a - b) < 1e-6;
+const wd = t => String(t).replace(/[\s「」]/g, '').replace(/[－―‐−-]/g, 'ー');
+function ready(){
+  const p = list[cur]; let r;
+  if (p.type === 'choice') r = ans >= 0;
+  else if (p.type === 'multi') r = ans.length > 0;
+  else if (p.type === 'order') r = ans.length === p.items.length;
+  else if (p.type === 'fill') r = ans.every(x => x >= 0);
+  else if (p.type === 'num') r = ans.every(x => !isNaN(toN(x)));
+  else if (p.type === 'kijutsu') r = ans[0].length >= p.lim[0] && ans[0].length <= p.lim[1];
+  else r = ans.every(x => x);
+  $('kime').disabled = locked || !r;
+}
+function resetOrder(){ render(); }
+let asked = '';
+$('kime').addEventListener('click', () => {
+  if (locked) return;
+  const p = list[cur];
+  if (p.type === 'num' && !memoOf().st.length && asked !== p.id) { asked = p.id; $('kmsg').textContent = 'メモらんが、まだ空です。式や図を書いてたしかめましょう。紙に書いたときは、もう一度「この答えに決める」をおしてください。'; return; }
+  locked = true; $('kmsg').textContent = ''; $('kime').style.display = 'none'; $('reset').style.display = 'none';
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  judge(p);
+});
+function jd(ok, t){ return el('span', 'jd ' + (ok ? 'o' : 'x'), (ok ? '○ ' : '× ') + t); }
+function judge(p){
+  const box = $('opts'), bs = [...box.querySelectorAll('button')]; bs.forEach(b => { b.disabled = true; b.classList.remove('sel'); });
+  let ok = true, mine = false, mei = '';
+  if (p.type === 'choice') {
+    const o = p.opts[ans]; ok = !!o.ok; mine = !!o.mine; mei = o.t;
+    bs.forEach((b, j) => { if (p.opts[j].ok) b.classList.add('right'); if (j === ans) { b.classList.add('picked'); if (!ok) b.classList.add('wrong'); b.appendChild(el('span', 'you', '（きみの答え）')); } });
+  }
+  if (p.type === 'multi') {
+    mei = ans.map(j => p.stmts[j].t.slice(0, 18)).join('／');
+    bs.forEach((b, j) => { const s = p.stmts[j], on = ans.includes(j); if (!!s.ok !== on) ok = false; if (on && s.mine) mine = true; if (!on && s.ok && p.mineomit && s.t.includes(p.mineomit)) mine = true;
+      b.classList.add(s.ok ? 'right' : (on ? 'wrong' : 'plain')); if (on) b.classList.add('picked');
+      b.appendChild(el('span', 'tag2', (s.ok ? '当てはまる。' : '当てはまらない。') + s.why + (!on && s.ok ? '（えらびもれ）' : ''))); });
+  }
+  if (p.type === 'order') { ok = ans.every((v, k) => v === p.order[k]); mei = ans.map(v => p.items[v]).join('→'); bs.forEach((b, i) => { const k = p.order.indexOf(i); b.appendChild(el('span', 'tag2', `正しくは ${k + 1} 番目`)); b.classList.add(ans[k] === i ? 'right' : 'wrong'); }); }
+  if (p.type === 'num') {
+    mei = ans.map((x, i) => (p.fields.length > 1 ? NO[i] : '') + half(x) + p.fields[i].unit).join(' ');
+    box.querySelectorAll('label').forEach((l, i) => { const f = p.fields[i], v = toN(ans[i]), g = same(v, f.a); if (!g) ok = false; if (f.mine.some(m => same(m, v))) mine = true; l.querySelector('input').readOnly = true; l.appendChild(jd(g, g ? '' : `正しくは ${f.a}${f.unit}`)); });
+  }
+  if (p.type === 'word') { const v = wd(ans[0]); ok = p.a.includes(v); mine = p.mine.includes(v); mei = ans[0]; const l = box.querySelector('label'); l.querySelector('input').readOnly = true; l.appendChild(jd(ok, ok ? '' : `正しくは ${p.a[0]}`)); }
+  if (p.type === 'fill') {
+    mei = p.blanks.map((f, i) => f.lab.split(/[ 　（]/)[0] + '＝' + f.opts[ans[i]]).join(' ');
+    box.querySelectorAll('.bl').forEach((d, i) => { const f = p.blanks[i], g = ans[i] === f.a; if (!g) { ok = false; if (ans[i] === f.mine) mine = true; }
+      d.querySelectorAll('button').forEach((b, j) => { if (j === f.a) b.classList.add('right'); if (j === ans[i]) { b.classList.add('picked'); if (!g) b.classList.add('wrong'); } }); });
+  }
+  if (p.type === 'kijutsu') { jiko(p); return; }
+  finishQ(ok, mine, mei);
+}
+/* 記述：手本を見て、自分で採点する */
+function jiko(p){
+  const box = $('opts'); box.querySelector('textarea').readOnly = true;
+  const w = el('div'); w.appendChild(el('div', 'mihon', '手本：' + p.ans));
+  w.appendChild(el('p', 'q', '自分の答えに書けていたものを、すべてタップしましょう。（先生も後で読みます）'));
+  const got = p.points.map(() => false), g = el('div', 'opts one');
+  p.points.forEach((t, i) => { const b = btn(t, () => { got[i] = !got[i]; b.classList.toggle('sel', got[i]); }); g.appendChild(b); });
+  w.appendChild(g);
+  const d = btn('この採点に決める', () => { d.style.display = 'none'; g.querySelectorAll('button').forEach((b, i) => { b.disabled = true; b.classList.remove('sel'); b.classList.add(got[i] ? 'right' : 'plain'); }); const n = got.filter(Boolean).length; finishQ(n === got.length, false, `記述（自己採点${n}/${got.length}）：${ans[0]}`); });
+  d.className = 'kime'; w.appendChild(d); box.appendChild(w);
+}
+
+/* ───── メモらん：書いた線を、横1000の目もりで持つ（向きを変えても同じ形） ───── */
+const MK = 'furi1228s-memo-v1', MW = 1000, MH0 = 640, MHL = 940;   /* たて向き・横向きの、はじめの高さ */
+let memos = {}; try { memos = JSON.parse(localStorage.getItem(MK)) || {}; } catch (e) {}
+const saveM = () => { try { localStorage.setItem(MK, JSON.stringify(memos)); } catch (e) {} };
+let mid = '', tool = 'pen', stroke = null, pid = null, penSeen = false;
+/* 書ける所は、画面全体。線は「いちばん近い部品」(z) を目じるしに、その部品の幅を1000とした目もりで持つ。
+   だから、答え合わせで下がのびても、向きを変えても、書いた線は部品といっしょに動く */
+const cv = $('memo'), ink = $('ink'), mcx = cv.getContext('2d'), icx = ink.getContext('2d');
+const LW = 2.4, ER = 12, TAP = 10;   /* 線の太さ・けしゴムの半径・「おした」と見る動き（どれも画面の点） */
+const OLD = ['memo', 'fig', 'prob', 'fb'];
+let yubi = true, yubiSet = false, down = null, eat = 0, two = null;
+const memoOf = () => { const m = memos[mid] || (memos[mid] = { h: window.innerWidth >= 1000 ? MHL : ((P.find(p => p.id === mid) || {}).type === 'num' ? MH0 : 360), st: [] }); m.st.forEach(s => { if (!s.z) { s.z = OLD[s.f || 0]; delete s.f; } }); if (!m.b) m.b = {}; return m; };
+const opEls = () => [...$('opts').querySelectorAll('button,.stem,label,textarea')];
+function zones(){
+  const a = [['dai', document.querySelector('#qcard .dai')], ['prob', $('prob')], ['memo', cv], ['qline', $('qline')], ['fb', $('fb')]];
+  if ($('figw').style.display !== 'none') a.push(['fig', $('figw')]);
+  opEls().forEach((e, i) => a.push(['o' + i, e]));
+  return a.map(([z, e]) => { const r = e.getBoundingClientRect(); return { z: z, x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }).filter(r => r.w && r.h);
+}
+let Z = {};
+const remap = () => { Z = {}; zones().forEach(r => { Z[r.z] = r; }); };
+function near(x, y){
+  let b = null, bd = 1e9;
+  Object.values(Z).forEach(r => { const d = Math.hypot(Math.max(r.x - x, 0, x - r.x - r.w), Math.max(r.y - y, 0, y - r.y - r.h)); if (d < bd - .5 || (Math.abs(d - bd) <= .5 && b && r.w * r.h < b.w * b.h)) { b = r; bd = d; } });
+  return b;
+}
+/* 字の折り返しが変わると線がずれるので、線のある部品は、書いたときの幅のまま全体を縮める・広げる */
+const BOX = { dai: () => document.querySelector('#qcard .dai'), prob: () => $('prob'), o: () => $('opts'), fb: () => $('fb') };
+const boxOf = z => z[0] === 'o' ? 'o' : z;
+function lay(){
+  const m = memoOf();
+  Object.keys(BOX).forEach(k => {
+    const e = BOX[k](); e.style.width = e.style.zoom = '';
+    if (!m.st.some(s => boxOf(s.z) === k)) return;
+    const w = e.getBoundingClientRect().width, W = m.b[k];
+    if (W && w && Math.abs(W - w) > 1) { e.style.boxSizing = 'border-box'; e.style.width = W + 'px'; e.style.zoom = w / W; }
+  });
+}
+function setMemo(id){ mid = id; const m = memoOf(); m.st = m.st.filter(s => s.z !== 'fb'); down = null; pid = null; stroke = null; setTool('pen'); $('clr').textContent = 'ぜんぶ消す'; document.body.classList.add('kaku'); fit(); }
+let kd = 1, hov = 0;
+function fit(){
+  if (!mid || $('qcard').style.display === 'none') { ink.style.display = 'none'; return; }
+  ink.style.display = '';
+  const d = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = memoOf().h; if (!w) return;
+  lay();
+  cv.style.height = (w * h / MW) + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(w * h / MW * d);
+  document.querySelector('#qcard .memo').classList.toggle('takai', w * h / MW > innerHeight - 170);
+  const W = document.documentElement.clientWidth, H = Math.max(innerHeight, Math.ceil(document.querySelector('.wrap').getBoundingClientRect().bottom + scrollY));
+  kd = Math.min(d, Math.sqrt(15e6 / (W * H)));   /* iPadで1枚に持てる大きさをこえない */
+  ink.style.width = W + 'px'; ink.style.height = H + 'px'; ink.width = Math.floor(W * kd); ink.height = Math.floor(H * kd);
+  draw();
+}
+const col = s => s.c === 'r' ? '#d63031' : '#222';
+function path(cx, s, r){
+  const q = s.p, k = r.w / MW, X = i => r.x + q[i] * k, Y = i => r.y + q[i + 1] * k;
+  cx.strokeStyle = cx.fillStyle = col(s); cx.lineWidth = LW; cx.lineCap = cx.lineJoin = 'round'; cx.beginPath();
+  if (q.length === 2) { cx.arc(X(0), Y(0), LW * .65, 0, 7); cx.fill(); return; }
+  cx.moveTo(X(0), Y(0)); for (let i = 2; i < q.length; i += 2) cx.lineTo(X(i), Y(i)); cx.stroke();
+}
+function draw(){
+  remap();
+  /* メモらん：マス目と、メモらんで書き始めた線（横向きでは、メモらんといっしょに動く） */
+  const m = Z.memo, st = memoOf().st; if (!m) return;
+  const k = cv.width / m.w;
+  mcx.setTransform(k, 0, 0, k, 0, 0); mcx.clearRect(0, 0, m.w, m.h);
+  mcx.lineWidth = 1; mcx.strokeStyle = '#cfd8e2'; mcx.beginPath(); const g = 40 * m.w / MW;
+  for (let x = g; x < m.w; x += g) { mcx.moveTo(x, 0); mcx.lineTo(x, m.h); }
+  for (let y = g; y < m.h; y += g) { mcx.moveTo(0, y); mcx.lineTo(m.w, y); }
+  mcx.stroke();
+  const kx = cv.width / cv.clientWidth; mcx.setTransform(kx, 0, 0, kx, -(m.x + cv.clientLeft) * kx, -(m.y + cv.clientTop) * kx);
+  st.forEach(s => { if (s.z === 'memo') path(mcx, s, m); });
+  /* 画面全体。メモらんの線は、わくの外にはみ出した所だけ */
+  icx.setTransform(kd, 0, 0, kd, 0, 0); icx.clearRect(0, 0, ink.width / kd + 1, ink.height / kd + 1);
+  st.forEach(s => { if (s.z !== 'memo' && Z[s.z]) path(icx, s, Z[s.z]); });
+  icx.save(); icx.beginPath(); icx.rect(0, 0, ink.width / kd, ink.height / kd); icx.rect(m.x, m.y, m.w, m.h); icx.clip('evenodd');
+  st.forEach(s => { if (s.z === 'memo') path(icx, s, m); });
+  icx.restore();
+}
+let raf = 0; const later = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (!stroke && mid && ink.style.display !== 'none') draw(); }); };
+addEventListener('scroll', () => { if (innerWidth >= 1000 && mid && memos[mid] && memos[mid].st.some(s => s.z === 'memo')) later(); }, { passive: true });
+if (window.ResizeObserver) { let hh = 0; new ResizeObserver(() => { const h = document.querySelector('.wrap').offsetHeight; if (h !== hh) { hh = h; requestAnimationFrame(fit); } }).observe(document.querySelector('.wrap')); }
+function setTool(t){ tool = t; document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t)); }
+function segD(x, y, a, b, c, d){ const L = (c - a) ** 2 + (d - b) ** 2, t = L ? Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / L)) : 0; return Math.hypot(x - a - t * (c - a), y - b - t * (d - b)); }
+function rub(x, y){
+  const m = memoOf(), n = m.st.length;
+  m.st = m.st.filter(s => { const r = Z[s.z]; if (!r) return true; const k = r.w / MW, q = s.p.map((v, i) => (i % 2 ? r.y : r.x) + v * k); if (q.length === 2) return Math.hypot(q[0] - x, q[1] - y) > ER; for (let i = 0; i + 3 < q.length; i += 2) if (segD(x, y, q[i], q[i + 1], q[i + 2], q[i + 3]) < ER) return false; return true; });
+  if (m.st.length !== n) draw();
+}
+/* 指で書くか、指で画面を動かすか。ペンを使ったら、自分で切りかえるまでは「動かす」になる */
+function yubiShow(){ $('yubi').classList.toggle('on', yubi && yubiSet); $('yubi').setAttribute('aria-pressed', yubi && yubiSet); }
+function sawPen(){ if (penSeen) return; penSeen = true; if (!yubiSet) yubi = false; yubiShow(); }
+$('yubi').addEventListener('click', () => { yubi = !(yubi && yubiSet); yubiSet = true; yubiShow(); });
+const shown = () => !!mid && $('qcard').style.display !== 'none';
+const free = t => !t || !t.closest || !!t.closest('.mbar,input,textarea');           /* ここは、ふつうの動き */
+const canTouch = t => yubi && (yubiSet || !!(t.closest && t.closest('#memo,#figw,#probw')));
+const push = (x, y) => { const r = Z[stroke.z], k = MW / r.w; stroke.p.push(+((x - r.x) * k).toFixed(1), +((y - r.y) * k).toFixed(1)); };
+function begin(){
+  const r = near(down.x, down.y); if (!r) return;
+  const m = memoOf(), b = boxOf(r.z);
+  if (BOX[b] && !m.st.some(s => boxOf(s.z) === b)) m.b[b] = BOX[b]().getBoundingClientRect().width;
+  stroke = { c: tool === 'red' ? 'r' : 'k', z: r.z, p: [] }; push(down.x, down.y);
+  icx.setTransform(kd, 0, 0, kd, 0, 0); if (!down.btn) path(icx, stroke, r);
+}
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'pen') sawPen();
+  if (!shown() || free(e.target) || pid !== null || e.button > 0) return;
+  if (e.pointerType === 'touch' && !canTouch(e.target)) return;   /* ペンを使う子の、手のひらは書かない */
+  e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  pid = e.pointerId; try { document.documentElement.setPointerCapture(pid); } catch (x) {}
+  remap(); down = { x: e.pageX, y: e.pageY, lx: e.pageX, ly: e.pageY, btn: e.target.closest('button'), far: false };
+  if (!down.btn) { if (tool === 'rub') rub(down.x, down.y); else begin(); }
+}, true);
+document.addEventListener('pointermove', e => {
+  if (e.pointerType === 'pen' && !e.buttons) { document.body.classList.toggle('pen', shown()); clearTimeout(hov); hov = setTimeout(() => document.body.classList.remove('pen'), 300); return; }   /* ペンが近くにある間だけ。残すと、指で画面が動かなくなる */
+  if (e.pointerId !== pid || !down) return; e.preventDefault();
+  const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  (ev.length ? ev : [e]).forEach(v => {
+    const x = v.clientX + scrollX, y = v.clientY + scrollY;
+    if (Math.hypot(x - down.x, y - down.y) > TAP) down.far = true;
+    if (down.btn && !stroke) { (down.pre = down.pre || []).push([x, y]); if (!down.far) return; if (tool !== 'rub') { begin(); if (!stroke) return; const a = down.pre; down.pre = []; a.forEach(([u, w]) => add(u, w)); return; } }
+    if (tool === 'rub') { const n = Math.max(1, Math.ceil(Math.hypot(x - down.lx, y - down.ly) / ER)); for (let i = 1; i <= n; i++) rub(down.lx + (x - down.lx) * i / n, down.ly + (y - down.ly) * i / n); down.lx = x; down.ly = y; return; }   /* 速くこすっても、間がぬけない */
+    if (stroke) add(x, y);
+  });
+}, { capture: true, passive: false });
+function add(x, y){
+  if (Math.hypot(x - down.lx, y - down.ly) < 1.5) return;
+  icx.strokeStyle = col(stroke); icx.lineWidth = LW; icx.lineCap = icx.lineJoin = 'round';
+  icx.beginPath(); icx.moveTo(down.lx, down.ly); icx.lineTo(x, y); icx.stroke(); push(x, y); down.lx = x; down.ly = y;
+}
+const up = e => {
+  if (e.pointerId !== pid || !down) return; const d = down; pid = null; down = null;
+  eat = Date.now() + 400;                                   /* このあとに来る、機械からの「おした」は使わない */
+  if (stroke) { memoOf().st.push(stroke); stroke = null; draw(); }
+  else if (d.btn && !d.far && e.type === 'pointerup') { d.btn.click(); return; }   /* ボタンの上で、ほとんど動かなければ「おした」 */
+  saveM(); $('kmsg').textContent = ''; $('clr').textContent = 'ぜんぶ消す';
+};
+document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true);
+document.addEventListener('click', e => { if (e.isTrusted && e.detail && Date.now() < eat) { eat = 0; e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener('dragstart', e => { if (shown()) e.preventDefault(); });
+/* ペンのときは画面を動かさない。指は、書かないときだけ動かせる。「指でも書く」のときは、2本指で動かす */
+['touchstart', 'touchmove'].forEach(t => document.addEventListener(t, e => {
+  if (!shown() || free(e.target)) return;
+  const k = e.changedTouches[0], pen = k && k.touchType === 'stylus';
+  if (!pen && e.touches.length >= 2 && yubi && yubiSet) {
+    if (stroke || down) { stroke = null; down = null; pid = null; draw(); }
+    const y = (e.touches[0].clientY + e.touches[1].clientY) / 2; if (t === 'touchmove' && two !== null) scrollBy(0, two - y); two = y; if (e.cancelable) e.preventDefault(); return;
+  }
+  if ((pen || pid !== null || two !== null || canTouch(e.target) || e.target === cv) && e.cancelable) e.preventDefault();
+}, { capture: true, passive: false }));
+['touchend', 'touchcancel'].forEach(t => document.addEventListener(t, e => { if (!e.touches.length) two = null; }, true));
+document.querySelectorAll('[data-tool]').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+$('undo').addEventListener('click', () => { memoOf().st.pop(); saveM(); draw(); });
+$('clr').addEventListener('click', () => {
+  if ($('clr').textContent === 'ぜんぶ消す') { if (memoOf().st.length) $('clr').textContent = 'もう一度おすと消えます'; return; }
+  memoOf().st = []; $('clr').textContent = 'ぜんぶ消す'; saveM(); draw();
+});
+$('wide').addEventListener('click', () => { const m = memoOf(); m.h = Math.min(m.h + 320, 1920); saveM(); fit(); });
+window.addEventListener('resize', fit); window.addEventListener('load', fit);
+
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function finishQ(ok, mine, picked){
+  const p = list[cur];
+  if (ok) score++; else missed.push(p);
+  enqueue(p, ok, mine, picked || '');
+  const fb = $('fb'); fb.innerHTML = '';
+  fb.appendChild(el('p', null, ok ? 'あっています。' : (mine ? '前と同じまちがいでした。自分のメモと「正しい考え方」を見くらべて、どこからちがうか赤ペンで印をつけよう。' : 'ちがいます。自分のメモと「正しい考え方」を見くらべて、どこからちがうか赤ペンで印をつけよう。')));
+  if (p.type !== 'kijutsu') fb.appendChild(rich(el('div', 'ansband', '答え：'), p.ans));
+  /* iPad版：間にメモらんが入るので、答え合わせの図は「正しい考え方」のすぐ上に出す */
+  if (p.fig2) { const f2 = el('div', 'fig2'); f2.innerHTML = p.fig2; fb.appendChild(f2); }
+  const bl = el('div', 'box blue'); bl.appendChild(el('b', null, '正しい考え方'));
+  const ol = el('ol');
+  p.steps.forEach((s, k) => { const li = el('li'); li.appendChild(el('span', 'no', String(k + 1))); rich(li, s); ol.appendChild(li); });
+  bl.appendChild(ol); fb.appendChild(bl);
+  const pk = el('div', 'box pink'); pk.appendChild(p.honban ? rich(el('b', null, '前に解いたとき：'), p.honban) : el('b', null, 'ここに注意')); 
+  if (p.shiki) { const w = el('div', 'shiki'); w.appendChild(el('div', 'shl', 'テストの式の、どこでまちがえたか')); p.shiki.forEach(s => w.appendChild(rich(el('div', s.indexOf('正しくは') === 0 ? 'tada' : null), s))); pk.appendChild(w); }
+  rich(pk, p.pink); fb.appendChild(pk);
+  const mz = el('div', 'box mizu'); mz.appendChild(el('b', null, '次はここ')); rich(mz, p.next); fb.appendChild(mz);
+  setTool('red'); fb.className = 'fb on'; $('qline').scrollIntoView({ block: 'start' });
+  $('next').className = 'next on'; fit();
+}
+
+function goNext(){
+  if (cur < list.length - 1) { cur++; render(); return; }
+  $('qcard').style.display = 'none';
+  const f = $('finish'); f.style.display = 'block';
+  const ul = $('missed'), sc = $('score'); ul.innerHTML = ''; sc.innerHTML = '';
+  SECS.forEach(s => {
+    const a = P.filter(p => p.sec === s), d = a.filter(p => S[p.id] && S[p.id].done); if (!d.length) return;
+    const g = d.filter(p => S[p.id].ok), pt = g.reduce((x, p) => x + p.ten, 0);
+    sc.appendChild(el('div', null, `${s}　${pt}点 / 50点（${a.length}問中 ${g.length}問 正解${d.length < a.length ? `、まだの問題 ${a.length - d.length}問` : ''}）`));
+    d.filter(p => !S[p.id].ok).forEach(p => ul.appendChild(el('li', null, `${p.solo ? '' : s}${p.dno}${p.solo ? ' ' : `（${p.sno}）`}${p.bunya.split('　')[1]}：${plain(p.next)}`)));
+  });
+  if (!ul.children.length) ul.appendChild(el('li', null, 'まちがえた問題はありません。'));
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('[data-sec]').forEach(b => b.addEventListener('click', () => start(b.dataset.sec)));
+$('nf').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('nm').value.trim();
+  if (!/^[ぁ-ゖー]{2,20}$/.test(v)) { $('nmsg').textContent = 'ひらがなだけで書いてください。スペース（あき）も入れないでください。'; return; }
+  namae = v; try { localStorage.setItem(NK, namae); } catch (err) {}
+  $('start').style.display = 'none'; $('menu').style.display = 'block'; upd();
+});
+if (namae) $('nm').value = namae;
+upd();
+$('next').addEventListener('click', () => { saveM(); goNext(); if (!shown()) { document.body.classList.remove('kaku', 'pen'); fit(); } });
+$('reset').addEventListener('click', resetOrder);
+$('again').addEventListener('click', () => { $('finish').style.display = 'none'; $('menu').style.display = 'block'; menu(); });
+function menu(){
+  const left = s => P.filter(p => (!s || p.sec === s) && !(S[p.id] && S[p.id].done)).length;
+  document.querySelectorAll('[data-sec]').forEach(b => {
+    const s = b.dataset.sec;
+    if (s === 'nokori') { b.textContent = `つづきから（まだの問題 ${left()}問）`; b.style.display = left() && left() < P.length ? '' : 'none'; return; }
+    const n = P.filter(p => p.sec === s).length;
+    b.textContent = `${s}（${n}問・50点）` + (left(s) === n ? 'をはじめる' : 'を、はじめから解く');
+  });
+}
+menu();
+</script>
+</body>
+</html>
