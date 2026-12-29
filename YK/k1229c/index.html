@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1229入試前日社会ふりかえりアプリ（10問）</title>
+<style>
+body{font-family:"Hiragino Sans","Yu Gothic",sans-serif;margin:0;background:#fbfaf6;color:#222;font-size:18px;line-height:1.6}
+.wrap{max-width:800px;margin:0 auto;padding:14px}
+h1{font-size:21px;margin:4px 0 10px}
+.card{background:#fff;border:2px solid #ddd;border-radius:14px;padding:14px;margin-bottom:12px}
+.step{font-size:15px;color:#666}
+.kata{display:inline-block;font-size:15px;color:#2a7a3a;border:1.5px solid #2a7a3a;border-radius:20px;padding:1px 10px;margin:4px 0}
+.lead{font-size:17px;margin:8px 0 4px}
+.prob{font-size:19px;margin:6px 0 8px;font-weight:bold;background:#eef7ea;border-left:6px solid #2a7a3a;padding:8px 10px;border-radius:6px}
+.fig{width:100%;max-width:460px;display:block;margin:8px auto 10px}
+@media (max-width:480px){.fig{width:calc(100% + 28px);margin:8px -14px 10px;max-width:none}}
+.fig.crop{max-width:100%;height:auto}
+.q{font-weight:bold;margin:10px 0 6px}
+.opts{display:grid;gap:10px}
+button{font-size:17px;padding:12px;border-radius:12px;border:2px solid #888;background:#fff;cursor:pointer;min-height:54px;font-family:inherit;text-align:left;line-height:1.5;color:#222}
+button.wrong{border-color:#c0392b;background:#ffeaea;color:#8a1c12}
+button.right{border-color:#2a9d4a;background:#e6f7ea;color:#17602c;font-weight:bold}
+button.picked{outline:3px solid #c0392b;outline-offset:2px}
+button.right.picked{outline-color:#2a7a3a}
+.num{display:inline-block;min-width:26px;height:26px;border-radius:13px;background:#2a6fd6;color:#fff;text-align:center;font-weight:bold;margin-right:8px;line-height:26px}
+.tag{display:block;font-size:14px;color:#8a1c12;margin-top:4px;font-weight:normal}
+.fb{display:none;margin-top:12px}
+.fb.on{display:block}
+.ansband{background:#fff6cc;border:2px solid #e0b400;border-radius:8px;padding:8px 12px;font-weight:bold;font-size:18px}
+.box{border-radius:8px;padding:8px 12px;margin-top:10px;font-size:16px}
+.box b{display:block;margin-bottom:2px}
+.blue{border:2px solid #2a6fd6;background:#fff}
+.blue ol{margin:4px 0 0 0;padding-left:0;list-style:none}
+.blue li{margin:4px 0;padding-left:28px;position:relative}
+.blue li span.no{position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:11px;background:#2a6fd6;color:#fff;font-size:14px;text-align:center;line-height:22px}
+.pink{background:#fdeef5;border-left:6px solid #c2185b}
+.mizu{background:#e6f6fb;border-left:6px solid #1e9bc4}
+.next{width:100%;margin-top:12px;background:#2a6fd6;color:#fff;border-color:#2a6fd6;display:none;text-align:center}
+.next.on{display:block}
+.small{font-size:15px;padding:8px 12px;min-height:40px;text-align:center}
+.menu{display:grid;gap:10px}
+.menu button{text-align:center;font-weight:bold}
+.res li{margin:4px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+.fig2{margin-top:10px}
+button .fr{font-size:1em}
+.shiki{background:#fff;border:1.5px solid #c2185b;border-radius:8px;padding:8px 10px;margin:6px 0;line-height:2}
+.shl{font-size:14px;color:#777;line-height:1.4}
+.tada{color:#17602c;font-weight:bold}
+.maru{display:inline-block;border:3px solid #d63031;border-radius:999px;padding:0 9px;color:#b71c1c;font-weight:bold;line-height:1.6}
+.chk{color:#1e9e5a;font-weight:bold;margin:0 4px}
+button.right::before{content:"○ "}
+button.wrong::before{content:"× "}
+.made{font-size:13px;color:#888;text-align:right}
+.hon{border:2px dashed #999;border-radius:10px;padding:10px 12px;margin:8px 0 10px;background:#fff;font-size:17px;line-height:1.8}
+.hon u{text-decoration:none;border-bottom:2.5px solid #d9730d}
+.honlab{font-size:14px;color:#777;margin-bottom:2px}
+.kj{font-size:22px;text-align:center}
+.kj .honlab{font-size:15px}
+.kj u{display:inline-block;min-width:2.2em;border:2px solid #d9730d;border-bottom:2px solid #d9730d;text-align:center}
+.dai{border:2px solid #222;padding:8px 12px;margin:8px 0;background:#fff}
+.dai b{display:inline-block;border:2px solid #222;padding:0 9px;margin-right:8px;font-size:1.05em}
+.dai,.prob,.stem{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+.prob{font-weight:normal;background:#fff;border-left:0;padding:4px 2px;white-space:pre-line;line-height:1.75}
+.ten{font-family:sans-serif;font-size:.8em;color:#555;white-space:nowrap}
+.kaitou{border:2px solid #222;padding:10px 12px;display:grid;gap:12px}
+.kaitou label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kaitou input,.kaitou textarea{font:inherit;font-size:22px;border:0;border-bottom:2.5px solid #222;border-radius:0;padding:6px 8px;background:#fffdf3;color:#222}
+.kaitou input.n{width:6em;text-align:right}.kaitou input.w{width:11em}
+.kaitou textarea{width:100%;box-sizing:border-box;border:2px solid #222;min-height:4.2em;line-height:1.6}
+.bl .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
+.bl .chips button{min-height:46px;padding:8px 14px}
+.bl+.bl{border-top:1px solid #bbb;padding-top:10px}
+.jd{font-weight:bold;font-size:.92em}.jd.o{color:#17602c}.jd.x{color:#b71c1c}
+.mk{font-weight:bold;margin-right:6px;color:#2a6fd6}
+.tag2{display:block;font-size:.85em;margin-top:4px;font-weight:normal;color:#333}
+.opts.one{grid-template-columns:1fr !important}
+.pt{display:flex;gap:10px;align-items:flex-start;width:100%}
+.mihon{border:2px solid #e0b400;background:#fff6cc;border-radius:8px;padding:8px 12px;margin:8px 0}
+@media (min-width:700px){body{font-size:20px}.fig{max-width:480px}.opts{grid-template-columns:1fr 1fr}}
+button.sel{border-color:#2a6fd6;background:#e8f0fc;outline:3px solid #2a6fd6;outline-offset:1px}
+.kime{width:100%;margin-top:12px;background:#2a6fd6;color:#fff;border-color:#2a6fd6;text-align:center;font-weight:bold}
+.kime:disabled{background:#d5d9df;border-color:#d5d9df;color:#555}
+#kmsg{color:#c0392b;font-weight:bold;margin:8px 0 0}
+.memo{margin:12px 0}
+.mbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.mbar b{margin-right:auto}
+.mbar button{font-size:16px;padding:6px 10px;min-height:44px}
+#clr{margin-left:10px;color:#a33}
+.you{font-size:.85em;font-weight:normal}
+#nf button{background:#2a6fd6;color:#fff;border-color:#2a6fd6}
+.sendst:empty{display:none}h1{margin:0 0 6px}
+.mbar button.on{background:#222;color:#fff;border-color:#222}
+.mbar button.on[data-tool=red]{background:#d63031;border-color:#d63031}
+#memo{display:block;width:100%;box-sizing:border-box;border:2px solid #888;border-radius:10px;background:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.mbar,.opts{-webkit-user-select:none;user-select:none}
+/* 問題の図・資料の上にも書ける：図と字を、わくの幅に合わせて同じ割合で大きくする（向きを変えても、書いた線がずれない） */
+.figw{position:relative;width:100%;max-width:560px;margin:8px auto 10px;container-type:inline-size}
+.figw>#fig{display:flow-root}
+.figw .fig{width:100%;max-width:none;margin:0}
+.figw .hon{font-size:3.6cqw;margin:0 0 1.5cqw;padding:2.2cqw 2.6cqw;border-width:.4cqw;border-radius:2cqw}
+.figw .honlab{font-size:3cqw}
+#fcv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.figw{-webkit-user-select:none;user-select:none}
+#fhint{text-align:center;font-size:15px;color:#666;margin:0 0 4px}
+/* 横向き：左に問題、右にメモ */
+@media (min-width:1000px){.wrap{max-width:1240px}#start,#menu,#finish{max-width:760px;margin-left:auto;margin-right:auto}#qcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#qcard>.main,#qcard>.after{grid-column:1}#qcard>.memo{grid-column:2;grid-row:1/span 2;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;margin:0}}
+
+/* ───── 画面のどこにでも書ける：1枚の透明な紙(#ink)を、画面全体にかぶせる ───── */
+#ink{position:absolute;left:0;top:0;pointer-events:none;z-index:4}
+#qcard .mbar{position:sticky;top:0;z-index:5;background:#fff;padding:8px 0;margin:0 0 4px;border-bottom:1.5px solid #ddd}
+#fhint{text-align:center;font-size:15px;color:#666;margin:4px 0}
+#qline{scroll-margin-top:76px}
+body.kaku,body.kaku *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.kaku input,body.kaku textarea{-webkit-user-select:text;user-select:text}
+body.kaku .wrap{min-height:100vh;box-sizing:border-box}
+body.kaku #qcard{cursor:crosshair}
+button:disabled{pointer-events:none}
+body.pen,body.pen .wrap{touch-action:none}
+@media (min-width:1000px){#qcard>.mbar,#qcard>#fhint{grid-column:1/-1}#qcard>.memo{grid-row:3/span 2;top:76px;max-height:none;overflow:visible}#qcard>.memo.takai{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>1229入試前日社会ふりかえり</h1>
+  <div id="start" class="card">
+    <p><b>「もし明日が入試なら」</b>という気持ちで解く、社会の10問です。慶應の過去問で点を落とした所と、何度もまちがえた所から選び、数や場面をかえました。50点満点です。</p>
+    <p>まちがえても、解説の「次はここ」を1行おぼえれば大じょうぶです。とちゅうでやめても、つづきから始められます。2つ以上答える問題は、全部合って正解です。</p>
+    <p><b>暗算はしません。</b>問題の下（横向きのときは右）のメモらんに、式や図をかきながら解きましょう。問題の図・表・グラフの上にも、そのまま書きこめます。答えは1問ごとに先生の表へ自動で届きます（メモは、このiPadの中だけにのこります）。</p>
+    <p class="step">これはiPad用です。スマホではなく、iPadで開いてください。</p>
+    <p class="step">はじめに、自分の名前をひらがなで入れてください（先生だけが見ます）。</p>
+    <form id="nf">
+      <input id="nm" placeholder="ひらがなで（例：やまだたろう）" autocomplete="off" aria-label="なまえ（ひらがな）" style="font-size:20px;padding:8px 10px;border:2px solid #888;border-radius:10px;width:100%;box-sizing:border-box">
+      <p id="nmsg" class="step" style="color:#c0392b"></p>
+      <button type="submit" style="width:100%;text-align:center">はじめる</button>
+    </form>
+  </div>
+  <p class="sendst step" id="sendtop"></p>
+  <div id="menu" class="card" style="display:none">
+    <p>答えを入れたら、「この答えに決める」をおします。とちゅうでやめても、つづきから始められます。</p>
+    <div class="menu">
+      <button type="button" data-sec="nokori">つづきから（まだの問題）</button>
+      <button type="button" data-sec="社会"></button>
+    </div>
+  </div>
+  <div class="card" id="qcard" style="display:none">
+    <div class="mbar"><b>ペン</b><button type="button" data-tool="pen">黒ペン</button><button type="button" data-tool="red">赤ペン</button><button type="button" data-tool="rub">けしゴム</button><button type="button" id="yubi" aria-pressed="false">指でも書く</button><button type="button" id="undo">1つもどす</button><button type="button" id="clr">ぜんぶ消す</button></div>
+    <p id="fhint">画面のどこにでも、ペンで書きこめます。</p>
+    <div class="main">
+    <div class="step" id="pstep"></div>
+    <div class="dai"><b id="dno"></b><span id="lead"></span></div>
+    <div id="probw"><p class="prob" id="prob"></p></div>
+    <div class="figw" id="figw"><div id="fig"></div></div>
+    </div>
+    <div class="memo">
+      <canvas id="memo" aria-label="メモらん（指やペンで書く所）"></canvas>
+      <button type="button" class="small" id="wide" style="margin-top:6px">＋ メモらんを下に広げる</button>
+    </div>
+    <div class="after">
+    <p class="q" id="qline"></p>
+    <div class="opts" id="opts"></div>
+    <p id="kmsg" role="alert"></p>
+    <button type="button" class="kime" id="kime">この答えに決める</button>
+    <button type="button" class="small" id="reset" style="display:none;margin-top:8px">ならべ方をやり直す</button>
+    <div class="fb" id="fb"></div>
+    <button type="button" class="next" id="next">次へ</button>
+    </div>
+  </div>
+  <div class="card" id="finish" style="display:none">
+    <p><b id="score"></b></p>
+    <p>まちがえた問題の「次はここ」：</p>
+    <ul class="res" id="missed"></ul>
+    <p class="sendst step"></p>
+    <button type="button" class="next on" id="again">はじめの画面にもどる</button>
+  </div>
+  <p class="made">作成日：2026年12月29日</p>
+</div>
+<canvas id="ink" aria-hidden="true"></canvas>
+<script>
+const P = [{"id": "C1-1", "sec": "社会", "dno": 1, "sno": 1, "lead": "鎌倉時代と江戸時代について答えなさい。", "ten": 5, "type": "fill", "bunya": "社会　鎌倉と江戸", "moto": "苦手DB 574・668・731・495・667・689 江戸・鎌倉", "prob": "㋐〜㋓に当てはまるものを選びなさい。", "ans": "㋐ 領地の石高をふやしてはならない　㋑ 大阪　㋒ てんさい　㋓ 中国から輸入した宋銭", "steps": ["㋐ 武家諸法度は、大名が幕府に逆らう力を持たないようにするきまり。大きな船は、兵や武器を運べるので禁止した。", "㋑ 大阪は「天下の台所」。各地の藩が蔵屋敷を置き、年貢米を売ってお金にかえた。", "㋒ てんさいは砂糖の原料。明治時代に入ってから、北海道でつくられるようになった。", "㋓ 日本では長い間お金をつくらず、宋銭が使われた。寛永通宝は江戸時代、和同開珎は奈良時代の少し前。"], "pink": "「ないもの」を選ぶ問題は、あるものを3つ消すほうが確実です。史料では「五百石以上の船」と書かれます。", "next": "「ない」「正しくない」に大きく×印をつけ、正しい文を1つずつ消していく。", "honban": "武家諸法度は、慶應湘南藤沢2026から3回続けて×。「大きな船の禁止」がぬける", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 368 168\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"武家諸法度の内よう\"><rect x=\"4.0\" y=\"4.0\" width=\"200.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"104.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">武家諸法度にある</text><rect x=\"204.0\" y=\"4.0\" width=\"160.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"284.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ない</text><rect x=\"4.0\" y=\"36.0\" width=\"200.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"104.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">参勤交代をする</text><rect x=\"204.0\" y=\"36.0\" width=\"160.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"284.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">石高をふやすな</text><rect x=\"4.0\" y=\"68.0\" width=\"200.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"104.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">大きな船をつくるな</text><rect x=\"204.0\" y=\"68.0\" width=\"160.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"284.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\"></text><rect x=\"4.0\" y=\"100.0\" width=\"200.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"104.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">城を勝手に直すな</text><rect x=\"204.0\" y=\"100.0\" width=\"160.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"284.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\"></text><rect x=\"4.0\" y=\"132.0\" width=\"200.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"104.0\" y=\"153.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">勝手に結婚するな</text><rect x=\"204.0\" y=\"132.0\" width=\"160.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"284.0\" y=\"153.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\"></text></svg>", "blanks": [{"lab": "㋐ 江戸幕府の武家諸法度に「ない」きまり", "opts": ["大きな船をつくってはならない", "城を許可なく直してはならない", "領地の石高をふやしてはならない", "決められた時期に江戸へ参勤する"], "a": 2, "mine": 0}, {"lab": "㋑ 堂島に米市場が開かれ、全国の米が集まった都市", "opts": ["長崎", "江戸", "京都", "大阪"], "a": 3, "mine": 2}, {"lab": "㋒ 江戸時代には、まだ日本でつくられていなかった作物", "opts": ["綿", "てんさい", "なたね", "ぶどう"], "a": 1, "mine": 3}, {"lab": "㋓ 鎌倉時代の市で、おもに使われたお金", "opts": ["朝廷がつくった和同開珎", "中国から輸入した宋銭", "幕府がつくった寛永通宝"], "a": 1, "mine": -1}], "solo": true}, {"id": "C2-1", "sec": "社会", "dno": 2, "sno": 1, "lead": "明治時代から昭和時代のできごとについて答えなさい。", "ten": 5, "type": "order", "bunya": "社会　明治・大正・昭和の順", "moto": "苦手DB 630・492・493・653・732 明治〜昭和", "prob": "次のできごとを、早い順にならべなさい。", "ans": "西南戦争→五日市の憲法草案→大日本帝国憲法→ポーツマス条約→国際連盟→満州国", "steps": ["武力の反乱（西南戦争）が負けて終わり、言葉でうったえる自由民権運動が広がった。", "民間の憲法草案は、国の憲法ができる前に、「こうしてほしい」と考えたもの。だから1889年より前。", "憲法のあと、日清戦争、日露戦争と進む。ポーツマス条約は日露戦争の条約。", "国際連盟は、第一次世界大戦の反省から生まれた。大正時代。", "満州国は、1931年の満州事変のあと。昭和時代。"], "pink": "大正は1912〜1926年。短いので「第一次世界大戦・米騒動・国際連盟・関東大震災・普通選挙法」とまとめておぼえます。", "next": "余白に「1889 憲法」「1914 第一次大戦」「1931 満州事変」の3本の柱を書き、その間に入れていく。", "honban": "慶應湘南藤沢2022で、五日市の憲法草案の場所がずれた。満州国は「大正」と2回答えた", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 368 232\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"明治から昭和の年表\"><rect x=\"4.0\" y=\"4.0\" width=\"70.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">年</text><rect x=\"74.0\" y=\"4.0\" width=\"290.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"219.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">できごと</text><rect x=\"4.0\" y=\"36.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"57.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">1877</text><rect x=\"74.0\" y=\"36.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"57.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">西南戦争（明治10年）</text><rect x=\"4.0\" y=\"68.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"89.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">1881</text><rect x=\"74.0\" y=\"68.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"89.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">五日市で憲法の草案（明治14年）</text><rect x=\"4.0\" y=\"100.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"121.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">1889</text><rect x=\"74.0\" y=\"100.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"121.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">大日本帝国憲法（明治22年）</text><rect x=\"4.0\" y=\"132.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"153.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">1905</text><rect x=\"74.0\" y=\"132.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"153.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">ポーツマス条約（明治38年）</text><rect x=\"4.0\" y=\"164.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"185.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">1920</text><rect x=\"74.0\" y=\"164.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"185.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">国際連盟に加盟（大正9年）</text><rect x=\"4.0\" y=\"196.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"217.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">1932</text><rect x=\"74.0\" y=\"196.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"217.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">満州国ができる（昭和7年）</text></svg>", "qline": "早い順に、1つずつタップしましょう。", "items": ["日本が国際連盟に加盟した", "大日本帝国憲法が発布された", "満州国がつくられた", "西南戦争が起こった", "ポーツマス条約が結ばれた", "五日市の人びとが、憲法の草案をつくった"], "order": [3, 5, 1, 4, 0, 2], "solo": true}, {"id": "C3-1", "sec": "社会", "dno": 3, "sno": 1, "lead": "太平洋戦争の終わりについて答えなさい。", "ten": 5, "type": "order", "bunya": "社会　1945年の順", "moto": "苦手DB 149・522・523・575・609・733 1945年", "prob": "次の1945年のできごとを、早い順にならべなさい。", "ans": "ドイツの降伏→沖縄戦の終わり→ポツダム宣言→広島→ソ連の宣戦→長崎", "steps": ["先に降伏したのはドイツ（5月）。残った日本に、降伏を求めたのがポツダム宣言（7月）。", "沖縄では、4月にアメリカ軍が本島に上陸し、6月23日ごろに組織的な戦いが終わった。今の「慰霊の日」。", "日本がポツダム宣言をすぐに受け入れず、8月6日に広島、9日に長崎へ原子爆弾が落とされた。", "ソ連の宣戦は、広島と長崎の間の8日。15日に、国民へ終戦が放送された。"], "pink": "「ポツダム宣言を受け入れて戦争が終わった」ので、宣言の発表は8月より前です。", "next": "「5月・6月・7月」と先に3つ書き、ドイツ・沖縄・ポツダムを入れてから、8月をならべる。", "honban": "8月の3つの順は、もう正しくならべられる。前は、5月と7月のできごとを8月の後ろに置いた", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 368 232\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"1945年のできごと\"><rect x=\"4.0\" y=\"4.0\" width=\"70.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">1945</text><rect x=\"74.0\" y=\"4.0\" width=\"290.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"219.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">できごと</text><rect x=\"4.0\" y=\"36.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"57.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">5月</text><rect x=\"74.0\" y=\"36.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"57.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">ドイツが降伏する</text><rect x=\"4.0\" y=\"68.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"89.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">6月</text><rect x=\"74.0\" y=\"68.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"89.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">沖縄での組織的な戦いが終わる</text><rect x=\"4.0\" y=\"100.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"121.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">7月</text><rect x=\"74.0\" y=\"100.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"121.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">ポツダム宣言が発表される</text><rect x=\"4.0\" y=\"132.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"153.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">8月6日</text><rect x=\"74.0\" y=\"132.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"153.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">広島に原子爆弾</text><rect x=\"4.0\" y=\"164.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"185.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">8月8日</text><rect x=\"74.0\" y=\"164.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"185.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">ソ連が日本に宣戦する</text><rect x=\"4.0\" y=\"196.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"217.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">8月9日</text><rect x=\"74.0\" y=\"196.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"217.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">長崎に原子爆弾</text></svg>", "qline": "早い順に、1つずつタップしましょう。", "items": ["長崎に原子爆弾が落とされた", "ポツダム宣言が発表された", "ソ連が日本に宣戦した", "ドイツが連合国に降伏した", "沖縄での、日本軍の組織的な戦いが終わった", "広島に原子爆弾が落とされた"], "order": [3, 4, 1, 5, 2, 0], "solo": true}, {"id": "C4-1", "sec": "社会", "dno": 4, "sno": 1, "lead": "戦後のできごとについて答えなさい。", "ten": 5, "type": "order", "bunya": "社会　戦後の順", "moto": "苦手DB 633・634・797・827・987 戦後", "prob": "次のできごとを、早い順にならべなさい。", "ans": "平和条約→国際連合に加盟→所得倍増計画→日中共同声明→国鉄の民営化→消費税", "steps": ["まず独立（1951年に平和条約を結ぶ）。1956年にソ連と日ソ共同宣言を結び、ソ連が反対しなくなって、国際連合に加盟できた。", "1960年に所得倍増計画。東京オリンピック（1964年）へ向かって、高度経済成長が進む。", "1972年は、沖縄の復帰と日中共同声明の年。次の1973年に石油危機。", "1980年代の終わりに国鉄の民営化。消費税は1989年、平成元年。"], "pink": "所得倍増は「オリンピックの前」、日中共同声明は「沖縄の復帰と同じ年」と、となりのできごととつないでおきます。", "next": "「1951 独立・1964 五輪・1973 石油危機・1989 平成」の4つを書き、その間に入れる。", "honban": "慶應中等部2022で、いちばん古い日中共同声明を3番目とした。平和条約と国際連合も、1回入れかわった", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 368 232\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"戦後の年表\"><rect x=\"4.0\" y=\"4.0\" width=\"70.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">年</text><rect x=\"74.0\" y=\"4.0\" width=\"290.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"219.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">できごと</text><rect x=\"4.0\" y=\"36.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"57.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">1951</text><rect x=\"74.0\" y=\"36.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"57.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">サンフランシスコ平和条約</text><rect x=\"4.0\" y=\"68.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"89.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">1956</text><rect x=\"74.0\" y=\"68.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"89.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">国際連合に加盟</text><rect x=\"4.0\" y=\"100.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"121.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">1960</text><rect x=\"74.0\" y=\"100.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"121.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">所得倍増計画</text><rect x=\"4.0\" y=\"132.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"153.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">1972</text><rect x=\"74.0\" y=\"132.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"153.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">日中共同声明（田中角栄）</text><rect x=\"4.0\" y=\"164.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"185.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">1987</text><rect x=\"74.0\" y=\"164.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"185.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">国鉄がJRになる（中曽根康弘）</text><rect x=\"4.0\" y=\"196.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"217.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">1989</text><rect x=\"74.0\" y=\"196.0\" width=\"290.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"84\" y=\"217.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">消費税3％（竹下登）</text></svg>", "qline": "早い順に、1つずつタップしましょう。", "items": ["消費税が初めて取り入れられた", "日本が国際連合に加盟した", "日中共同声明が発表された", "サンフランシスコ平和条約が結ばれた", "国鉄が民営化され、JRになった", "所得倍増計画が発表された"], "order": [3, 1, 5, 2, 4, 0], "solo": true}, {"id": "C5-1", "sec": "社会", "dno": 5, "sno": 1, "lead": "国会について答えなさい。", "ten": 5, "type": "fill", "bunya": "社会　国会の種類と議決", "moto": "苦手DB 130・527・654・957・997・998・452 国会", "prob": "㋐〜㋔に当てはまるものを選びなさい。", "ans": "㋐ 臨時国会　㋑ 特別国会　㋒ 出席議員の3分の2以上　㋓ 予算　㋔ 総議員の3分の2以上", "steps": ["㋐ 毎年1月に召集するのが通常国会。必要なときに開くのが臨時国会。", "㋑ 総選挙のあとは特別国会。新しい首相を選ぶ。", "㋒ 法律案は自動では決まらない。衆議院で、出席議員の3分の2以上の賛成がいる。", "㋓ 予算は、決まらないと国の仕事が止まる。だから参議院が30日以内に議決しないと、衆議院の議決に決まる。反対のときは、両院協議会を開いてもまとまらなければ、衆議院の議決になる。", "㋔ 憲法は国の最高のきまり。欠席した人もふくめた「総議員」の3分の2以上が、両方の院でいる。"], "pink": "「総議員」を使うのは、憲法改正。いちばん重い決まりだから、いちばんきびしい、とつなげます。", "next": "「自動で決まる＝予算・条約・首相」「総議員＝憲法改正」の2行を、公民の大問の余白に書く。", "honban": "「法律案も自動で決まる」と、冬期04・12/29のアプリで続けて答えた。「総議員」と「出席議員」も逆になる", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 370 168\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"衆議院の優越の表\"><rect x=\"4.0\" y=\"4.0\" width=\"140.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"74.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">決めること</text><rect x=\"144.0\" y=\"4.0\" width=\"222.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"255.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">参議院が反対・議決しないとき</text><rect x=\"4.0\" y=\"36.0\" width=\"140.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"74.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">法律案</text><rect x=\"144.0\" y=\"36.0\" width=\"222.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"255.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">衆議院で、もう一度可決</text><rect x=\"4.0\" y=\"68.0\" width=\"140.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"74.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">予算・条約</text><rect x=\"144.0\" y=\"68.0\" width=\"222.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"255.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">衆議院の議決に（30日）</text><rect x=\"4.0\" y=\"100.0\" width=\"140.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"74.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">首相の指名</text><rect x=\"144.0\" y=\"100.0\" width=\"222.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"255.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">衆議院の議決に（10日）</text><rect x=\"4.0\" y=\"132.0\" width=\"140.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"74.0\" y=\"153.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">憲法改正の発議</text><rect x=\"144.0\" y=\"132.0\" width=\"222.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"255.0\" y=\"153.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">両院が同じ力（優越なし）</text></svg>", "blanks": [{"lab": "㋐ 秋に、内閣が必要と考えて召集した国会", "opts": ["通常国会", "臨時国会", "特別国会"], "a": 1, "mine": 0}, {"lab": "㋑ 総選挙の日から30日以内に召集され、首相の指名を行う国会", "opts": ["特別国会", "臨時国会", "通常国会"], "a": 0, "mine": -1}, {"lab": "㋒ 参議院が否決した法律案を、衆議院がもう一度可決するのに必要な賛成", "opts": ["出席議員の3分の2以上", "出席議員の過半数", "総議員の3分の2以上"], "a": 0, "mine": 2}, {"lab": "㋓ 参議院が受け取ってから30日以内に議決しないとき、衆議院の議決がそのまま国会の議決になるもの", "opts": ["法律案", "憲法改正の発議", "予算"], "a": 2, "mine": 0}, {"lab": "㋔ 憲法改正を発議するのに、衆議院と参議院のそれぞれで必要な賛成", "opts": ["出席議員の3分の2以上", "総議員の過半数", "総議員の3分の2以上"], "a": 2, "mine": 0}], "solo": true}, {"id": "C6-1", "sec": "社会", "dno": 6, "sno": 1, "lead": "国と地方のお金について答えなさい。", "ten": 5, "type": "fill", "bunya": "社会　歳出と歳入", "moto": "苦手DB 172・525・879・955 歳出・歳入のグラフ", "prob": "グラフは、国の2026年度のはじめの予算の歳出です（単位は％）。㋐〜㋔に当てはまるものを選びなさい。", "ans": "㋐ 社会保障関係費　㋑ 国債費　㋒ 防衛関係費　㋓ 地方税　㋔ 国庫支出金", "steps": ["㋐ お年寄りがふえ、年金・医療・介護のお金が最も多い。全体の約3分の1。", "㋑ 国債費は、国の借金を返すお金と利子。全体の約4分の1で、2番目。", "㋒ 防衛関係費は、ここ数年で大きくふえた。公共事業関係費より多くなった。", "㋓ 地方の収入の中心は、住民や会社が納める地方税。", "㋔ 国庫支出金は、学校や道路など使い道が決まっている。地方交付税は、自由に使える。"], "pink": "上から「社会保障・国債・地方交付税」が3つの大きなかたまり。防衛は、その次です。", "next": "グラフを見たら、大きい順に「社・債・地」と書きこんでから、問題を読む。", "honban": "国の歳出のグラフは、11月の慶應中等部の学校別サピオ・慶應湘南藤沢2024・冬期03と、3回×", "fig": "<svg class=\"fig\" viewBox=\"0 0 376 118\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"国の歳出の内わけ（2026年度の当初予算）\"><rect x=\"6.0\" y=\"34.0\" width=\"116.1\" height=\"50.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"64.05799999999999\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ア</text><text x=\"64.05799999999999\" y=\"26\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">31.9</text><rect x=\"122.1\" y=\"34.0\" width=\"93.2\" height=\"50.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"168.708\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">イ</text><text x=\"168.708\" y=\"26\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">25.6</text><rect x=\"215.3\" y=\"34.0\" width=\"62.2\" height=\"50.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"246.42200000000003\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ウ</text><text x=\"246.42200000000003\" y=\"26\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">17.1</text><rect x=\"277.5\" y=\"34.0\" width=\"26.6\" height=\"50.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"290.83000000000004\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">エ</text><rect x=\"304.1\" y=\"34.0\" width=\"18.2\" height=\"50.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"313.21600000000007\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">オ</text><rect x=\"322.3\" y=\"34.0\" width=\"17.8\" height=\"50.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"331.23400000000004\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">カ</text><rect x=\"340.2\" y=\"34.0\" width=\"29.8\" height=\"50.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"6\" y=\"108\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">エ 7.3　オ 5.0　カ 4.9　その他 8.2（％）</text></svg>", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 176\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"国の歳出の内わけ（2026年度の当初予算）\"><rect x=\"6.0\" y=\"34.0\" width=\"116.1\" height=\"50.0\" fill=\"#e3eefb\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"64.05799999999999\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ア</text><text x=\"64.05799999999999\" y=\"26\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">31.9</text><rect x=\"122.1\" y=\"34.0\" width=\"93.2\" height=\"50.0\" fill=\"#fde3e3\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"168.708\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">イ</text><text x=\"168.708\" y=\"26\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">25.6</text><rect x=\"215.3\" y=\"34.0\" width=\"62.2\" height=\"50.0\" fill=\"#dff3e6\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"246.42200000000003\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ウ</text><text x=\"246.42200000000003\" y=\"26\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">17.1</text><rect x=\"277.5\" y=\"34.0\" width=\"26.6\" height=\"50.0\" fill=\"#ffd27a\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"290.83000000000004\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">エ</text><rect x=\"304.1\" y=\"34.0\" width=\"18.2\" height=\"50.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"313.21600000000007\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">オ</text><rect x=\"322.3\" y=\"34.0\" width=\"17.8\" height=\"50.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"331.23400000000004\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">カ</text><rect x=\"340.2\" y=\"34.0\" width=\"29.8\" height=\"50.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.4\" /><text x=\"6\" y=\"108\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">エ 7.3　オ 5.0　カ 4.9　その他 8.2（％）</text><text x=\"6\" y=\"138\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">ア 社会保障</text><text x=\"132\" y=\"138\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">イ 国債費</text><text x=\"258\" y=\"138\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">ウ 地方交付税</text><text x=\"6\" y=\"164\" font-size=\"15\" text-anchor=\"start\" fill=\"#c0392b\" font-weight=\"bold\">エ 防衛</text><text x=\"132\" y=\"164\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">オ 公共事業</text><text x=\"258\" y=\"164\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">カ 教育・科学</text></svg>", "blanks": [{"lab": "㋐ ア（31.9％）に当てはまるもの", "opts": ["社会保障関係費", "防衛関係費", "国債費"], "a": 0, "mine": -1}, {"lab": "㋑ イ（25.6％）に当てはまるもの", "opts": ["国債費", "地方交付税交付金など", "社会保障関係費"], "a": 0, "mine": -1}, {"lab": "㋒ エ（7.3％）に当てはまり、2010年度とくらべて大きくふえたもの", "opts": ["防衛関係費", "国債費", "公共事業関係費"], "a": 0, "mine": 2}, {"lab": "㋓ 都道府県や市町村の歳入を全国で合わせたとき、最も多いもの", "opts": ["国庫支出金", "地方税", "地方債"], "a": 1, "mine": -1}, {"lab": "㋔ 国から地方へわたされ、使い道が決められているお金", "opts": ["国庫支出金", "地方交付税交付金"], "a": 0, "mine": 1}], "solo": true}, {"id": "C7-1", "sec": "社会", "dno": 7, "sno": 1, "lead": "お金と景気について答えなさい。", "ten": 5, "type": "fill", "bunya": "社会　円高・円安と景気", "moto": "苦手DB 334・455・693・694・734 為替と景気", "prob": "㋐〜㋔に当てはまるものを選びなさい。", "ans": "㋐ 円高　㋑ 安くなりやすい　㋒ ドルを売って円を買う（介入）　㋓ インフレーション　㋔ へらす", "steps": ["㋐ 1ドルを手に入れるのに、前は150円、今は140円ですむ。円の力が強くなったので円高。", "㋑ 外国の1ドルの品物が、150円から140円になる。", "㋒ 円を買う人がふえれば、円の価値が上がる。だから、持っているドルを売って円を買う。", "㋓ 「インフレ」は、ふくらむという意味。値段がふくらむ。", "㋔ 景気が熱くなりすぎたら、仕事とお金をへらして、さます。"], "pink": "安くなったのは、円ではなくドルです。「1ドルの値段が下がった→円の価値が上がった」と読みます。", "next": "「1ドル＝□円」を、「1ドルという品物のねだん」と言いかえて、余白に書く。", "honban": "「100円から80円へ、数字が小さくなったので円安」と、3回続けて答えた。値段が上がるのを「デフレ」とした", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 382 168\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"円高と円安の表\"><rect x=\"4.0\" y=\"4.0\" width=\"70.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\"></text><rect x=\"74.0\" y=\"4.0\" width=\"152.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"150.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">円高</text><rect x=\"226.0\" y=\"4.0\" width=\"152.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"302.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">円安</text><rect x=\"4.0\" y=\"36.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">1ドルは</text><rect x=\"74.0\" y=\"36.0\" width=\"152.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"150.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">安く（150→140円）</text><rect x=\"226.0\" y=\"36.0\" width=\"152.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"302.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">高く（140→150円）</text><rect x=\"4.0\" y=\"68.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">輸入品</text><rect x=\"74.0\" y=\"68.0\" width=\"152.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"150.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">安くなる</text><rect x=\"226.0\" y=\"68.0\" width=\"152.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"302.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">高くなる</text><rect x=\"4.0\" y=\"100.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">輸出</text><rect x=\"74.0\" y=\"100.0\" width=\"152.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"150.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">不利</text><rect x=\"226.0\" y=\"100.0\" width=\"152.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"302.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">有利</text><rect x=\"4.0\" y=\"132.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"153.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">海外旅行</text><rect x=\"74.0\" y=\"132.0\" width=\"152.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"150.0\" y=\"153.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">行きやすい</text><rect x=\"226.0\" y=\"132.0\" width=\"152.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"302.0\" y=\"153.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">行きにくい</text></svg>", "blanks": [{"lab": "㋐ 1ドル＝150円が、1ドル＝140円になる動き", "opts": ["円高", "円安"], "a": 0, "mine": 1}, {"lab": "㋑ ㋐のとき、日本で買う輸入品の値段は", "opts": ["安くなりやすい", "高くなりやすい"], "a": 0, "mine": -1}, {"lab": "㋒ 円安が進みすぎたとき、政府と日本銀行が行うこと", "opts": ["金利をゼロにする", "円を売ってドルを買う（介入）", "ドルを売って円を買う（介入）"], "a": 2, "mine": 0}, {"lab": "㋓ 好景気などで、物の値段が上がり続けること", "opts": ["インフレーション", "デフレーション"], "a": 0, "mine": 1}, {"lab": "㋔ 景気がよくなりすぎたとき、政府は公共事業を", "opts": ["へらす", "ふやす"], "a": 0, "mine": 1}], "solo": true}, {"id": "C8-1", "sec": "社会", "dno": 8, "sno": 1, "lead": "日本の自然と気候について答えなさい。", "ten": 5, "type": "fill", "bunya": "社会　関東の自然と雨温図", "moto": "苦手DB 636〜640・253・784・823 関東の自然／瀬戸内の雨温図", "prob": "図は、長野市・高松市・金沢市のどれかの雨温図です。㋐〜㋔に当てはまるものを選びなさい。", "ans": "㋐ イ　㋑ 沖を黒潮（日本海流）が流れているから　㋒ 低地　㋓ からっ風　㋔ しもばしら", "steps": ["㋐ まず雨。1年を通して少ないのはアとイ。次に1月の気温。約0度のアは内陸の長野市、約6度のイが高松市。冬に多いウは、日本海側の金沢市。", "㋑ 黒潮は、南から来るあたたかい海流。", "㋒ 川が運んだ土砂がたまった、低くて平らな土地。埋立地は、海をうめてつくった土地。", "㋓ 日本海側に雪を降らせたあとの、かわいた風。群馬県では「赤城おろし」ともよぶ。", "㋔ 関東ロームは火山灰の赤土で、水をふくみやすい。中の水がこおって、柱のようにのびる。"], "pink": "瀬戸内と内陸は、どちらも雨が少ない気候です。決め手は、1月の気温です。", "next": "雨温図は、①冬の雨 ②年の雨 ③1月の気温の順に、1つずつ○をつけて見る。", "honban": "瀬戸内の雨温図は12月に4回×。慶應中等部2022では、関東の自然の問題に5問の×が集まった", "fig": "<svg class=\"fig\" viewBox=\"0 0 376 208\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"3つの市の雨温図（1991〜2020年の平均。下の数字は月）\"><text x=\"76.0\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ア</text><rect x=\"34.0\" y=\"28.0\" width=\"84.0\" height=\"130.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"34.8\" y=\"136.5\" width=\"5.4\" height=\"21.5\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"41.8\" y=\"138.7\" width=\"5.4\" height=\"19.3\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"48.8\" y=\"134.3\" width=\"5.4\" height=\"23.7\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"55.8\" y=\"135.6\" width=\"5.4\" height=\"22.4\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"62.8\" y=\"130.7\" width=\"5.4\" height=\"27.3\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"69.8\" y=\"116.2\" width=\"5.4\" height=\"41.8\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"76.8\" y=\"103.8\" width=\"5.4\" height=\"54.2\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"83.8\" y=\"114.0\" width=\"5.4\" height=\"44.0\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"90.8\" y=\"108.6\" width=\"5.4\" height=\"49.4\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"97.8\" y=\"118.5\" width=\"5.4\" height=\"39.5\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"104.8\" y=\"140.5\" width=\"5.4\" height=\"17.5\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"111.8\" y=\"138.5\" width=\"5.4\" height=\"19.5\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><line x1=\"34.0\" y1=\"118.6\" x2=\"118.0\" y2=\"118.6\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"34.0\" y1=\"79.2\" x2=\"118.0\" y2=\"79.2\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"34.0\" y1=\"39.8\" x2=\"118.0\" y2=\"39.8\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"34.0\" y1=\"140.9\" x2=\"118.0\" y2=\"140.9\" stroke=\"#c0392b\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><path d=\"M37.5 142.3 L44.5 139.5 L51.5 126.2 L58.5 104.6 L65.5 84.8 L72.5 71.1 L79.5 57.8 L86.5 54.0 L93.5 69.1 L100.5 91.6 L107.5 113.9 L114.5 133.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.4\" /><text x=\"31\" y=\"145.89473684210526\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">0</text><line x1=\"34.0\" y1=\"140.9\" x2=\"41.0\" y2=\"140.9\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"31\" y=\"111.68421052631578\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">10</text><line x1=\"34.0\" y1=\"106.7\" x2=\"41.0\" y2=\"106.7\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"31\" y=\"77.47368421052632\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">20</text><line x1=\"34.0\" y1=\"72.5\" x2=\"41.0\" y2=\"72.5\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"37.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">1</text><text x=\"79.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">7</text><text x=\"114.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">12</text><text x=\"197.0\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">イ</text><rect x=\"155.0\" y=\"28.0\" width=\"84.0\" height=\"130.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"155.8\" y=\"142.5\" width=\"5.4\" height=\"15.5\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"162.8\" y=\"140.0\" width=\"5.4\" height=\"18.0\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"169.8\" y=\"125.9\" width=\"5.4\" height=\"32.1\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"176.8\" y=\"128.6\" width=\"5.4\" height=\"29.4\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"183.8\" y=\"118.3\" width=\"5.4\" height=\"39.7\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"190.8\" y=\"97.7\" width=\"5.4\" height=\"60.3\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"197.8\" y=\"95.0\" width=\"5.4\" height=\"63.0\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"204.8\" y=\"116.2\" width=\"5.4\" height=\"41.8\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"211.8\" y=\"92.1\" width=\"5.4\" height=\"65.9\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"218.8\" y=\"110.7\" width=\"5.4\" height=\"47.3\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"225.8\" y=\"136.3\" width=\"5.4\" height=\"21.7\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"232.8\" y=\"139.6\" width=\"5.4\" height=\"18.4\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><line x1=\"155.0\" y1=\"118.6\" x2=\"239.0\" y2=\"118.6\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"155.0\" y1=\"79.2\" x2=\"239.0\" y2=\"79.2\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"155.0\" y1=\"39.8\" x2=\"239.0\" y2=\"39.8\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"155.0\" y1=\"140.9\" x2=\"239.0\" y2=\"140.9\" stroke=\"#c0392b\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><path d=\"M158.5 120.7 L165.5 119.3 L172.5 108.7 L179.5 90.6 L186.5 73.2 L193.5 61.2 L200.5 46.8 L207.5 43.1 L214.5 56.4 L221.5 75.9 L228.5 95.7 L235.5 113.2\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.4\" /><text x=\"152\" y=\"145.89473684210526\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">0</text><line x1=\"155.0\" y1=\"140.9\" x2=\"162.0\" y2=\"140.9\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"152\" y=\"111.68421052631578\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">10</text><line x1=\"155.0\" y1=\"106.7\" x2=\"162.0\" y2=\"106.7\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"152\" y=\"77.47368421052632\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">20</text><line x1=\"155.0\" y1=\"72.5\" x2=\"162.0\" y2=\"72.5\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"158.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">1</text><text x=\"200.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">7</text><text x=\"235.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">12</text><text x=\"318.0\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ウ</text><rect x=\"276.0\" y=\"28.0\" width=\"84.0\" height=\"130.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"276.8\" y=\"57.2\" width=\"5.4\" height=\"100.8\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"283.8\" y=\"93.9\" width=\"5.4\" height=\"64.1\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"290.8\" y=\"96.1\" width=\"5.4\" height=\"61.9\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"297.8\" y=\"101.3\" width=\"5.4\" height=\"56.7\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"304.8\" y=\"103.6\" width=\"5.4\" height=\"54.4\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"311.8\" y=\"90.9\" width=\"5.4\" height=\"67.1\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"318.8\" y=\"66.1\" width=\"5.4\" height=\"91.9\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"325.8\" y=\"87.4\" width=\"5.4\" height=\"70.6\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"332.8\" y=\"66.6\" width=\"5.4\" height=\"91.4\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"339.8\" y=\"88.2\" width=\"5.4\" height=\"69.8\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"346.8\" y=\"59.2\" width=\"5.4\" height=\"98.8\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"353.8\" y=\"39.4\" width=\"5.4\" height=\"118.6\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><line x1=\"276.0\" y1=\"118.6\" x2=\"360.0\" y2=\"118.6\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"276.0\" y1=\"79.2\" x2=\"360.0\" y2=\"79.2\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"276.0\" y1=\"39.8\" x2=\"360.0\" y2=\"39.8\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"276.0\" y1=\"140.9\" x2=\"360.0\" y2=\"140.9\" stroke=\"#c0392b\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><path d=\"M279.5 127.2 L286.5 126.5 L293.5 115.9 L300.5 97.8 L307.5 80.3 L314.5 67.0 L321.5 52.6 L328.5 47.5 L335.5 61.5 L342.5 80.7 L349.5 100.2 L356.5 117.6\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.4\" /><text x=\"273\" y=\"145.89473684210526\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">0</text><line x1=\"276.0\" y1=\"140.9\" x2=\"283.0\" y2=\"140.9\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"273\" y=\"111.68421052631578\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">10</text><line x1=\"276.0\" y1=\"106.7\" x2=\"283.0\" y2=\"106.7\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"273\" y=\"77.47368421052632\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">20</text><line x1=\"276.0\" y1=\"72.5\" x2=\"283.0\" y2=\"72.5\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"279.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">1</text><text x=\"321.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">7</text><text x=\"356.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">12</text><text x=\"188\" y=\"198\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">赤＝左の目もり（℃）　青＝降水量（点線100mm）</text></svg>", "fig2": "<svg class=\"fig\" viewBox=\"0 0 376 224\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"3つの市の雨温図（1991〜2020年の平均。下の数字は月）\"><text x=\"76.0\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ア 長野</text><rect x=\"34.0\" y=\"28.0\" width=\"84.0\" height=\"130.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"34.8\" y=\"136.5\" width=\"5.4\" height=\"21.5\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"41.8\" y=\"138.7\" width=\"5.4\" height=\"19.3\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"48.8\" y=\"134.3\" width=\"5.4\" height=\"23.7\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"55.8\" y=\"135.6\" width=\"5.4\" height=\"22.4\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"62.8\" y=\"130.7\" width=\"5.4\" height=\"27.3\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"69.8\" y=\"116.2\" width=\"5.4\" height=\"41.8\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"76.8\" y=\"103.8\" width=\"5.4\" height=\"54.2\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"83.8\" y=\"114.0\" width=\"5.4\" height=\"44.0\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"90.8\" y=\"108.6\" width=\"5.4\" height=\"49.4\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"97.8\" y=\"118.5\" width=\"5.4\" height=\"39.5\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"104.8\" y=\"140.5\" width=\"5.4\" height=\"17.5\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"111.8\" y=\"138.5\" width=\"5.4\" height=\"19.5\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><line x1=\"34.0\" y1=\"118.6\" x2=\"118.0\" y2=\"118.6\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"34.0\" y1=\"79.2\" x2=\"118.0\" y2=\"79.2\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"34.0\" y1=\"39.8\" x2=\"118.0\" y2=\"39.8\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"34.0\" y1=\"140.9\" x2=\"118.0\" y2=\"140.9\" stroke=\"#c0392b\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><path d=\"M37.5 142.3 L44.5 139.5 L51.5 126.2 L58.5 104.6 L65.5 84.8 L72.5 71.1 L79.5 57.8 L86.5 54.0 L93.5 69.1 L100.5 91.6 L107.5 113.9 L114.5 133.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.4\" /><text x=\"31\" y=\"145.89473684210526\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">0</text><line x1=\"34.0\" y1=\"140.9\" x2=\"41.0\" y2=\"140.9\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"31\" y=\"111.68421052631578\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">10</text><line x1=\"34.0\" y1=\"106.7\" x2=\"41.0\" y2=\"106.7\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"31\" y=\"77.47368421052632\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">20</text><line x1=\"34.0\" y1=\"72.5\" x2=\"41.0\" y2=\"72.5\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"37.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">1</text><text x=\"79.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">7</text><text x=\"114.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">12</text><circle cx=\"37.5\" cy=\"142.3\" r=\"7\" fill=\"none\" stroke=\"#c65d00\" stroke-width=\"2.6\"/><text x=\"76.0\" y=\"198\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">1月は約0度</text><text x=\"76.0\" y=\"218\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">雨は少ない</text><text x=\"197.0\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">イ 高松</text><rect x=\"155.0\" y=\"28.0\" width=\"84.0\" height=\"130.0\" fill=\"#fff\" stroke=\"#c65d00\" stroke-width=\"2.6\" /><rect x=\"155.8\" y=\"142.5\" width=\"5.4\" height=\"15.5\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"162.8\" y=\"140.0\" width=\"5.4\" height=\"18.0\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"169.8\" y=\"125.9\" width=\"5.4\" height=\"32.1\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"176.8\" y=\"128.6\" width=\"5.4\" height=\"29.4\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"183.8\" y=\"118.3\" width=\"5.4\" height=\"39.7\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"190.8\" y=\"97.7\" width=\"5.4\" height=\"60.3\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"197.8\" y=\"95.0\" width=\"5.4\" height=\"63.0\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"204.8\" y=\"116.2\" width=\"5.4\" height=\"41.8\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"211.8\" y=\"92.1\" width=\"5.4\" height=\"65.9\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"218.8\" y=\"110.7\" width=\"5.4\" height=\"47.3\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"225.8\" y=\"136.3\" width=\"5.4\" height=\"21.7\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"232.8\" y=\"139.6\" width=\"5.4\" height=\"18.4\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><line x1=\"155.0\" y1=\"118.6\" x2=\"239.0\" y2=\"118.6\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"155.0\" y1=\"79.2\" x2=\"239.0\" y2=\"79.2\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"155.0\" y1=\"39.8\" x2=\"239.0\" y2=\"39.8\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"155.0\" y1=\"140.9\" x2=\"239.0\" y2=\"140.9\" stroke=\"#c0392b\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><path d=\"M158.5 120.7 L165.5 119.3 L172.5 108.7 L179.5 90.6 L186.5 73.2 L193.5 61.2 L200.5 46.8 L207.5 43.1 L214.5 56.4 L221.5 75.9 L228.5 95.7 L235.5 113.2\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.4\" /><text x=\"152\" y=\"145.89473684210526\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">0</text><line x1=\"155.0\" y1=\"140.9\" x2=\"162.0\" y2=\"140.9\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"152\" y=\"111.68421052631578\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">10</text><line x1=\"155.0\" y1=\"106.7\" x2=\"162.0\" y2=\"106.7\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"152\" y=\"77.47368421052632\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">20</text><line x1=\"155.0\" y1=\"72.5\" x2=\"162.0\" y2=\"72.5\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"158.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">1</text><text x=\"200.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">7</text><text x=\"235.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">12</text><circle cx=\"158.5\" cy=\"120.7\" r=\"7\" fill=\"none\" stroke=\"#c65d00\" stroke-width=\"2.6\"/><text x=\"197.0\" y=\"198\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">1月は約6度</text><text x=\"197.0\" y=\"218\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">雨は少ない</text><text x=\"318.0\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ウ 金沢</text><rect x=\"276.0\" y=\"28.0\" width=\"84.0\" height=\"130.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.3\" /><rect x=\"276.8\" y=\"57.2\" width=\"5.4\" height=\"100.8\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"283.8\" y=\"93.9\" width=\"5.4\" height=\"64.1\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"290.8\" y=\"96.1\" width=\"5.4\" height=\"61.9\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"297.8\" y=\"101.3\" width=\"5.4\" height=\"56.7\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"304.8\" y=\"103.6\" width=\"5.4\" height=\"54.4\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"311.8\" y=\"90.9\" width=\"5.4\" height=\"67.1\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"318.8\" y=\"66.1\" width=\"5.4\" height=\"91.9\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"325.8\" y=\"87.4\" width=\"5.4\" height=\"70.6\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"332.8\" y=\"66.6\" width=\"5.4\" height=\"91.4\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"339.8\" y=\"88.2\" width=\"5.4\" height=\"69.8\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"346.8\" y=\"59.2\" width=\"5.4\" height=\"98.8\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><rect x=\"353.8\" y=\"39.4\" width=\"5.4\" height=\"118.6\" fill=\"#b9d6f0\" stroke=\"#1f5fbf\" stroke-width=\"0.7\" /><line x1=\"276.0\" y1=\"118.6\" x2=\"360.0\" y2=\"118.6\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"276.0\" y1=\"79.2\" x2=\"360.0\" y2=\"79.2\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"276.0\" y1=\"39.8\" x2=\"360.0\" y2=\"39.8\" stroke=\"#999\" stroke-width=\"0.8\" stroke-dasharray=\"2 3\"/><line x1=\"276.0\" y1=\"140.9\" x2=\"360.0\" y2=\"140.9\" stroke=\"#c0392b\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><path d=\"M279.5 127.2 L286.5 126.5 L293.5 115.9 L300.5 97.8 L307.5 80.3 L314.5 67.0 L321.5 52.6 L328.5 47.5 L335.5 61.5 L342.5 80.7 L349.5 100.2 L356.5 117.6\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.4\" /><text x=\"273\" y=\"145.89473684210526\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">0</text><line x1=\"276.0\" y1=\"140.9\" x2=\"283.0\" y2=\"140.9\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"273\" y=\"111.68421052631578\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">10</text><line x1=\"276.0\" y1=\"106.7\" x2=\"283.0\" y2=\"106.7\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"273\" y=\"77.47368421052632\" font-size=\"15\" text-anchor=\"end\" fill=\"#c0392b\">20</text><line x1=\"276.0\" y1=\"72.5\" x2=\"283.0\" y2=\"72.5\" stroke=\"#c0392b\" stroke-width=\"2\" /><text x=\"279.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">1</text><text x=\"321.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">7</text><text x=\"356.5\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">12</text><circle cx=\"279.5\" cy=\"127.2\" r=\"7\" fill=\"none\" stroke=\"#c65d00\" stroke-width=\"2.6\"/><text x=\"318.0\" y=\"198\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">冬に多い</text><text x=\"318.0\" y=\"218\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\"></text></svg>", "blanks": [{"lab": "㋐ 瀬戸内にある高松市の雨温図", "opts": ["ア", "イ", "ウ"], "a": 1, "mine": 0, "fix": true}, {"lab": "㋑ 千葉県や神奈川県の南の海ぞいが、冬でもあたたかいおもな理由", "opts": ["沖を親潮（千島海流）が流れているから", "沖を黒潮（日本海流）が流れているから", "冬に北西の季節風がふくから"], "a": 1, "mine": 2}, {"lab": "㋒ 東京都の東部などで、川の流れにそって広がる土地", "opts": ["低地", "埋立地", "台地"], "a": 0, "mine": 1}, {"lab": "㋓ 冬に、山をこえて関東平野にふく、かわいた北西の風", "opts": ["やませ", "春一番", "からっ風"], "a": 2, "mine": 1}, {"lab": "㋔ 関東ロームの土で、冬の朝に見られる、地面の中の水がこおってのびたもの", "opts": ["しも", "あかつち", "しもばしら"], "a": 2, "mine": 1}], "solo": true}, {"id": "C9-1", "sec": "社会", "dno": 9, "sno": 1, "lead": "新幹線と、各地の産業について答えなさい。", "ten": 5, "type": "fill", "bunya": "社会　新幹線と県の特色", "moto": "苦手DB 513〜517・666 新幹線・県の統計・北海道", "prob": "㋐〜㋔に当てはまるものを選びなさい。", "ans": "㋐ 京都府　㋑ 富山県　㋒ 新潟県　㋓ 十勝平野　㋔ 根釧台地", "steps": ["㋐ 東海道新幹線は1964年の開業。ほかの3つは、新幹線ができた年に、時間が急に短くなる。", "㋑ 北陸新幹線は2015年に金沢までのびた。富山県は、雪どけ水の水力発電の電気を使って、アルミの工業が育った。", "㋒ 「国境の長いトンネルを抜けると雪国であった」。群馬県から新潟県の湯沢へ出る場面。", "㋓ 十勝は畑作。火山灰の土地で、畑を順番にかえてつくる（輪作）。石狩平野と上川盆地は米。", "㋔ 根釧台地は、夏もすずしく霧が多いので、米や畑に向かず、酪農がさかん。"], "pink": "「せんい＝京都」「金属（アルミ）＝富山」。京都は昔からの織物、富山は水力発電の電気を使う産業です。", "next": "県の名前が出たら、「新幹線は何線？ 名物は何？」を1つずつ、横に書く。", "honban": "慶應湘南藤沢2024で、新潟と富山、京都と富山を入れかえた。十勝は、空らんと「上川盆地」で2回×", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 378 168\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"新幹線と県の表\"><rect x=\"4.0\" y=\"4.0\" width=\"70.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\"></text><rect x=\"74.0\" y=\"4.0\" width=\"144.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"146.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">新幹線</text><rect x=\"218.0\" y=\"4.0\" width=\"156.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"296.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">手がかり</text><rect x=\"4.0\" y=\"36.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">京都府</text><rect x=\"74.0\" y=\"36.0\" width=\"144.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"146.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">東海道（1964年）</text><rect x=\"218.0\" y=\"36.0\" width=\"156.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"296.0\" y=\"57.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">せんい・西陣織</text><rect x=\"4.0\" y=\"68.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">新潟県</text><rect x=\"74.0\" y=\"68.0\" width=\"144.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"146.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">上越（1982年）</text><rect x=\"218.0\" y=\"68.0\" width=\"156.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"296.0\" y=\"89.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">米・「雪国」の湯沢</text><rect x=\"4.0\" y=\"100.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">岩手県</text><rect x=\"74.0\" y=\"100.0\" width=\"144.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"146.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">東北（1982年）</text><rect x=\"218.0\" y=\"100.0\" width=\"156.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"296.0\" y=\"121.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">畜産・南部鉄器</text><rect x=\"4.0\" y=\"132.0\" width=\"70.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"39.0\" y=\"153.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\">富山県</text><rect x=\"74.0\" y=\"132.0\" width=\"144.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"146.0\" y=\"153.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">北陸（2015年）</text><rect x=\"218.0\" y=\"132.0\" width=\"156.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"296.0\" y=\"153.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#c65d00\" font-weight=\"bold\">アルミ・立山連峰</text></svg>", "blanks": [{"lab": "㋐ 1970年代の初めとくらべて、東京から鉄道で行く時間のちぢまり方が、最も小さい府県", "opts": ["岩手県", "京都府", "富山県", "新潟県"], "a": 1, "mine": 0}, {"lab": "㋑ 2015年に新幹線がのび、アルミなどの金属工業がさかんな県", "opts": ["新潟県", "岩手県", "富山県", "京都府"], "a": 2, "mine": 3}, {"lab": "㋒ 小説『雪国』の舞台で、上越新幹線が通る県", "opts": ["長野県", "岩手県", "富山県", "新潟県"], "a": 3, "mine": 2}, {"lab": "㋓ 北海道で、大きな畑でじゃがいも・てんさい・小麦・豆をつくる平野", "opts": ["石狩平野", "十勝平野", "上川盆地"], "a": 1, "mine": 2}, {"lab": "㋔ 北海道の東部で、牧草を育てて乳牛を飼う台地", "opts": ["石狩平野", "根釧台地", "十勝平野"], "a": 1, "mine": -1}], "solo": true}, {"id": "C10-1", "sec": "社会", "dno": 10, "sno": 1, "lead": "エネルギーについて答えなさい。", "ten": 5, "type": "fill", "bunya": "社会　電力とエネルギー", "moto": "苦手DB 508・518・572・573・993 電力", "prob": "㋐〜㋔に当てはまるものを選びなさい。", "ans": "㋐ 火力発電　㋑ オーストラリア　㋒ 中国　㋓ 冷房を使うので多くなる　㋔ 使う電力が少ないから", "steps": ["㋐ 2011年の事故のあと、多くの原子力発電所が止まり、火力の割合がふえた。", "㋑ 石炭と鉄鉱石は、どちらもオーストラリアが1位。石油は、サウジアラビアやアラブ首長国連邦など、中東の国が中心。", "㋒ 中国は、世界で使われる石炭の半分以上を使う。2位がインド。", "㋓ 夏の暑い昼間は冷房で、冬の寒い日は暖房で、電力の使用がふえる。", "㋔ LEDは、少ない電力で同じ明るさになる。長持ちするのも良い点だが、節電とは別の話。"], "pink": "LEDは「雪がとけにくい」という弱点もあります。雪国の信号機では、雪がつもらない工夫をしています。", "next": "「節電」「長持ち」「安全」のどれを聞かれているか、問題文の言葉に線を引いてから選ぶ。", "honban": "慶應湘南藤沢2024で、石炭を最も使う国をインドとした。LEDの理由は、慶應湘南藤沢の2024と2026で続けて×", "fig": "", "fig2": "<svg class=\"fig\" viewBox=\"0 0 378 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"エネルギーのまとめ\"><rect x=\"4.0\" y=\"4.0\" width=\"120.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"64.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\"></text><rect x=\"124.0\" y=\"4.0\" width=\"250.0\" height=\"32.0\" fill=\"#eee\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"249.0\" y=\"25.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">おぼえること</text><rect x=\"4.0\" y=\"36.0\" width=\"120.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"57.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">日本の発電</text><rect x=\"124.0\" y=\"36.0\" width=\"250.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"134\" y=\"57.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">火力が最も多い（約7割）</text><rect x=\"4.0\" y=\"68.0\" width=\"120.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"89.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">石炭の輸入先</text><rect x=\"124.0\" y=\"68.0\" width=\"250.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"134\" y=\"89.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">1位はオーストラリア</text><rect x=\"4.0\" y=\"100.0\" width=\"120.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"121.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">石炭の消費</text><rect x=\"124.0\" y=\"100.0\" width=\"250.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"134\" y=\"121.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">世界1位は中国（半分以上）</text><rect x=\"4.0\" y=\"132.0\" width=\"120.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"153.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">電力の使用</text><rect x=\"124.0\" y=\"132.0\" width=\"250.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"134\" y=\"153.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">夏と冬に多く、春と秋に少ない</text><rect x=\"4.0\" y=\"164.0\" width=\"120.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"14\" y=\"185.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#222\">LED</text><rect x=\"124.0\" y=\"164.0\" width=\"250.0\" height=\"32.0\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.2\" /><text x=\"134\" y=\"185.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#c65d00\" font-weight=\"bold\">消費電力が少ない＝節電</text></svg>", "blanks": [{"lab": "㋐ 今の日本で、発電量の割合が最も大きい発電方法", "opts": ["火力発電", "原子力発電", "太陽光発電", "水力発電"], "a": 0, "mine": -1}, {"lab": "㋑ 日本が石炭を最も多く輸入している国", "opts": ["中国", "サウジアラビア", "オーストラリア", "ブラジル"], "a": 2, "mine": -1}, {"lab": "㋒ 世界で最も多く石炭を使っている国", "opts": ["インド", "アメリカ", "日本", "中国"], "a": 3, "mine": 0}, {"lab": "㋓ 春や秋とくらべた、夏の昼間の電力の使用量", "opts": ["ほとんど変わらない", "冷房を使うので多くなる", "日が長いので少なくなる"], "a": 1, "mine": -1}, {"lab": "㋔ 信号機の電球をLEDにかえた理由のうち、「節電」にあたるもの", "opts": ["雪の中でも見やすいから", "使う電力が少ないから", "長持ちするから"], "a": 1, "mine": 0}], "solo": true}], SECS = ["社会"];
+/* 送り先：1217・1218・1219・1220のアプリと同じ入口・同じ列。1問ごとに表 kekka へ送る。つながらないときは端末にためて送りなおす */
+const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
+const TITLE='1229入試前日社会ふりかえりアプリiPad版';
+const KEY='furi1229c-v1', QUE='furi1229c-que-v1', NK='furi1229c-namae-v1';
+const STU=(()=>{try{return (new URLSearchParams(location.search).get('s')||'YK').replace(/[^0-9A-Za-z_\-]/g,'').slice(0,40)}catch(e){return ''}})();
+let S = {}, que = [];
+try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+try { que = JSON.parse(localStorage.getItem(QUE)) || []; } catch (e) {}
+let namae = ''; try { namae = localStorage.getItem(NK) || ''; } catch (e) {}
+const saveS = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const saveQ = () => { try { localStorage.setItem(QUE, JSON.stringify(que)); } catch (e) {} };
+let sending = false, lastErr = '', fails = 0, curKey = '';
+const online = () => !!(window.google && google.script && google.script.run);
+function upd() {
+  const t = que.length ? `先生にまだ届いていない記録：${que.length}件（自動で送りなおします）` + (lastErr ? `　送れない理由：${lastErr}` : '') : (Object.keys(S).some(k => S[k].done) ? 'ここまでに決めた答えは、すべて先生に届いています。' : '');
+  document.querySelectorAll('.sendst').forEach(e => { e.textContent = t; });
+}
+const keyOf = r => r && r.data ? r.data['受験の番号'] + '-' + r.data['問題の番号'] + '-' + r.data['解いた時刻'] : '';
+const done1 = () => { fails = 0; try { que = JSON.parse(localStorage.getItem(QUE)) || que; } catch (e) {} que = que.filter(x => keyOf(x) !== curKey); saveQ(); sending = false; lastErr = ''; upd(); flush(); };
+const fail1 = m => { sending = false; lastErr = String(m || '').slice(0, 80); upd(); fails++; setTimeout(flush, Math.min(5000 * Math.pow(2, fails - 1), 120000)); };
+function viaRun(r, why) {
+  if (!online()) { fail1(why); return; }
+  google.script.run.withSuccessHandler(done1).withFailureHandler(e => fail1(why + ' / ' + ((e && e.message) || e))).saveRow(r);
+}
+function flush() {
+  if (sending || !que.length) return;
+  sending = true;
+  const r = que[0]; curKey = keyOf(r);
+  let t;
+  const ctl = window.AbortController ? new AbortController() : null;
+  if (ctl) t = setTimeout(() => ctl.abort(), 60000);
+  fetch(EXEC, { method: 'POST', body: JSON.stringify(r), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+    .then(x => x.text()).then(tx => { clearTimeout(t); if (tx.trim() === 'ok') done1(); else viaRun(r, '入口' + tx.replace(/<[^>]*>/g, '').trim().slice(0, 30)); })
+    .catch(e => { clearTimeout(t); viaRun(r, '通信 ' + ((e && e.message) || e)); });
+}
+flush(); setInterval(flush, 15000);
+
+/* 1問ごとの記録。列は 1217算数ふくしゅうアプリ と同じ */
+function enqueue(p, ok, mine, picked) {
+  try { que = JSON.parse(localStorage.getItem(QUE)) || que; } catch (e) {}
+  if (!S.meta) { S.meta = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) }; }
+  const n = P.indexOf(p) + 1;
+  const again = !!(S[p.id] && S[p.id].done);
+  S[p.id] = { done: true, ok: ok };
+  saveS();
+  que.push({
+    app: 'kekka', student: STU,
+    data: {
+      '名前（ひらがな）': namae,
+      'アプリ': TITLE,
+      '解いた時刻': new Date().toLocaleString('ja-JP'),
+      '受験の番号': S.meta.id,
+      '問題の番号': n,
+      '記号': p.id,
+      '分野': p.bunya,
+      'もとの問題': p.moto,
+      '問題': plain(p.prob).slice(0, 60),
+      '1回目／解き直し': again ? '解き直し' : '1回目',
+      '結果': ok ? '○（正解）' : (mine ? '×（よくあるまちがい）' : '×（まちがい）'),
+      '見たヒントの数': 0,
+      'まちがえた回数': ok ? 0 : 1,
+      'ヒントボタンを押した回数': 0,
+      '本人のまちがえた答え': ok && p.type !== 'kijutsu' ? '' : String(picked).slice(0, 90),
+      '正しい答え': plain(p.ans)
+    }
+  });
+  saveQ(); upd(); flush();
+}
+
+const MARK = ['①','②','③','④','⑤','⑥','⑦'];
+/* [[a/b]] を、たての分数（上に分子・下に分母）にする */
+const plain = t => String(t || '').replace(/(\d?)\[\[(\d+)\/(\d+)\]\]/g, (m, w, n, d) => (w ? w + 'と' : '') + n + '/' + d);
+function rich(node, t) {
+  String(t || '').split(/(\{[×○](?:\[\[\d+\/\d+\]\]|[^}])*\}|\[\[\d+\/\d+\]\])/).forEach(part => {
+    if (/^\{[×○]/.test(part)) { const s = document.createElement('span'); const bad = part[1] === '×'; s.className = bad ? 'maru' : 'chk'; rich(s, bad ? part.slice(2, -1) : '✓'); node.appendChild(s); return; }
+    const m = part.match(/^\[\[(\d+)\/(\d+)\]\]$/);
+    if (m) { const f = document.createElement('span'); f.className = 'fr'; const a = document.createElement('span'); a.textContent = m[1]; const b = document.createElement('span'); b.textContent = m[2]; f.appendChild(a); f.appendChild(b); node.appendChild(f); }
+    else if (part) node.appendChild(document.createTextNode(part));
+  });
+  return node;
+}
+let list = [], cur = 0, score = 0, missed = [], orderPick = [];
+const $ = id => document.getElementById(id);
+
+function start(sec){
+  list = sec === 'nokori' ? P.filter(p => !(S[p.id] && S[p.id].done)) : P.filter(p => p.sec === sec);
+  if (sec !== 'nokori') { list.forEach(p => { delete memos[p.id]; }); saveM(); }
+  cur = 0; score = 0; missed = [];
+  $('menu').style.display = 'none'; $('finish').style.display = 'none';
+  $('qcard').style.display = '';
+  render();
+}
+
+const NO = ['①','②','③','④','⑤','⑥','⑦'];
+const QL = { choice: '1つえらびましょう。', multi: '当てはまるものを、すべてえらびましょう。', order: '古い順に、1つずつタップしましょう。', num: '解答らんに、数を書きましょう。', word: '解答らんに書きましょう。', fill: 'それぞれ1つずつえらびましょう。', kijutsu: '解答らんに書きましょう。' };
+let ans = null, locked = false;
+function btn(t, f){ const b = document.createElement('button'); b.type = 'button'; if (t) rich(b, t); b.addEventListener('click', f); return b; }
+function render(){
+  const p = list[cur];
+  locked = false; asked = '';
+  $('pstep').textContent = `${p.sec}　${cur + 1} / ${list.length}`;
+  $('dno').textContent = p.dno; $('lead').innerHTML = ''; rich($('lead'), p.lead);
+  $('prob').innerHTML = ''; rich($('prob'), (p.solo ? '' : `（${p.sno}）`) + p.prob);
+  const t = el('span', 'ten', `　［${p.ten}点］`); $('prob').appendChild(t);
+  $('fig').innerHTML = p.fig || ''; $('figw').style.display = p.fig ? '' : 'none';
+  $('fb').className = 'fb'; $('fb').innerHTML = '';
+  $('next').className = 'next';
+  $('next').textContent = cur < list.length - 1 ? '次へ' : '結果を見る';
+  $('reset').style.display = 'none';
+  $('qline').textContent = p.qline || QL[p.type];
+  const box = $('opts'); box.innerHTML = ''; box.className = 'opts' + (p.type === 'choice' && p.opts.every(o => o.t.length < 14) ? '' : ' one');
+  if (p.type === 'choice') { ans = -1; p.opts.forEach((o, i) => { const b = btn('', () => { ans = i; mark(box, j => j === i); }); b.appendChild(el('span', 'mk', NO[i])); b.appendChild(document.createTextNode(o.t)); box.appendChild(b); }); }
+  if (p.type === 'multi') { ans = []; p.stmts.forEach((o, i) => { const b = btn('', () => { ans = ans.includes(i) ? ans.filter(x => x !== i) : ans.concat(i).sort(); mark(box, j => ans.includes(j)); }); b.appendChild(el('span', 'mk', NO[i])); b.appendChild(document.createTextNode(o.t)); box.appendChild(b); }); }
+  if (p.type === 'order') { ans = []; p.items.forEach((o, i) => { const b = btn(o, () => { if (ans.includes(i)) return; ans.push(i); b.prepend(el('span', 'num', String(ans.length))); $('reset').style.display = 'block'; ready(); }); box.appendChild(b); }); }
+  if (['num', 'word', 'kijutsu', 'fill'].includes(p.type)) {
+    const k = el('div', 'kaitou'); box.appendChild(k);
+    if (p.type === 'num') { ans = p.fields.map(() => ''); p.fields.forEach((f, i) => { const l = el('label', null, f.lab); const n = inp('n', i); n.inputMode = 'decimal'; n.setAttribute('aria-label', f.lab || f.unit); l.appendChild(n); l.appendChild(el('span', null, f.unit)); k.appendChild(l); }); }
+    if (p.type === 'word') { ans = ['']; const l = el('label', null, '答え'); l.appendChild(inp('w', 0)); k.appendChild(l); }
+    if (p.type === 'kijutsu') {
+      ans = ['']; const x = document.createElement('textarea'), c = el('div', 'step', '0字');
+      x.setAttribute('aria-label', '記述の解答らん'); x.addEventListener('input', () => { ans[0] = x.value.replace(/\s/g, ''); c.textContent = `${ans[0].length}字（${p.lim[0]}〜${p.lim[1]}字）`; ready(); });
+      k.appendChild(x); k.appendChild(c);
+    }
+    if (p.type === 'fill') { ans = p.blanks.map(() => -1); p.blanks.forEach((f, i) => { const d = el('div', 'bl'); d.appendChild(el('div', 'stem', f.lab)); const c = el('div', 'chips'); f.opts.forEach((o, j) => c.appendChild(btn(o, () => { ans[i] = j; mark(c, z => z === j); }))); d.appendChild(c); k.appendChild(d); }); }
+  }
+  $('kime').style.display = 'block'; $('kime').textContent = 'この答えに決める'; $('kmsg').textContent = ''; ready();
+  setMemo(p.id);
+  window.scrollTo(0, 0);
+}
+function inp(c, i){ const n = document.createElement('input'); n.className = c; n.autocomplete = 'off'; n.addEventListener('input', () => { ans[i] = n.value.trim(); ready(); }); return n; }
+function mark(box, f){ [...box.querySelectorAll('button')].forEach((b, j) => b.classList.toggle('sel', f(j))); ready(); }
+const half = t => String(t).replace(/[０-９．]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。、,，]/g, '.').replace(/[^\d.\/]/g, '');
+const toN = t => { const h = half(t); return /^(\d+\.?\d*|\.\d+)$/.test(h) ? parseFloat(h) : NaN; };
+const same = (a, b) => Math.abs(a - b) < 1e-6;
+const wd = t => String(t).replace(/[\s「」]/g, '').replace(/[－―‐−-]/g, 'ー');
+function ready(){
+  const p = list[cur]; let r;
+  if (p.type === 'choice') r = ans >= 0;
+  else if (p.type === 'multi') r = ans.length > 0;
+  else if (p.type === 'order') r = ans.length === p.items.length;
+  else if (p.type === 'fill') r = ans.every(x => x >= 0);
+  else if (p.type === 'num') r = ans.every(x => !isNaN(toN(x)));
+  else if (p.type === 'kijutsu') r = ans[0].length >= p.lim[0] && ans[0].length <= p.lim[1];
+  else r = ans.every(x => x);
+  $('kime').disabled = locked || !r;
+}
+function resetOrder(){ render(); }
+let asked = '';
+$('kime').addEventListener('click', () => {
+  if (locked) return;
+  const p = list[cur];
+  if (p.type === 'num' && !memoOf().st.length && asked !== p.id) { asked = p.id; $('kmsg').textContent = 'メモらんが、まだ空です。式や図を書いてたしかめましょう。紙に書いたときは、もう一度「この答えに決める」をおしてください。'; return; }
+  locked = true; $('kmsg').textContent = ''; $('kime').style.display = 'none'; $('reset').style.display = 'none';
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  judge(p);
+});
+function jd(ok, t){ return el('span', 'jd ' + (ok ? 'o' : 'x'), (ok ? '○ ' : '× ') + t); }
+function judge(p){
+  const box = $('opts'), bs = [...box.querySelectorAll('button')]; bs.forEach(b => { b.disabled = true; b.classList.remove('sel'); });
+  let ok = true, mine = false, mei = '';
+  if (p.type === 'choice') {
+    const o = p.opts[ans]; ok = !!o.ok; mine = !!o.mine; mei = o.t;
+    bs.forEach((b, j) => { if (p.opts[j].ok) b.classList.add('right'); if (j === ans) { b.classList.add('picked'); if (!ok) b.classList.add('wrong'); b.appendChild(el('span', 'you', '（きみの答え）')); } });
+  }
+  if (p.type === 'multi') {
+    mei = ans.map(j => p.stmts[j].t.slice(0, 18)).join('／');
+    bs.forEach((b, j) => { const s = p.stmts[j], on = ans.includes(j); if (!!s.ok !== on) ok = false; if (on && s.mine) mine = true; if (!on && s.ok && p.mineomit && s.t.includes(p.mineomit)) mine = true;
+      b.classList.add(s.ok ? 'right' : (on ? 'wrong' : 'plain')); if (on) b.classList.add('picked');
+      b.appendChild(el('span', 'tag2', (s.ok ? '当てはまる。' : '当てはまらない。') + s.why + (!on && s.ok ? '（えらびもれ）' : ''))); });
+  }
+  if (p.type === 'order') { ok = ans.every((v, k) => v === p.order[k]); mei = ans.map(v => p.items[v]).join('→'); bs.forEach((b, i) => { const k = p.order.indexOf(i); b.appendChild(el('span', 'tag2', `正しくは ${k + 1} 番目`)); b.classList.add(ans[k] === i ? 'right' : 'wrong'); }); }
+  if (p.type === 'num') {
+    mei = ans.map((x, i) => (p.fields.length > 1 ? NO[i] : '') + half(x) + p.fields[i].unit).join(' ');
+    box.querySelectorAll('label').forEach((l, i) => { const f = p.fields[i], v = toN(ans[i]), g = same(v, f.a); if (!g) ok = false; if (f.mine.some(m => same(m, v))) mine = true; l.querySelector('input').readOnly = true; l.appendChild(jd(g, g ? '' : `正しくは ${f.a}${f.unit}`)); });
+  }
+  if (p.type === 'word') { const v = wd(ans[0]); ok = p.a.includes(v); mine = p.mine.includes(v); mei = ans[0]; const l = box.querySelector('label'); l.querySelector('input').readOnly = true; l.appendChild(jd(ok, ok ? '' : `正しくは ${p.a[0]}`)); }
+  if (p.type === 'fill') {
+    mei = p.blanks.map((f, i) => f.lab.split(/[ 　（]/)[0] + '＝' + f.opts[ans[i]]).join(' ');
+    box.querySelectorAll('.bl').forEach((d, i) => { const f = p.blanks[i], g = ans[i] === f.a; if (!g) { ok = false; if (ans[i] === f.mine) mine = true; }
+      d.querySelectorAll('button').forEach((b, j) => { if (j === f.a) b.classList.add('right'); if (j === ans[i]) { b.classList.add('picked'); if (!g) b.classList.add('wrong'); } }); });
+  }
+  if (p.type === 'kijutsu') { jiko(p); return; }
+  finishQ(ok, mine, mei);
+}
+/* 記述：手本を見て、自分で採点する */
+function jiko(p){
+  const box = $('opts'); box.querySelector('textarea').readOnly = true;
+  const w = el('div'); w.appendChild(el('div', 'mihon', '手本：' + p.ans));
+  w.appendChild(el('p', 'q', '自分の答えに書けていたものを、すべてタップしましょう。（先生も後で読みます）'));
+  const got = p.points.map(() => false), g = el('div', 'opts one');
+  p.points.forEach((t, i) => { const b = btn(t, () => { got[i] = !got[i]; b.classList.toggle('sel', got[i]); }); g.appendChild(b); });
+  w.appendChild(g);
+  const d = btn('この採点に決める', () => { d.style.display = 'none'; g.querySelectorAll('button').forEach((b, i) => { b.disabled = true; b.classList.remove('sel'); b.classList.add(got[i] ? 'right' : 'plain'); }); const n = got.filter(Boolean).length; finishQ(n === got.length, false, `記述（自己採点${n}/${got.length}）：${ans[0]}`); });
+  d.className = 'kime'; w.appendChild(d); box.appendChild(w);
+}
+
+/* ───── メモらん：書いた線を、横1000の目もりで持つ（向きを変えても同じ形） ───── */
+const MK = 'furi1229c-memo-v1', MW = 1000, MH0 = 640, MHL = 940;   /* たて向き・横向きの、はじめの高さ */
+let memos = {}; try { memos = JSON.parse(localStorage.getItem(MK)) || {}; } catch (e) {}
+const saveM = () => { try { localStorage.setItem(MK, JSON.stringify(memos)); } catch (e) {} };
+let mid = '', tool = 'pen', stroke = null, pid = null, penSeen = false;
+/* 書ける所は、画面全体。線は「いちばん近い部品」(z) を目じるしに、その部品の幅を1000とした目もりで持つ。
+   だから、答え合わせで下がのびても、向きを変えても、書いた線は部品といっしょに動く */
+const cv = $('memo'), ink = $('ink'), mcx = cv.getContext('2d'), icx = ink.getContext('2d');
+const LW = 2.4, ER = 12, TAP = 10;   /* 線の太さ・けしゴムの半径・「おした」と見る動き（どれも画面の点） */
+const OLD = ['memo', 'fig', 'prob', 'fb'];
+let yubi = true, yubiSet = false, down = null, eat = 0, two = null;
+const memoOf = () => { const m = memos[mid] || (memos[mid] = { h: window.innerWidth >= 1000 ? MHL : ((P.find(p => p.id === mid) || {}).type === 'num' ? MH0 : 360), st: [] }); m.st.forEach(s => { if (!s.z) { s.z = OLD[s.f || 0]; delete s.f; } }); if (!m.b) m.b = {}; return m; };
+const opEls = () => [...$('opts').querySelectorAll('button,.stem,label,textarea')];
+function zones(){
+  const a = [['dai', document.querySelector('#qcard .dai')], ['prob', $('prob')], ['memo', cv], ['qline', $('qline')], ['fb', $('fb')]];
+  if ($('figw').style.display !== 'none') a.push(['fig', $('figw')]);
+  opEls().forEach((e, i) => a.push(['o' + i, e]));
+  return a.map(([z, e]) => { const r = e.getBoundingClientRect(); return { z: z, x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }).filter(r => r.w && r.h);
+}
+let Z = {};
+const remap = () => { Z = {}; zones().forEach(r => { Z[r.z] = r; }); };
+function near(x, y){
+  let b = null, bd = 1e9;
+  Object.values(Z).forEach(r => { const d = Math.hypot(Math.max(r.x - x, 0, x - r.x - r.w), Math.max(r.y - y, 0, y - r.y - r.h)); if (d < bd - .5 || (Math.abs(d - bd) <= .5 && b && r.w * r.h < b.w * b.h)) { b = r; bd = d; } });
+  return b;
+}
+/* 字の折り返しが変わると線がずれるので、線のある部品は、書いたときの幅のまま全体を縮める・広げる */
+const BOX = { dai: () => document.querySelector('#qcard .dai'), prob: () => $('prob'), o: () => $('opts'), fb: () => $('fb') };
+const boxOf = z => z[0] === 'o' ? 'o' : z;
+function lay(){
+  const m = memoOf();
+  Object.keys(BOX).forEach(k => {
+    const e = BOX[k](); e.style.width = e.style.zoom = '';
+    if (!m.st.some(s => boxOf(s.z) === k)) return;
+    const w = e.getBoundingClientRect().width, W = m.b[k];
+    if (W && w && Math.abs(W - w) > 1) { e.style.boxSizing = 'border-box'; e.style.width = W + 'px'; e.style.zoom = w / W; }
+  });
+}
+function setMemo(id){ mid = id; const m = memoOf(); m.st = m.st.filter(s => s.z !== 'fb'); down = null; pid = null; stroke = null; setTool('pen'); $('clr').textContent = 'ぜんぶ消す'; document.body.classList.add('kaku'); fit(); }
+let kd = 1, hov = 0;
+function fit(){
+  if (!mid || $('qcard').style.display === 'none') { ink.style.display = 'none'; return; }
+  ink.style.display = '';
+  const d = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = memoOf().h; if (!w) return;
+  lay();
+  cv.style.height = (w * h / MW) + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(w * h / MW * d);
+  document.querySelector('#qcard .memo').classList.toggle('takai', w * h / MW > innerHeight - 170);
+  const W = document.documentElement.clientWidth, H = Math.max(innerHeight, Math.ceil(document.querySelector('.wrap').getBoundingClientRect().bottom + scrollY));
+  kd = Math.min(d, Math.sqrt(15e6 / (W * H)));   /* iPadで1枚に持てる大きさをこえない */
+  ink.style.width = W + 'px'; ink.style.height = H + 'px'; ink.width = Math.floor(W * kd); ink.height = Math.floor(H * kd);
+  draw();
+}
+const col = s => s.c === 'r' ? '#d63031' : '#222';
+function path(cx, s, r){
+  const q = s.p, k = r.w / MW, X = i => r.x + q[i] * k, Y = i => r.y + q[i + 1] * k;
+  cx.strokeStyle = cx.fillStyle = col(s); cx.lineWidth = LW; cx.lineCap = cx.lineJoin = 'round'; cx.beginPath();
+  if (q.length === 2) { cx.arc(X(0), Y(0), LW * .65, 0, 7); cx.fill(); return; }
+  cx.moveTo(X(0), Y(0)); for (let i = 2; i < q.length; i += 2) cx.lineTo(X(i), Y(i)); cx.stroke();
+}
+function draw(){
+  remap();
+  /* メモらん：マス目と、メモらんで書き始めた線（横向きでは、メモらんといっしょに動く） */
+  const m = Z.memo, st = memoOf().st; if (!m) return;
+  const k = cv.width / m.w;
+  mcx.setTransform(k, 0, 0, k, 0, 0); mcx.clearRect(0, 0, m.w, m.h);
+  mcx.lineWidth = 1; mcx.strokeStyle = '#cfd8e2'; mcx.beginPath(); const g = 40 * m.w / MW;
+  for (let x = g; x < m.w; x += g) { mcx.moveTo(x, 0); mcx.lineTo(x, m.h); }
+  for (let y = g; y < m.h; y += g) { mcx.moveTo(0, y); mcx.lineTo(m.w, y); }
+  mcx.stroke();
+  const kx = cv.width / cv.clientWidth; mcx.setTransform(kx, 0, 0, kx, -(m.x + cv.clientLeft) * kx, -(m.y + cv.clientTop) * kx);
+  st.forEach(s => { if (s.z === 'memo') path(mcx, s, m); });
+  /* 画面全体。メモらんの線は、わくの外にはみ出した所だけ */
+  icx.setTransform(kd, 0, 0, kd, 0, 0); icx.clearRect(0, 0, ink.width / kd + 1, ink.height / kd + 1);
+  st.forEach(s => { if (s.z !== 'memo' && Z[s.z]) path(icx, s, Z[s.z]); });
+  icx.save(); icx.beginPath(); icx.rect(0, 0, ink.width / kd, ink.height / kd); icx.rect(m.x, m.y, m.w, m.h); icx.clip('evenodd');
+  st.forEach(s => { if (s.z === 'memo') path(icx, s, m); });
+  icx.restore();
+}
+let raf = 0; const later = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (!stroke && mid && ink.style.display !== 'none') draw(); }); };
+addEventListener('scroll', () => { if (innerWidth >= 1000 && mid && memos[mid] && memos[mid].st.some(s => s.z === 'memo')) later(); }, { passive: true });
+if (window.ResizeObserver) { let hh = 0; new ResizeObserver(() => { const h = document.querySelector('.wrap').offsetHeight; if (h !== hh) { hh = h; requestAnimationFrame(fit); } }).observe(document.querySelector('.wrap')); }
+function setTool(t){ tool = t; document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t)); }
+function segD(x, y, a, b, c, d){ const L = (c - a) ** 2 + (d - b) ** 2, t = L ? Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / L)) : 0; return Math.hypot(x - a - t * (c - a), y - b - t * (d - b)); }
+function rub(x, y){
+  const m = memoOf(), n = m.st.length;
+  m.st = m.st.filter(s => { const r = Z[s.z]; if (!r) return true; const k = r.w / MW, q = s.p.map((v, i) => (i % 2 ? r.y : r.x) + v * k); if (q.length === 2) return Math.hypot(q[0] - x, q[1] - y) > ER; for (let i = 0; i + 3 < q.length; i += 2) if (segD(x, y, q[i], q[i + 1], q[i + 2], q[i + 3]) < ER) return false; return true; });
+  if (m.st.length !== n) draw();
+}
+/* 指で書くか、指で画面を動かすか。ペンを使ったら、自分で切りかえるまでは「動かす」になる */
+function yubiShow(){ $('yubi').classList.toggle('on', yubi && yubiSet); $('yubi').setAttribute('aria-pressed', yubi && yubiSet); }
+function sawPen(){ if (penSeen) return; penSeen = true; if (!yubiSet) yubi = false; yubiShow(); }
+$('yubi').addEventListener('click', () => { yubi = !(yubi && yubiSet); yubiSet = true; yubiShow(); });
+const shown = () => !!mid && $('qcard').style.display !== 'none';
+const free = t => !t || !t.closest || !!t.closest('.mbar,input,textarea');           /* ここは、ふつうの動き */
+const canTouch = t => yubi && (yubiSet || !!(t.closest && t.closest('#memo,#figw,#probw')));
+const push = (x, y) => { const r = Z[stroke.z], k = MW / r.w; stroke.p.push(+((x - r.x) * k).toFixed(1), +((y - r.y) * k).toFixed(1)); };
+function begin(){
+  const r = near(down.x, down.y); if (!r) return;
+  const m = memoOf(), b = boxOf(r.z);
+  if (BOX[b] && !m.st.some(s => boxOf(s.z) === b)) m.b[b] = BOX[b]().getBoundingClientRect().width;
+  stroke = { c: tool === 'red' ? 'r' : 'k', z: r.z, p: [] }; push(down.x, down.y);
+  icx.setTransform(kd, 0, 0, kd, 0, 0); if (!down.btn) path(icx, stroke, r);
+}
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'pen') sawPen();
+  if (!shown() || free(e.target) || pid !== null || e.button > 0) return;
+  if (e.pointerType === 'touch' && !canTouch(e.target)) return;   /* ペンを使う子の、手のひらは書かない */
+  e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  pid = e.pointerId; try { document.documentElement.setPointerCapture(pid); } catch (x) {}
+  remap(); down = { x: e.pageX, y: e.pageY, lx: e.pageX, ly: e.pageY, btn: e.target.closest('button'), far: false };
+  if (!down.btn) { if (tool === 'rub') rub(down.x, down.y); else begin(); }
+}, true);
+document.addEventListener('pointermove', e => {
+  if (e.pointerType === 'pen' && !e.buttons) { document.body.classList.toggle('pen', shown()); clearTimeout(hov); hov = setTimeout(() => document.body.classList.remove('pen'), 300); return; }   /* ペンが近くにある間だけ。残すと、指で画面が動かなくなる */
+  if (e.pointerId !== pid || !down) return; e.preventDefault();
+  const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  (ev.length ? ev : [e]).forEach(v => {
+    const x = v.clientX + scrollX, y = v.clientY + scrollY;
+    if (Math.hypot(x - down.x, y - down.y) > TAP) down.far = true;
+    if (down.btn && !stroke) { (down.pre = down.pre || []).push([x, y]); if (!down.far) return; if (tool !== 'rub') { begin(); if (!stroke) return; const a = down.pre; down.pre = []; a.forEach(([u, w]) => add(u, w)); return; } }
+    if (tool === 'rub') { const n = Math.max(1, Math.ceil(Math.hypot(x - down.lx, y - down.ly) / ER)); for (let i = 1; i <= n; i++) rub(down.lx + (x - down.lx) * i / n, down.ly + (y - down.ly) * i / n); down.lx = x; down.ly = y; return; }   /* 速くこすっても、間がぬけない */
+    if (stroke) add(x, y);
+  });
+}, { capture: true, passive: false });
+function add(x, y){
+  if (Math.hypot(x - down.lx, y - down.ly) < 1.5) return;
+  icx.strokeStyle = col(stroke); icx.lineWidth = LW; icx.lineCap = icx.lineJoin = 'round';
+  icx.beginPath(); icx.moveTo(down.lx, down.ly); icx.lineTo(x, y); icx.stroke(); push(x, y); down.lx = x; down.ly = y;
+}
+const up = e => {
+  if (e.pointerId !== pid || !down) return; const d = down; pid = null; down = null;
+  eat = Date.now() + 400;                                   /* このあとに来る、機械からの「おした」は使わない */
+  if (stroke) { memoOf().st.push(stroke); stroke = null; draw(); }
+  else if (d.btn && !d.far && e.type === 'pointerup') { d.btn.click(); return; }   /* ボタンの上で、ほとんど動かなければ「おした」 */
+  saveM(); $('kmsg').textContent = ''; $('clr').textContent = 'ぜんぶ消す';
+};
+document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true);
+document.addEventListener('click', e => { if (e.isTrusted && e.detail && Date.now() < eat) { eat = 0; e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener('dragstart', e => { if (shown()) e.preventDefault(); });
+/* ペンのときは画面を動かさない。指は、書かないときだけ動かせる。「指でも書く」のときは、2本指で動かす */
+['touchstart', 'touchmove'].forEach(t => document.addEventListener(t, e => {
+  if (!shown() || free(e.target)) return;
+  const k = e.changedTouches[0], pen = k && k.touchType === 'stylus';
+  if (!pen && e.touches.length >= 2 && yubi && yubiSet) {
+    if (stroke || down) { stroke = null; down = null; pid = null; draw(); }
+    const y = (e.touches[0].clientY + e.touches[1].clientY) / 2; if (t === 'touchmove' && two !== null) scrollBy(0, two - y); two = y; if (e.cancelable) e.preventDefault(); return;
+  }
+  if ((pen || pid !== null || two !== null || canTouch(e.target) || e.target === cv) && e.cancelable) e.preventDefault();
+}, { capture: true, passive: false }));
+['touchend', 'touchcancel'].forEach(t => document.addEventListener(t, e => { if (!e.touches.length) two = null; }, true));
+document.querySelectorAll('[data-tool]').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+$('undo').addEventListener('click', () => { memoOf().st.pop(); saveM(); draw(); });
+$('clr').addEventListener('click', () => {
+  if ($('clr').textContent === 'ぜんぶ消す') { if (memoOf().st.length) $('clr').textContent = 'もう一度おすと消えます'; return; }
+  memoOf().st = []; $('clr').textContent = 'ぜんぶ消す'; saveM(); draw();
+});
+$('wide').addEventListener('click', () => { const m = memoOf(); m.h = Math.min(m.h + 320, 1920); saveM(); fit(); });
+window.addEventListener('resize', fit); window.addEventListener('load', fit);
+
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function finishQ(ok, mine, picked){
+  const p = list[cur];
+  if (ok) score++; else missed.push(p);
+  enqueue(p, ok, mine, picked || '');
+  const fb = $('fb'); fb.innerHTML = '';
+  fb.appendChild(el('p', null, ok ? 'あっています。' : (mine ? 'よくあるまちがいです。自分のメモと「正しい考え方」を見くらべて、どこからちがうか赤ペンで印をつけよう。' : 'ちがいます。自分のメモと「正しい考え方」を見くらべて、どこからちがうか赤ペンで印をつけよう。')));
+  if (p.type !== 'kijutsu') fb.appendChild(rich(el('div', 'ansband', '答え：'), p.ans));
+  /* iPad版：間にメモらんが入るので、答え合わせの図は「正しい考え方」のすぐ上に出す */
+  if (p.fig2) { const f2 = el('div', 'fig2'); f2.innerHTML = p.fig2; fb.appendChild(f2); }
+  const bl = el('div', 'box blue'); bl.appendChild(el('b', null, '正しい考え方'));
+  const ol = el('ol');
+  p.steps.forEach((s, k) => { const li = el('li'); li.appendChild(el('span', 'no', String(k + 1))); rich(li, s); ol.appendChild(li); });
+  bl.appendChild(ol); fb.appendChild(bl);
+  const pk = el('div', 'box pink'); pk.appendChild(p.honban ? rich(el('b', null, '前に解いたとき：'), p.honban) : el('b', null, 'ここに注意')); 
+  if (p.shiki) { const w = el('div', 'shiki'); w.appendChild(el('div', 'shl', 'テストの式の、どこでまちがえたか')); p.shiki.forEach(s => w.appendChild(rich(el('div', s.indexOf('正しくは') === 0 ? 'tada' : null), s))); pk.appendChild(w); }
+  rich(pk, p.pink); fb.appendChild(pk);
+  const mz = el('div', 'box mizu'); mz.appendChild(el('b', null, '次はここ')); rich(mz, p.next); fb.appendChild(mz);
+  setTool('red'); fb.className = 'fb on'; $('qline').scrollIntoView({ block: 'start' });
+  $('next').className = 'next on'; fit();
+}
+
+function goNext(){
+  if (cur < list.length - 1) { cur++; render(); return; }
+  $('qcard').style.display = 'none';
+  const f = $('finish'); f.style.display = 'block';
+  const ul = $('missed'), sc = $('score'); ul.innerHTML = ''; sc.innerHTML = '';
+  SECS.forEach(s => {
+    const a = P.filter(p => p.sec === s), d = a.filter(p => S[p.id] && S[p.id].done); if (!d.length) return;
+    const g = d.filter(p => S[p.id].ok), pt = g.reduce((x, p) => x + p.ten, 0);
+    sc.appendChild(el('div', null, `${s}　${pt}点 / 50点（${a.length}問中 ${g.length}問 正解${d.length < a.length ? `、まだの問題 ${a.length - d.length}問` : ''}）`));
+    d.filter(p => !S[p.id].ok).forEach(p => ul.appendChild(el('li', null, `${p.solo ? '' : s}${p.dno}${p.solo ? ' ' : `（${p.sno}）`}${p.bunya.split('　')[1]}：${plain(p.next)}`)));
+  });
+  if (!ul.children.length) ul.appendChild(el('li', null, 'まちがえた問題はありません。'));
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('[data-sec]').forEach(b => b.addEventListener('click', () => start(b.dataset.sec)));
+$('nf').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('nm').value.trim();
+  if (!/^[ぁ-ゖー]{2,20}$/.test(v)) { $('nmsg').textContent = 'ひらがなだけで書いてください。スペース（あき）も入れないでください。'; return; }
+  namae = v; try { localStorage.setItem(NK, namae); } catch (err) {}
+  $('start').style.display = 'none'; $('menu').style.display = 'block'; upd();
+});
+if (namae) $('nm').value = namae;
+upd();
+$('next').addEventListener('click', () => { saveM(); goNext(); if (!shown()) { document.body.classList.remove('kaku', 'pen'); fit(); } });
+$('reset').addEventListener('click', resetOrder);
+$('again').addEventListener('click', () => { $('finish').style.display = 'none'; $('menu').style.display = 'block'; menu(); });
+function menu(){
+  const left = s => P.filter(p => (!s || p.sec === s) && !(S[p.id] && S[p.id].done)).length;
+  document.querySelectorAll('[data-sec]').forEach(b => {
+    const s = b.dataset.sec;
+    if (s === 'nokori') { b.textContent = `つづきから（まだの問題 ${left()}問）`; b.style.display = left() && left() < P.length ? '' : 'none'; return; }
+    const n = P.filter(p => p.sec === s).length;
+    b.textContent = `${s}（${n}問・50点）` + (left(s) === n ? 'をはじめる' : 'を、はじめから解く');
+  });
+}
+menu();
+</script>
+</body>
+</html>
