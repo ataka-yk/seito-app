@@ -44,7 +44,7 @@ function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){ret
 function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let que=get(QK,[]),sending=false,lastErr='';
 function sendNote(){if(!SEND)return;document.querySelector('.sendst').textContent=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　${lastErr}`:''):'答えはすべて先生に届いています。'}
-function flush(){if(!SEND||sending||!que.length)return;sending=true;const c=window.AbortController?new AbortController():null;const tm=c&&setTimeout(()=>c.abort(),20000);
+function flush(){if(!SEND||sending||!que.length)return;sending=true;const c=window.AbortController?new AbortController():null;const tm=c&&setTimeout(()=>c.abort(),90000);
  fetch(EXEC,{method:'POST',body:JSON.stringify(que[0]),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:c?c.signal:undefined})
  .then(x=>x.text()).then(t=>{clearTimeout(tm);sending=false;if(t.trim()==='ok'){que.shift();set(QK,que);lastErr='';sendNote();flush()}else{lastErr='入口 '+t.replace(/<[^>]*>/g,'').trim().slice(0,30);sendNote();setTimeout(flush,5000)}})
  .catch(e=>{clearTimeout(tm);sending=false;lastErr='通信 '+((e&&e.message)||e);sendNote();setTimeout(flush,5000)})}
