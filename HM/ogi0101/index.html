@@ -62,10 +62,12 @@ button{white-space:nowrap}
 #drawbar{position:fixed;right:10px;bottom:10px;z-index:6;display:flex;gap:8px}#drawbar button{box-shadow:0 2px 10px rgba(0,0,0,.25)}
 #drawbar #pen[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 body.drawing{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body.drawing .wrap{padding-bottom:420px}
-.kuku{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:2px 12px;background:var(--card);border:1.5px solid var(--ac);border-radius:10px;padding:6px 10px;font:700 15px "Zen Kaku Gothic New",sans-serif}.kuku b{color:var(--ac)}
-.step{font-weight:700;margin:14px 0 0}.kuku span.on{background:var(--ac);color:#fff;border-radius:6px;padding:0 5px}
-.hf{display:inline-flex;gap:6px;align-items:center}.hf input{font:700 24px "Zen Kaku Gothic New",sans-serif;width:130px;min-height:48px;text-align:right;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);padding:2px 8px}.hf input:disabled{border-color:var(--ok);background:var(--okbg);opacity:1}.hf button{min-height:44px;padding:4px 10px}
-.hs{width:340px;max-width:100%;font:700 24px "Zen Kaku Gothic New",sans-serif;margin:6px 0}.hs .ln{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding-right:74px;margin:4px 0}.hs .ln.in{padding-right:0}.hs .ln.in .hf{width:calc(200px + var(--p)*14px);justify-content:flex-start}.hs .ln.in input{width:130px;margin-right:0}.hs .ln.in .hf{flex-direction:row;padding-left:0}.hs .op span{margin-right:60px}.hs .rule{border-top:3px solid var(--ink);margin:4px 0}.hs .tag{font-size:13px;color:var(--ac);margin-right:auto}[hidden]{display:none!important}
+.kuku{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--card);border:2px solid var(--ac);border-radius:12px;padding:8px;font:700 clamp(22px,6vw,44px)/1.3 "Zen Kaku Gothic New",sans-serif}.kuku span{text-align:center;border:1px solid var(--line);border-radius:8px}
+.step{font-weight:700;margin:14px 0 0}.kuku span.on{background:var(--ac);color:#fff}
+.hf{display:inline-flex;gap:6px;align-items:center;margin:0}.hf .mi{font:700 24px "Zen Kaku Gothic New",sans-serif;width:120px;min-height:48px;text-align:right;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);padding:2px 8px}.hf .mi:disabled{border-color:var(--ok);background:var(--okbg);opacity:1}.hf button{min-height:44px;padding:4px 10px;margin-left:8px}
+.hs{--w:clamp(36px,11vw,56px);font:700 28px "Zen Kaku Gothic New",sans-serif;margin:8px 0;overflow-x:auto}.hs .gl{display:flex;gap:0;align-items:center;margin:0}.hs .tag{flex:0 0 52px;font-size:16px;color:var(--ac)}.hs .tag.op{font-size:28px;color:var(--ink);text-align:center}
+.hs .cell{flex:0 0 var(--w);width:var(--w);height:var(--w);display:grid;place-items:center;border:1px solid var(--sub);margin:0 -1px -1px 0;background:var(--card);color:var(--ink);border-radius:0;font:inherit;text-align:center;padding:0;position:relative}.hs .c1,.hs .c3{background:var(--ng)}.hs input.cell{box-shadow:inset 0 0 0 2px var(--hi)}.hs input.cell:disabled{opacity:1;box-shadow:none;background:var(--okbg);-webkit-text-fill-color:var(--ink)}.hs .cell.col{box-shadow:inset 0 0 0 3px var(--ac)}.hs .c2{border-right:3px solid var(--ac)}.hs .head .cell{height:30px;font-size:16px}
+.hs .pt .cell.c2{background-image:radial-gradient(circle at calc(100% - 7px) calc(100% - 9px),var(--ink) 5px,transparent 6px)!important}.hs .rule{border-top:4px solid var(--ink);width:calc(52px + var(--w)*5);margin:4px 0 5px}
 </style></head><body><div class="wrap" id="app"><h1>円とおうぎ形 0から</h1><p>読みこみ中…</p></div>
 <script>
 const SECS=[{"k": "A", "t": "半径と直径", "src": "はじめの一歩", "lead": ""}, {"k": "B", "t": "円のまわりの長さ", "src": "直径×3.14", "lead": ""}, {"k": "C", "t": "円の面積", "src": "半径×半径×3.14", "lead": ""}, {"k": "D", "t": "まわりと面積の見分け", "src": "どっちの式？", "lead": ""}, {"k": "E", "t": "分数ピザ", "src": "角度→分数", "lead": ""}, {"k": "F", "t": "おうぎ形の曲がった線", "src": "何分の何", "lead": ""}, {"k": "G", "t": "おうぎ形のまわり", "src": "半径2本も", "lead": ""}, {"k": "H", "t": "おうぎ形の面積", "src": "何分の何", "lead": ""}, {"k": "I", "t": "色の図のまわり", "src": "なぞって足す", "lead": ""}, {"k": "J", "t": "テストと同じ形", "src": "数字ちがい5問", "lead": ""}, {"k": "K", "t": "テストの直し", "src": "もう一度", "lead": ""}];
@@ -125,7 +127,7 @@ function nextIdx(){
 function show(i){
   cur=i;const q=Q[i],s=S(i),sec=SECS.find(x=>x.k===q.s),qs=secQ(q.s),pos=qs.indexOf(q)+1,first=pos===1;
   app.innerHTML=`<div class="top"><button id="home">もくじ</button><span class="sub">${q.i+1} / ${Q.length}</span></div>
-  <div class="kuku" aria-label="円周率九九"><b>3.14の九九</b><span>1→3.14</span><span>2→6.28</span><span>3→9.42</span><span>4→12.56</span><span>5→15.7</span><span>6→18.84</span><span>7→21.98</span><span>8→25.12</span><span>9→28.26</span></div><div class="card pop"><div class="qt">${q.q}</div>${q.fig0?`<div class="fig">${FIG[q.fig0]}</div>`:''}${q.fig?`<div class="fig">${FIG[q.fig]}</div>`:''}
+  <div class="kuku" aria-label="3.14の九九"><span data-d="3">9.42</span><span data-d="4">12.56</span><span data-d="5">15.7</span><span data-d="6">18.84</span><span data-d="7">21.98</span><span data-d="8">25.12</span><span data-d="9">28.26</span></div><div class="card pop"><div class="qt">${q.q}</div>${q.fig0?`<div class="fig">${FIG[q.fig0]}</div>`:''}${q.fig?`<div class="fig">${FIG[q.fig]}</div>`:''}
   <div id="kk">${s.kk?kkHTML(q):`<button id="kb">考え始めのきっかけを見る</button>`}</div>
   ${q.f?`<div id="fm"><p class="step">① 式をえらぶ</p><div class="fch ch">${q.f.c.map((c,j)=>`<button data-f="${j}" ${s.done||s.fok?'disabled':''} class="${(s.done||s.fok)&&j===q.f.a?'yes':''}">${c}</button>`).join('')}</div></div><div id="hz"></div>${q.hm.add?`<p class="step" id="st4">④ ${q.hm.add}cmを足して、答え</p>`:''}`:''}
   ${q.f&&!q.hm.add?'':q.t==='num'?`<form class="row" id="f"><input class="ans" id="in" inputmode="decimal" autocomplete="off" aria-label="答え" ${s.done?'disabled':''}><span class="unit">${q.u}</span><button class="pri" ${s.done?'disabled':''}>こたえる</button></form>`
@@ -148,22 +150,31 @@ function show(i){
 const kekka=s=>!s||!s.done?'まだ':s.first?'○（何も見ずに正解）':s.gave?'答えを見た':s.wrong?s.wrong+'回まちがえてから正解':s.tries>0?'ヒント'+Math.min(s.tries,3)+'つ見て正解':'きっかけを見て正解';
 /* 式のあとの段：3.14にかける数 → 3.14を上にした筆算（各段は円周率九九を写す）→ 足す */
 const KU=[0,'3.14','6.28','9.42','12.56','15.7','18.84','21.98','25.12','28.26'];
-const dg=v=>norm(String(v)).replace(/\./g,'').replace(/^0+/,'');
 const digits=m=>String(m).split('').reverse().map((d,p)=>({d:+d,p})).filter(x=>x.d);
 const total=m=>Math.round(m*314)/100;
+/* 筆算はマス目。列は左から 百・十・一・1/10・1/100 の位。1マスに数字1つ */
+const PL=['百','十','一','<small>1/10</small>','<small>1/100</small>'];
+/* 値(100倍した整数)を5マスに右づめで並べる */
+const cells=n=>String(n).padStart(5,' ').split('').map(c=>c.trim());
+const fixed=(arr,cls)=>arr.map((c,i)=>`<span class="cell c${i} ${cls||''}">${c}</span>`).join('');
 function hzHTML(q,s){
-  if(!q.f)return'';const show=s.done||s.fok;if(!show)return'';
+  if(!q.f)return'';if(!(s.done||s.fok))return'';
   const h=q.hm,all=s.done,mok=all||s.mok,R=digits(h.m),single=String(h.m).length===1,rows=s.rows||{};
-  const box=(id,val,ok,extra,label)=>`<form class="hf" data-k="${id}"><input id="h_${id}" inputmode="decimal" autocomplete="off" aria-label="${label}" value="${ok?val:''}" ${ok||all?'disabled':''} ${extra||''}>${ok||all?'':'<button>OK</button>'}</form>`;
-  let o=`<p class="step">② 3.14に何をかける？</p>${h.note?`<p class="sub">${h.note}</p>`:''}<div class="row">3.14 × ${box('m',h.m,mok,'class="mi"','3.14にかける数')}</div>`;
+  let o=`<p class="step">② 3.14に何をかける？</p>${h.note?`<p class="sub">${h.note}</p>`:''}<div class="row">3.14 × <form class="hf" data-k="m"><input id="h_m" class="mi" inputmode="numeric" autocomplete="off" aria-label="3.14にかける数" value="${mok?h.m:''}" ${mok?'disabled':''}>${mok?'':'<button>OK</button>'}</form></div>`;
   if(!mok)return o;
   const rowsOk=single||R.every(x=>rows[x.p]);
-  o+=`<p class="step">③ 筆算（3.14を上に書く）</p><div class="hs"><div class="ln">3.14</div><div class="ln op"><span>×</span>${h.m}</div><div class="rule"></div>`;
+  /* 入れるマスの段。ok なら数字を出して固定 */
+  const line=(id,label,ok,val,pt,name)=>`<form class="hf gl ${pt?'pt':''}" data-k="${id}"><span class="tag">${label}</span>${cells(val).map((c,i)=>`<input class="cell c${i}" id="h_${id}_${i}" data-c="${i}" inputmode="numeric" autocomplete="off" aria-label="${name}、左から${i+1}マス目" value="${ok?c:''}" ${ok?'disabled':''}>`).join('')}${ok?'':'<button>OK</button>'}</form>`;
+  const ml=cells(h.m);
+  o+=`<p class="step">③ 筆算（1マスに数字1つ。たての列をそろえる）</p><div class="hs">
+  <div class="gl pt"><span class="tag"></span>${fixed(['','','3','1','4'])}</div>
+  <div class="gl"><span class="tag op">×</span>${fixed(ml)}</div><div class="rule"></div>
+  <div class="gl head"><span class="tag">位</span>${fixed(PL)}</div>`;
   if(!single){
-    o+=R.map(x=>`<div class="ln in" style="--p:${x.p}"><span class="tag">九九の${x.d}</span>${box('r'+x.p,String(Math.round(x.d*314)),all||rows[x.p],'',`3.14かける${x.d}の段`)}</div>`).join('');
+    o+=R.map(x=>line('r'+x.p,'×'+x.d,all||rows[x.p],Math.round(x.d*314)+' '.repeat(x.p),false,`3.14かける${x.d}の段`)).join('');
     if(rowsOk&&R.length>1)o+='<div class="rule"></div>';
   }
-  if(rowsOk&&(single||R.length>1||h.m>9))o+=`<div class="ln in" style="--p:0"><span class="tag">${single?'九九の'+h.m:'足して、点を打つ'}</span>${box('t',total(h.m),all||s.tok,'','筆算の答え')}</div>`;
+  if(rowsOk&&(single||R.length>1||h.m>9))o+=line('t',single?'×'+h.m:'足す',all||s.tok,Math.round(h.m*314),true,'筆算の答え');
   return o+'</div>';
 }
 function hzBind(q){
@@ -171,20 +182,34 @@ function hzBind(q){
   z.innerHTML=hzHTML(q,s);
   const f=app.querySelector('#f'),st4=app.querySelector('#st4');
   if(f&&q.f){const v=s.done||s.tok;f.hidden=!v;if(st4)st4.hidden=!v}
-  z.querySelectorAll('input:not(:disabled)').forEach(i=>i.addEventListener('focus',()=>{const m=i.closest('form').dataset.k;app.querySelectorAll('.kuku span').forEach((e,n)=>e.classList.toggle('on',m[0]==='r'&&+String(q.hm.m).split('').reverse()[+m.slice(1)]===n+1||m==='t'&&q.hm.m===n+1))}));
-  z.querySelectorAll('.hf').forEach(fm=>fm.onsubmit=e=>{e.preventDefault();if(s.done)return;const k=fm.dataset.k,raw=fm.querySelector('input').value.trim(),v=parse(raw);if(isNaN(v))return;
-    const m=q.hm.m;let ok,tag,msg;
-    if(k==='m'){ok=v===m;tag='かける数';msg='式の中の、3.14ではない数を先にまとめよう。'}
-    else if(k==='t'){ok=Math.abs(v-total(m))<1e-6;tag='足し算';msg='段をたてにそろえて足そう。小数点は、上の3.14と同じで右から2けた。'}
-    else{const d=+String(m).split('').reverse()[+k.slice(1)];ok=dg(raw)===dg(Math.round(d*314));tag='九九の'+d;msg=`上の九九の表の「${d}」を見て、点をとった数を書こう。`}
+  const ins=[...z.querySelectorAll('input.cell:not(:disabled)')];
+  const lit=c=>{z.querySelectorAll('.cell').forEach(e=>e.classList.toggle('col',c!==null&&e.classList.contains('c'+c)))};
+  ins.forEach(i=>{
+    i.addEventListener('focus',()=>{lit(i.dataset.c);i.select();const k=i.closest('form').dataset.k,d=k==='t'?(String(q.hm.m).length===1?q.hm.m:0):+String(q.hm.m).split('').reverse()[+k.slice(1)];app.querySelectorAll('.kuku span').forEach(e=>e.classList.toggle('on',+e.dataset.d===d))});
+    i.addEventListener('input',()=>{i.value=norm(i.value).replace(/[^0-9]/g,'').slice(-1);if(i.value){const n=i.nextElementSibling;n&&n.matches('input')&&n.focus({preventScroll:true})}});
+    i.addEventListener('keydown',e=>{const p=i.previousElementSibling,n=i.nextElementSibling;
+      if((e.key==='ArrowLeft'||(e.key==='Backspace'&&!i.value))&&p?.matches('input')){e.preventDefault();p.focus()}
+      if(e.key==='ArrowRight'&&n?.matches('input')){e.preventDefault();n.focus()}});
+  });
+  z.querySelectorAll('form.hf').forEach(fm=>fm.onsubmit=e=>{e.preventDefault();if(s.done)return;const k=fm.dataset.k,m=q.hm.m;
+    let ok,tag,msg,raw;
+    if(k==='m'){raw=fm.querySelector('input').value.trim();const v=parse(raw);if(isNaN(v))return;ok=v===m;tag='かける数';msg='式の中の、3.14ではない数を先にまとめよう。'}
+    else{
+      const a=[...fm.querySelectorAll('input')].map(x=>norm(x.value).replace(/[^0-9]/g,''));if(!a.join(''))return;
+      raw=a.map(c=>c||'□').join('');
+      const got=+a.map(c=>c||'0').join(''),first=a.findIndex(c=>c),last=a.length-1-[...a].reverse().findIndex(c=>c),gap=a.slice(first,last+1).includes('');
+      const p=k==='t'?0:+k.slice(1),d=k==='t'?0:+String(m).split('').reverse()[p],want=k==='t'?Math.round(m*314):Math.round(d*314)*10**p;
+      ok=got===want&&!gap;tag=k==='t'?'足し算':'×'+d;
+      const same=String(got).replace(/0+$/,'')===String(want).replace(/0+$/,'');
+      msg=gap?'あいだのマスがあいているよ。0もわすれずに書こう。':same?'数字は合っているよ。右はしの数字を、どの位のマスに置くかを見直そう。':k==='t'?'右の列から、たてに1列ずつ足そう。くり上がりに気をつけて。':d<3?`3.14を${d}倍して、点をとった数を書こう。`:`上の九九から3.14×${d}の答えを選んで、点をとって書こう。`;
+    }
     if(!ok){s.cwm=msg;judge(q,false,tag+':'+raw);return}
     s.wmsg='';
     if(k==='m')s.mok=true;else if(k==='t')s.tok=true;else{(s.rows=s.rows||{})[k.slice(1)]=true}
-    /* 2けたで段が1つだけ（20など）は、段を書いたあとに点を打った答えを書く */
     save();app.querySelector('#hs').innerHTML=hintsHTML(q,s);
     if(k==='t'&&!q.hm.add){judge(q,true,raw);return}
     hzBind(q);
-    const nx=app.querySelector('#hz input:not(:disabled)')||(k==='t'&&app.querySelector('#in'));nx&&nx.focus({preventScroll:true});
+    const nx=[...app.querySelectorAll('#hz input:not(:disabled)')].find(x=>x.dataset.c===undefined||x.dataset.c==='0')||(k==='t'&&app.querySelector('#in'));nx&&nx.focus({preventScroll:true});
   });
 }
 const kkHTML=q=>`<div class="kk"><b>考え始めのきっかけ</b><br>${q.k}</div>`;
