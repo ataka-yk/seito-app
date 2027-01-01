@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ふりかえり10問｜0101</title>
+<meta name="claude:search" content="1/1の理科（細胞分裂・生殖・遺伝）の答案のまちがいを直すスマホ向けアプリ。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:#fff;color:#1c1d22;font:17px/1.8 "Klee One",serif;line-break:strict}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:23px;margin:0}.lead{color:#5d5f66;font-size:14px;margin:0 0 10px}
+.steps{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin:0 0 12px}.steps div{height:8px;border-radius:4px;background:#e3ded3}.steps .done{background:#e8590c}.steps .now{background:#1c1d22}
+.card{border:1px solid #d8d3c8;border-radius:14px;padding:16px;background:#fffdf8}
+.tag{display:inline-block;font-size:13px;color:#e8590c;border:1.5px solid #e8590c;border-radius:99px;padding:0 12px;margin-bottom:8px}
+img{display:block;width:100%;height:auto;margin:8px auto;background:#fff;border:1px solid #e3ded3;border-radius:8px}
+.p{font-weight:600;margin-top:8px}.f{margin:6px 0;padding:8px 12px;background:#f4f2ec;border-radius:8px}
+.en{margin:8px 0;padding:10px 12px;border-left:4px solid #e8590c;background:#fff0e6;border-radius:6px}
+button,input,textarea{font:inherit;color:#1c1d22;background:#fff;border:1.5px solid #cfc9bc;border-radius:10px}
+button{min-height:48px;padding:10px 14px;text-align:left;cursor:pointer}
+.opts{display:grid;gap:10px;margin-top:12px}
+input{width:72px;height:52px;text-align:center;font-size:24px;background:#fffbe6;border-width:2px}
+textarea{width:100%;min-height:96px;padding:8px 12px;background:#fffbe6;border-width:2px}
+.go{width:100%;margin-top:14px;background:#e8590c;border-color:#e8590c;color:#fff;font-weight:600;text-align:center}
+.right{border-color:#1b7f4b!important;background:#e6f6ec!important}.wrong{border-color:#c92a2a!important;background:#fdecec!important}
+.exp{margin-top:14px;padding:14px;border-radius:10px;background:#fff0e6}.verdict{font-weight:600;font-size:20px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid}
+.tb{border-collapse:collapse;margin:10px auto}.tb th,.tb td{border:1px solid #777;width:40px;text-align:center}.tb .y{background:#cdeede}
+.ans{color:#c2410c;font-weight:600}.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);overflow:auto;z-index:9}.zoom img{width:250%;max-width:1800px;margin:0;border-radius:0}.sendst{font-size:13px;color:#5d5f66}
+</style></head><body><div class="wrap">
+<h1>ふりかえり10問（理科 生殖と遺伝）</h1>
+<p class="lead">作成日：2027年1月1日　｜　理科10問。順番は毎回まざります。絵はタップで大きくなります。</p>
+<div class="steps" id="steps"></div><div id="app"></div><p class="sendst"></p>
+</div>
+<script>
+const Q=[{"sub": "理", "t": "R24", "st": "顕微鏡の使い方", "k": "c", "o": ["1・4", "1・2・4", "1・4・5"], "ex": "レンズは<b>接眼レンズ → 対物レンズ</b>の順につけます（先に接眼レンズをつけると、筒の中にほこりが入りません）。2は順番が逆です。5は、高倍率にすると視野は<b>暗く</b>なります。", "q": "<b>正しいものを<u>すべて</u>選ぶと？</b><br>テストでのあなたの答えは「1・2・4」でした。<img src=\"r01.png\" alt=\"答案の問題と書きこみ\"><div class=\"f\">2の「レンズをつける順番」を思い出そう。</div>"}, {"sub": "理", "t": "R25", "st": "生殖と遺伝のことば", "k": "c", "o": ["生殖", "遺伝", "発生"], "ex": "<b>生殖</b>＝子をつくってふえること。<b>遺伝</b>＝親の形質が子に伝わること。<b>発生</b>＝受精卵が育って体ができていくこと。", "q": "<b>（ア）同じ種類の子をつくりふえるはたらきは？</b><br>テストでのあなたの答えは「遺伝」でした。<img src=\"r02.png\" alt=\"答案の問題と書きこみ\">"}, {"sub": "理", "t": "R25", "st": "発生", "k": "c", "o": ["発生", "生長", "受精"], "ex": "受精卵から体ができていく過程は<b>発生</b>です。", "q": "<b>⑤　受精卵が細胞分裂して個体に育つ過程は？</b><br>テストでのあなたの答えは「生長」でした。<img src=\"r03.png\" alt=\"答案の問題と書きこみ\">"}, {"sub": "理", "t": "R17", "st": "体内で受精する動物", "k": "c", "o": ["は虫類・鳥類・ほ乳類", "両生類・は虫類・鳥類・ほ乳類", "鳥類・ほ乳類"], "ex": "両生類（カエル）は<b>水中に卵と精子を出して受精</b>します（体外受精）。魚類も体外受精。体内受精は、は虫類・鳥類・ほ乳類です。", "q": "<b>体内で受精する動物を<u>すべて</u>選ぶと？</b><br>テストでのあなたの答えは「2・3・4・5」でした。<img src=\"r04.png\" alt=\"答案の問題と書きこみ\"><div class=\"f\">同じページのカエルの図では、精子はどこを泳いでいた？</div>"}, {"sub": "理", "t": "R26", "st": "果実と種子のつくり", "k": "c", "o": ["胚", "胚珠", "種子"], "ex": "受精すると、<b>子房 → 果実</b>、<b>胚珠 → 種子</b>、<b>受精卵 → 胚</b>になります。Aが果実、Bが種子、その中のCは<b>胚</b>です。胚珠は受精する前の名前です。", "q": "<b>図2の<b>C</b>は何？</b><br>テストでのあなたの答えは「胚珠」でした。<img src=\"r05.png\" alt=\"答案の問題と書きこみ\">"}, {"sub": "理", "t": "R26", "st": "根や茎や葉になる部分", "k": "c", "o": ["C（胚）", "B（種子）", "A（果実）"], "ex": "根・茎・葉になるのは<b>胚</b>（C）です。B（種子）全体ではなく、その中の胚が育ちます。", "q": "<b>発芽して根や茎や葉になるのは、図2のどれ？</b><br>テストでのあなたの答えは「B」でした。<img src=\"r06.png\" alt=\"答案の問題と書きこみ\">"}, {"sub": "理", "t": "R09", "st": "自家受粉した孫の遺伝子", "k": "c", "o": ["AA：Aa：aa＝1：2：1", "すべてAa", "Aa：aa＝1：1"], "ex": "Aa×Aa の自家受粉です。卵細胞はAかa、精細胞もAかa。組み合わせは AA・Aa・Aa・aa なので <b>AA：Aa：aa＝1：2：1</b>。「すべてAa」になるのは AA×aa（実験1）です。", "q": "<b>実験2（丸い子Aaの自家受粉）でできた種子の遺伝子は？</b><br>テストでのあなたの答えは「1　すべてAa」でした。<img src=\"r07.png\" alt=\"答案の問題と書きこみ\"><div class=\"f\">実験2の親は、両方とも Aa。表を書いてみよう。</div>"}, {"sub": "理", "t": "R09", "st": "しわの純系とのかけ合わせ", "k": "c", "o": ["Aa：aa＝1：1", "AA：Aa：aa＝1：2：1", "すべてAa"], "ex": "Aa×aa です。しわの純系の花粉は<b>aだけ</b>なので、AAはできません。Aa と aa が <b>1：1</b> です。", "q": "<b>実験3（Aaに純系のしわaaの花粉）でできた種子の遺伝子は？</b><br>テストでのあなたの答えは「5　AA：Aa：aa＝1：2：1」でした。<img src=\"r08.png\" alt=\"答案の問題と書きこみ\"><div class=\"f\">しわの純系がわたす遺伝子は何？</div>"}, {"sub": "理", "t": "R09", "st": "純系を見分けるかけ合わせ（Y）", "k": "c", "o": ["P", "Q", "R"], "ex": "Xは②（QとR）なので、残りは①PとQ、③PとR。<b>両方に出てくるのはP</b>です。Pはしわの純系（aa）なので、相手の遺伝子を調べる役になります。", "q": "<b>（ Y ）に入る種子は？</b><br>テストでのあなたの答えは「Q」でした。<img src=\"r09.png\" alt=\"答案の問題と書きこみ\"><div class=\"f\">X以外の2つのかけ合わせ①③に、共通して入っている種子は？</div>"}, {"sub": "理", "t": "R09", "st": "純系を見分けるかけ合わせ（Z）", "k": "c", "o": ["しわのある種子ができる", "丸い種子ができる", "丸い種子としわのある種子が3：1の比でできる"], "ex": "P（aa）と、QかRの片方をかけます。<b>しわ</b>ができたら、使ったほうは Aa です。だから<b>使わなかったほう</b>が丸の純系（AA）だと分かります。丸い種子は AA でも Aa でもできるので、「丸ができる」だけでは決められません。", "q": "<b>（ Z ）に入るのは？</b><br>テストでのあなたの答えは「丸い種子ができる」でした。<img src=\"r10.png\" alt=\"答案の問題と書きこみ\"><div class=\"f\">相手がAaのときにだけ出てくる種子はどれ？</div>"}];
+const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
+const NAME='ふりかえり0101';
+const SEND=/github\.io$/.test(location.hostname)||/[?&]send=1/.test(location.search);
+const QK='furikaeri0101_que',PK='furikaeri0101_prog';
+const app=document.getElementById('app'),steps=document.getElementById('steps');
+const plain=h=>h.replace(/<br>/g,' ').replace(/<[^>]*>/g,'');
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let que=get(QK,[]),sending=false,lastErr='';
+function sendNote(){if(!SEND)return;document.querySelector('.sendst').textContent=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　${lastErr}`:''):'答えはすべて先生に届いています。'}
+function flush(){if(!SEND||sending||!que.length)return;sending=true;const c=window.AbortController?new AbortController():null;const tm=c&&setTimeout(()=>c.abort(),20000);
+ fetch(EXEC,{method:'POST',body:JSON.stringify(que[0]),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:c?c.signal:undefined})
+ .then(x=>x.text()).then(t=>{clearTimeout(tm);sending=false;if(t.trim()==='ok'){que.shift();set(QK,que);lastErr='';sendNote();flush()}else{lastErr='入口 '+t.replace(/<[^>]*>/g,'').trim().slice(0,30);sendNote();setTimeout(flush,5000)}})
+ .catch(e=>{clearTimeout(tm);sending=false;lastErr='通信 '+((e&&e.message)||e);sendNote();setTimeout(flush,5000)})}
+setInterval(flush,15000);setTimeout(flush,1500);
+function rec(k,result,mine){if(!SEND)return;const q=Q[k];const right=q.k==='c'?plain(q.o[0]):q.ans;
+ que.push({app:'kekka',student:'OM',data:{'名前（ひらがな）':'','アプリ':NAME,'解いた時刻':new Date().toLocaleString('ja-JP'),'問題の番号':k+1,'教科':q.sub,'型ID':q.t,'タイトル':q.st,'結果':result,'自信なし':'','本人の答え':mine,'正しい答え':right}});set(QK,que);flush();sendNote()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function order(){let o;do{o=shuffle(Q.map((_,i)=>i))}while(o.some((k,n)=>n&&Q[k].sub==='英'&&Q[o[n-1]].sub==='英'&&Q[k].t===Q[o[n-1]].t&&Q[k].t==='E42'));return o}
+let S=get(PK,null);if(!S||!Array.isArray(S.o)||S.o.length!==Q.length||S.i>=Q.length)S={o:order(),i:0,res:[]};
+function bar(){steps.innerHTML=Q.map((_,n)=>`<div class="${n<S.i?'done':n===S.i?'now':''}"></div>`).join('')}
+function show(){bar();if(S.i>=Q.length)return end();const k=S.o[S.i],q=Q[k];
+ app.innerHTML=`<div class="card"><span class="tag">${S.i+1}／${Q.length}　${{'数':'数学','理':'理科','社':'社会','英':'英語'}[q.sub]}</span><div class="q">${q.q}</div><div id="ans"></div></div>`;
+ const a=document.getElementById('ans');
+ if(q.k==='c'){a.className='opts';shuffle(q.o.map((_,i)=>i)).forEach(i=>{const b=document.createElement('button');b.type='button';b.innerHTML=q.o[i];b.dataset.i=i;b.onclick=()=>{a.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.i==='0')x.classList.add('right')});if(i)b.classList.add('wrong');if(q.r)a.querySelectorAll('button').forEach(x=>{const d=document.createElement('div');d.className='ans';d.textContent='答え：'+q.r[x.dataset.i];x.appendChild(d)});done(k,i?'×':'○',plain(q.o[i]))};a.appendChild(b)})}
+ else if(q.k==='in'){a.innerHTML='<p>'+q.form.replace(/\{(\d)\}/g,(m,n)=>`<input inputmode="decimal" maxlength="4" aria-label="答え">`)+'</p><button type="button" class="go">答える</button>';
+  const ins=[...a.querySelectorAll('input')],go=a.querySelector('button');
+  go.onclick=()=>{const v=ins.map(x=>x.value.normalize('NFKC').trim());if(v.some(x=>!x))return;const ok=v.every((x,n)=>x===q.a[n]);ins.forEach((x,n)=>{x.disabled=true;x.classList.add(v[n]===q.a[n]?'right':'wrong')});go.remove();done(k,ok?'○':'×',v.join(q.j||''))}}
+ else{a.innerHTML='<textarea aria-label="ふりかえりを一言" placeholder="ここに入力"></textarea><button type="button" class="go">送る</button>';
+  const t=a.querySelector('textarea'),go=a.querySelector('button');go.onclick=()=>{const v=t.value.trim();if(!v)return;t.disabled=true;go.remove();done(k,'ふりかえり',v.slice(0,200))}}
+ scrollTo(0,0)}
+function done(k,result,mine){rec(k,result,mine);S.res.push(result);
+ const d=document.createElement('div');d.className='exp';const q=Q[k];
+ d.innerHTML=(q.k==='txt'?'<div class="verdict">解説</div>':`<div class="verdict">${result==='○'?'○ 正解':'× ちがいます'}</div>`)+q.ex;
+ const n=document.createElement('button');n.type='button';n.className='go';n.textContent=S.i+1<Q.length?'次へ':'おわる';
+ n.onclick=()=>{show()};app.querySelector('.card').append(d,n);S.i++;set(PK,S)}
+function end(){const ok=S.res.filter(r=>r==='○').length,all=S.res.filter(r=>r!=='ふりかえり').length;
+ app.innerHTML=`<div class="card"><div class="verdict">おつかれさま</div><p>${all}問中 ${ok}問 正解でした。</p><button type="button" class="go">もう一度やる</button></div>`;
+ app.querySelector('button').onclick=()=>{S={o:order(),i:0,res:[]};set(PK,S);show()}}
+app.addEventListener('click',e=>{if(e.target.tagName!=='IMG'||e.target.closest('button'))return;const z=document.createElement('div');z.className='zoom';const i=e.target.cloneNode();z.appendChild(i);z.onclick=()=>z.remove();document.body.appendChild(z)});
+show();sendNote();
+</script></body></html>
