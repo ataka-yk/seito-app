@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ふりかえり20問｜0102</title>
+<meta name="claude:search" content="英語の語順（文の中の疑問詞）と、これまでの苦手を練習するスマホ向けアプリ。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:#fff;color:#1c1d22;font:17px/1.8 "Klee One",serif;line-break:strict}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:23px;margin:0}.lead{color:#5d5f66;font-size:14px;margin:0 0 10px}
+.steps{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;margin:0 0 12px}.steps div{height:8px;border-radius:4px;background:#e3ded3}.steps .done{background:#e8590c}.steps .now{background:#1c1d22}
+.card{border:1px solid #d8d3c8;border-radius:14px;padding:16px;background:#fffdf8}
+.tag{display:inline-block;font-size:13px;color:#e8590c;border:1.5px solid #e8590c;border-radius:99px;padding:0 12px;margin-bottom:8px}
+img{display:block;width:100%;height:auto;margin:8px auto;background:#fff;border:1px solid #e3ded3;border-radius:8px}
+.p{font-weight:600;margin-top:8px}.f{margin:6px 0;padding:8px 12px;background:#f4f2ec;border-radius:8px}
+.en{margin:8px 0;padding:10px 12px;border-left:4px solid #e8590c;background:#fff0e6;border-radius:6px}
+button,input,textarea{font:inherit;color:#1c1d22;background:#fff;border:1.5px solid #cfc9bc;border-radius:10px}
+button{min-height:48px;padding:10px 14px;text-align:left;cursor:pointer}
+.line{min-height:64px;margin:12px 0;padding:8px;border-bottom:2px solid #1c1d22}.chips{display:flex;flex-wrap:wrap;gap:8px}.line .chips{min-height:48px}.fix{font-size:19px}.chips button{text-align:center;font-size:19px}.go:disabled{opacity:.4}
+.opts{display:grid;gap:10px;margin-top:12px}
+input{width:72px;height:52px;text-align:center;font-size:24px;background:#fffbe6;border-width:2px}
+textarea{width:100%;min-height:96px;padding:8px 12px;background:#fffbe6;border-width:2px}
+.go{width:100%;margin-top:14px;background:#e8590c;border-color:#e8590c;color:#fff;font-weight:600;text-align:center}
+.right{border-color:#1b7f4b!important;background:#e6f6ec!important}.wrong{border-color:#c92a2a!important;background:#fdecec!important}
+.exp{margin-top:14px;padding:14px;border-radius:10px;background:#fff0e6}.verdict{font-weight:600;font-size:20px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid}
+.tb{border-collapse:collapse;margin:10px auto}.tb th,.tb td{border:1px solid #777;width:40px;text-align:center}.tb .y{background:#cdeede}
+.ans{color:#c2410c;font-weight:600}.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);overflow:auto;z-index:9}.zoom img{width:250%;max-width:1800px;margin:0;border-radius:0}.sendst{font-size:13px;color:#5d5f66}
+</style></head><body><div class="wrap">
+<h1>ふりかえり20問（英語 語順と苦手）</h1>
+<p class="lead">作成日：2027年1月2日　｜　語順10問・苦手10問。順番は毎回まざります。</p>
+<div class="steps" id="steps"></div><div id="app"></div><p class="sendst"></p>
+</div>
+<script>
+const Q=[{"sub": "英", "t": "E35", "st": "だれなのか", "k": "ord", "pre": "I don't", "post": ".", "words": ["know", "who", "that", "man", "is"], "ans": "know who that man is", "q": "<b>ことばをならべて、英文を作ろう。</b><br>私はあの男の人がだれなのか知りません。<div class=\"f\">テストでのあなたの答え：know who is that man</div>", "ex": "<b>I don't know who that man is.</b><br>文の中に入ったら、<b>だれが → どうする</b> の順です。who that man is（あの男の人がだれなのか）。Who is that man? は、直接たずねるときの形です。"}, {"sub": "英", "t": "E35", "st": "何時に来るのか", "k": "ord", "pre": "No one knows", "post": " here.", "words": ["what", "time", "he", "will", "come"], "ans": "what time he will come", "q": "<b>ことばをならべて、英文を作ろう。</b><br>彼が何時にここへ来るのか、だれも知りません。<div class=\"f\">テストでのあなたの答え：What time will he come</div>", "ex": "<b>No one knows what time he will come here.</b><br>文の中に入ったら、<b>だれが → どうする</b> の順です。what time はひとかたまり。そのあとは he will come。"}, {"sub": "英", "t": "E35", "st": "何時に出発するのか", "k": "ord", "pre": "Please tell me", "post": ".", "words": ["what", "time", "they", "will", "start"], "ans": "what time they will start", "q": "<b>ことばをならべて、英文を作ろう。</b><br>彼らが何時に出発するのか教えてください。<div class=\"f\">テストでのあなたの答え：What time will they start</div>", "ex": "<b>Please tell me what time they will start.</b><br>文の中に入ったら、<b>だれが → どうする</b> の順です。Please tell me のうしろなので they will start。"}, {"sub": "英", "t": "E35", "st": "いくらだったのか", "k": "ord", "pre": "I didn't know", "post": ".", "words": ["how", "much", "this", "camera", "was"], "ans": "how much this camera was", "q": "<b>ことばをならべて、英文を作ろう。</b><br>私はこのカメラがいくらだったのか知りませんでした。<div class=\"f\">テストでのあなたの答え：how much was this camera</div>", "ex": "<b>I didn't know how much this camera was.</b><br>文の中に入ったら、<b>だれが → どうする</b> の順です。how much はひとかたまり。そのあとは this camera was。"}, {"sub": "英", "t": "E35", "st": "何さいなのか", "k": "ord", "pre": "Do you know", "post": "?", "words": ["how", "old", "that", "woman", "is"], "ans": "how old that woman is", "q": "<b>ことばをならべて、英文を作ろう。</b><br>あなたは、あの女の人が何さいか知っていますか。", "ex": "<b>Do you know how old that woman is?</b><br>Do you で始まる質問でも、中に入った部分は that woman is の順です。"}, {"sub": "英", "t": "E35", "st": "いつ来るのか", "k": "ord", "pre": "Do you know", "post": "?", "words": ["when", "the", "next", "bus", "will", "come"], "ans": "when the next bus will come", "q": "<b>ことばをならべて、英文を作ろう。</b><br>次のバスがいつ来るのか知っていますか。", "ex": "<b>Do you know when the next bus will come?</b><br>文の中に入ったら、<b>だれが → どうする</b> の順です。when のあとは the next bus will come。"}, {"sub": "英", "t": "E35", "st": "どこにあるのか", "k": "ord", "pre": "Can you tell me", "post": "?", "words": ["where", "the", "station", "is"], "ans": "where the station is", "q": "<b>ことばをならべて、英文を作ろう。</b><br>駅がどこにあるか教えてくれませんか。", "ex": "<b>Can you tell me where the station is?</b><br>文の中に入ったら、<b>だれが → どうする</b> の順です。where the station is。"}, {"sub": "英", "t": "E35", "st": "なぜおこったのか", "k": "ord", "pre": "I want to know", "post": ".", "words": ["why", "she", "was", "angry"], "ans": "why she was angry", "q": "<b>ことばをならべて、英文を作ろう。</b><br>私は彼女がなぜおこっていたのか知りたいです。", "ex": "<b>I want to know why she was angry.</b><br>文の中に入ったら、<b>だれが → どうする</b> の順です。why she was angry。"}, {"sub": "英", "t": "E35", "st": "何をしたのか", "k": "ord", "pre": "Tell me", "post": " yesterday.", "words": ["what", "you", "did"], "ans": "what you did", "q": "<b>ことばをならべて、英文を作ろう。</b><br>きのう何をしたのか、私に教えて。", "ex": "<b>Tell me what you did yesterday.</b><br>文の中に入ったら、<b>だれが → どうする</b> の順です。文の中では did you do にせず、you did にします。"}, {"sub": "英", "t": "E35", "st": "直接たずねる文", "k": "ord", "pre": "", "post": "?", "words": ["what", "time", "will", "they", "start"], "ans": "what time will they start", "q": "<b>ことばをならべて、英文を作ろう。</b><br>彼らは何時に出発しますか。（相手に直接たずねる）", "ex": "<b>What time will they start?</b><br>直接たずねる文は、質問の順（will they start）です。文の中に入ったときだけ they will start になります。"}, {"sub": "英", "t": "E12", "st": "「〜されている」に be", "k": "c", "q": "<b>正しい英文を選ぼう。</b><br>私はふだんケンと呼ばれています。<div class=\"f\">12/29の答案で出た形です。</div>", "o": ["I am usually called Ken.", "I usually called Ken.", "I am usually call Ken."], "ex": "「呼ばれる」は am ＋ called。am と called の両方が必要です。"}, {"sub": "英", "t": "E15", "st": "書かれた手紙", "k": "c", "q": "<b>正しい英文を選ぼう。</b><br>私は英語で書かれた手紙を読みました。", "o": ["I read a letter written in English.", "I read a letter writing in English.", "I read a letter wrote in English."], "ex": "手紙は「書かれた」ほうなので written。「書いている」は writing です。"}, {"sub": "英", "t": "E43", "st": "会話の返事", "k": "c", "q": "<b>正しい英文を選ぼう。</b><br>A: How do you like Japan?　に合う返事は？<div class=\"f\">下の3つは返事の英文です。</div>", "o": ["I like it very much.", "By plane.", "Yes, I do."], "ex": "How do you like 〜? は「〜はどうですか（気に入っていますか）」。感想を答えます。"}, {"sub": "英", "t": "E34", "st": "one of the best のあと", "k": "c", "q": "<b>正しい英文を選ぼう。</b><br>彼はこの町でいちばん上手な歌手の一人です。", "o": ["He is one of the best singers in this town.", "He is one of the best singer in this town.", "He is one of best singers in this town."], "ex": "one of the ＋ 最上級 ＋ <b>複数形</b>。「いちばん上手な人たちの中の一人」です。"}, {"sub": "英", "t": "E36", "st": "another の使い方", "k": "c", "q": "<b>正しい英文を選ぼう。</b><br>このぼうしは気に入りません。別のを1つ見せてください。", "o": ["Please show me another.", "Please show me other.", "Please show me others one."], "ex": "「別のを1つ」は another（an ＋ other）。other だけでは使えません。"}, {"sub": "英", "t": "E38", "st": "前置詞のあとの ing", "k": "c", "q": "<b>正しい英文を選ぼう。</b><br>彼は絵をかくのが得意です。", "o": ["He is good at drawing pictures.", "He is good at draw pictures.", "He is good at to draw pictures."], "ex": "at は前置詞。前置詞のうしろの動詞は -ing。"}, {"sub": "英", "t": "E04", "st": "「〜すること」は単数", "k": "c", "q": "<b>正しい英文を選ぼう。</b><br>本を読むことは楽しいです。", "o": ["Reading books is fun.", "Reading books are fun.", "Read books is fun."], "ex": "主語は books ではなく Reading books（本を読むこと）。1つのことなので is。"}, {"sub": "英", "t": "E25", "st": "Shall we の語順", "k": "c", "q": "<b>正しい英文を選ぼう。</b><br>放課後、どこで会いましょうか。", "o": ["Where shall we meet after school?", "Where shall meet we after school?", "Where we shall meet after school?"], "ex": "直接たずねる文なので、Where ＋ shall ＋ we ＋ meet の順です。"}, {"sub": "英", "t": "E54", "st": "「〜後に」の in", "k": "c", "q": "<b>正しい英文を選ぼう。</b><br>図書館は3日後に開きます。", "o": ["The library will open in three days.", "The library will open at three days.", "The library will open on three days."], "ex": "今から「〜後に」は in ＋ 時間の長さ。"}, {"sub": "英", "t": "E56", "st": "these ＋ 複数形", "k": "c", "q": "<b>正しい英文を選ぼう。</b><br>これらのウェブサイトを見てみましょう。", "o": ["Let's look at these websites.", "Let's look at this websites.", "Let's look at its websites."], "ex": "websites と2つ以上なので these。this のうしろは1つ（this website）。"}];
+const EXEC='https://script.google.com/macros/s/AKfycbzyVQnTHHcs0cyCG3jItt0ZF8zrccLO-X5ltOLS8mUQNI-gNEP8NCd4U5A8x0mcI05r/exec';
+const NAME='ふりかえり0102';
+const SEND=/github\.io$/.test(location.hostname)||/[?&]send=1/.test(location.search);
+const QK='furikaeri0102_que',PK='furikaeri0102_prog';
+const app=document.getElementById('app'),steps=document.getElementById('steps');
+const plain=h=>h.replace(/<br>/g,' ').replace(/<[^>]*>/g,'');
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let que=get(QK,[]),sending=false,lastErr='';
+function sendNote(){if(!SEND)return;document.querySelector('.sendst').textContent=que.length?`先生にまだ届いていない記録：${que.length}件（自動で送りなおします）`+(lastErr?`　${lastErr}`:''):'答えはすべて先生に届いています。'}
+function flush(){if(!SEND||sending||!que.length)return;sending=true;const c=window.AbortController?new AbortController():null;const tm=c&&setTimeout(()=>c.abort(),20000);
+ fetch(EXEC,{method:'POST',body:JSON.stringify(que[0]),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow',signal:c?c.signal:undefined})
+ .then(x=>x.text()).then(t=>{clearTimeout(tm);sending=false;if(t.trim()==='ok'){que.shift();set(QK,que);lastErr='';sendNote();flush()}else{lastErr='入口 '+t.replace(/<[^>]*>/g,'').trim().slice(0,30);sendNote();setTimeout(flush,5000)}})
+ .catch(e=>{clearTimeout(tm);sending=false;lastErr='通信 '+((e&&e.message)||e);sendNote();setTimeout(flush,5000)})}
+setInterval(flush,15000);setTimeout(flush,1500);
+function rec(k,result,mine){if(!SEND)return;const q=Q[k];const right=q.k==='c'?plain(q.o[0]):q.ans;
+ que.push({app:'kekka',student:'OM',data:{'名前（ひらがな）':'','アプリ':NAME,'解いた時刻':new Date().toLocaleString('ja-JP'),'問題の番号':k+1,'教科':q.sub,'型ID':q.t,'タイトル':q.st,'結果':result,'自信なし':'','本人の答え':mine,'正しい答え':right}});set(QK,que);flush();sendNote()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function order(){let o;do{o=shuffle(Q.map((_,i)=>i))}while(o.some((k,n)=>n&&Q[k].sub==='英'&&Q[o[n-1]].sub==='英'&&Q[k].t===Q[o[n-1]].t&&Q[k].t==='E42'));return o}
+let S=get(PK,null);if(!S||!Array.isArray(S.o)||S.o.length!==Q.length||S.i>=Q.length)S={o:order(),i:0,res:[]};
+function bar(){steps.innerHTML=Q.map((_,n)=>`<div class="${n<S.i?'done':n===S.i?'now':''}"></div>`).join('')}
+function show(){bar();if(S.i>=Q.length)return end();const k=S.o[S.i],q=Q[k];
+ app.innerHTML=`<div class="card"><span class="tag">${S.i+1}／${Q.length}　${{'数':'数学','理':'理科','社':'社会','英':'英語'}[q.sub]}</span><div class="q">${q.q}</div><div id="ans"></div></div>`;
+ const a=document.getElementById('ans');
+ if(q.k==='c'){a.className='opts';shuffle(q.o.map((_,i)=>i)).forEach(i=>{const b=document.createElement('button');b.type='button';b.innerHTML=q.o[i];b.dataset.i=i;b.onclick=()=>{a.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.i==='0')x.classList.add('right')});if(i)b.classList.add('wrong');if(q.r)a.querySelectorAll('button').forEach(x=>{const d=document.createElement('div');d.className='ans';d.textContent='答え：'+q.r[x.dataset.i];x.appendChild(d)});done(k,i?'×':'○',plain(q.o[i]))};a.appendChild(b)})}
+ else if(q.k==='ord'){a.innerHTML=`<div class="line"><span class="fix">${q.pre}</span><div class="chips"></div><span class="fix">${q.post.trim()}</span></div><div class="chips"></div><button type="button" class="go" disabled>答える</button>`;
+  const [top,pool]=a.querySelectorAll('.chips'),go=a.querySelector('.go');let mix;do{mix=shuffle(q.words.slice())}while(mix.join(' ')===q.ans);
+  mix.forEach(wd=>{const b=document.createElement('button');b.type='button';b.textContent=wd;b.onclick=()=>{(b.parentNode===pool?top:pool).appendChild(b);go.disabled=pool.children.length>0};pool.appendChild(b)});
+  go.onclick=()=>{const v=[...top.children].map(x=>x.textContent).join(' ');top.querySelectorAll('button').forEach(x=>x.disabled=true);top.parentNode.classList.add(v===q.ans?'right':'wrong');go.remove();done(k,v===q.ans?'○':'×',v)}}
+ else if(q.k==='in'){a.innerHTML='<p>'+q.form.replace(/\{(\d)\}/g,(m,n)=>`<input inputmode="decimal" maxlength="4" aria-label="答え">`)+'</p><button type="button" class="go">答える</button>';
+  const ins=[...a.querySelectorAll('input')],go=a.querySelector('button');
+  go.onclick=()=>{const v=ins.map(x=>x.value.normalize('NFKC').trim());if(v.some(x=>!x))return;const ok=v.every((x,n)=>x===q.a[n]);ins.forEach((x,n)=>{x.disabled=true;x.classList.add(v[n]===q.a[n]?'right':'wrong')});go.remove();done(k,ok?'○':'×',v.join(q.j||''))}}
+ else{a.innerHTML='<textarea aria-label="ふりかえりを一言" placeholder="ここに入力"></textarea><button type="button" class="go">送る</button>';
+  const t=a.querySelector('textarea'),go=a.querySelector('button');go.onclick=()=>{const v=t.value.trim();if(!v)return;t.disabled=true;go.remove();done(k,'ふりかえり',v.slice(0,200))}}
+ scrollTo(0,0)}
+function done(k,result,mine){rec(k,result,mine);S.res.push(result);
+ const d=document.createElement('div');d.className='exp';const q=Q[k];
+ d.innerHTML=(q.k==='txt'?'<div class="verdict">解説</div>':`<div class="verdict">${result==='○'?'○ 正解':'× ちがいます'}</div>`)+q.ex;
+ const n=document.createElement('button');n.type='button';n.className='go';n.textContent=S.i+1<Q.length?'次へ':'おわる';
+ n.onclick=()=>{show()};app.querySelector('.card').append(d,n);S.i++;set(PK,S)}
+function end(){const ok=S.res.filter(r=>r==='○').length,all=S.res.filter(r=>r!=='ふりかえり').length;
+ app.innerHTML=`<div class="card"><div class="verdict">おつかれさま</div><p>${all}問中 ${ok}問 正解でした。</p><button type="button" class="go">もう一度やる</button></div>`;
+ app.querySelector('button').onclick=()=>{S={o:order(),i:0,res:[]};set(PK,S);show()}}
+app.addEventListener('click',e=>{if(e.target.tagName!=='IMG'||e.target.closest('button'))return;const z=document.createElement('div');z.className='zoom';const i=e.target.cloneNode();z.appendChild(i);z.onclick=()=>z.remove();document.body.appendChild(z)});
+show();sendNote();
+</script></body></html>
